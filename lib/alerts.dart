@@ -42,44 +42,46 @@ String _groupFcfa(int amount) => amount.toString().replaceAllMapped(
   (_) => ' ',
 );
 
-Future<void> notifyThreshold(int amount, {L10n? l10n}) async {
+Future<void> notifyThreshold(
+  int amount, {
+  L10n? l10n,
+  String Function(int)? formatMoney,
+}) async {
   try {
-    final english = l10n?.isEnglish ?? false;
+    final copy = l10n ?? const L10n(Locale('fr'));
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'thresholds',
-        english ? 'Balance thresholds' : 'Seuils de solde',
-        channelDescription: english
-            ? 'Alerts when balance goes under your threshold'
-            : 'Alertes quand le solde passe sous ton seuil',
+        copy.t('Seuils de solde'),
+        channelDescription: copy.t(
+          'Alertes quand le solde passe sous ton seuil',
+        ),
         importance: Importance.high,
         priority: Priority.high,
       ),
       iOS: const DarwinNotificationDetails(),
     );
-    final body = english
-        ? 'Your total balance is under ${_groupFcfa(amount)} FCFA.'
-        : 'Ton solde total est sous ${_groupFcfa(amount)} FCFA.';
-    await notifications.show(
-      41,
-      english ? 'Low balance' : 'Solde bas',
-      body,
-      details,
-    );
+    final body = copy.format('Ton solde total est sous {amount}.', {
+      'amount': formatMoney?.call(amount) ?? '${_groupFcfa(amount)} FCFA',
+    });
+    await notifications.show(41, copy.t('Solde bas'), body, details);
   } catch (_) {}
 }
 
-Future<void> notifyChargeDue(String name, int amount, {L10n? l10n}) async {
+Future<void> notifyChargeDue(
+  String name,
+  int amount, {
+  L10n? l10n,
+  String Function(int)? formatMoney,
+}) async {
   try {
-    final english = l10n?.isEnglish ?? false;
+    final copy = l10n ?? const L10n(Locale('fr'));
     final label = l10n?.t(name) ?? name;
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'charges',
-        english ? 'Due dates' : 'Échéances',
-        channelDescription: english
-            ? 'Reminders for bills due'
-            : 'Rappels de charges à régler',
+        copy.t('Échéances'),
+        channelDescription: copy.t('Rappels de charges à régler'),
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
       ),
@@ -87,8 +89,8 @@ Future<void> notifyChargeDue(String name, int amount, {L10n? l10n}) async {
     );
     await notifications.show(
       42,
-      english ? 'Due today' : 'Échéance du jour',
-      '$label · ${_groupFcfa(amount)} FCFA',
+      copy.t('Échéance du jour'),
+      '$label · ${formatMoney?.call(amount) ?? '${_groupFcfa(amount)} FCFA'}',
       details,
     );
   } catch (_) {}
@@ -99,31 +101,28 @@ Future<void> notifyDebtDue({
   required int amount,
   required bool isReceivable,
   L10n? l10n,
+  String Function(int)? formatMoney,
 }) async {
   try {
-    final english = l10n?.isEnglish ?? false;
+    final copy = l10n ?? const L10n(Locale('fr'));
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'debts',
-        english ? 'Debts & receivables' : 'Dettes et créances',
-        channelDescription: english
-            ? 'Reminders for debts and receivables due'
-            : 'Rappels de dettes et créances à échéance',
+        copy.t('Dettes et créances'),
+        channelDescription: copy.t('Rappels de dettes et créances à échéance'),
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
       ),
       iOS: const DarwinNotificationDetails(),
     );
     final title = isReceivable
-        ? (english ? 'Receivable due today' : 'Créance à encaisser')
-        : (english ? 'Debt due today' : 'Dette à rembourser');
-    final verb = isReceivable
-        ? (english ? 'owed by' : 'dû par')
-        : (english ? 'owed to' : 'dû à');
+        ? copy.t('Créance à encaisser')
+        : copy.t('Dette à rembourser');
+    final verb = isReceivable ? copy.t('dû par') : copy.t('dû à');
     await notifications.show(
       isReceivable ? 44 : 43,
       title,
-      '$verb $person · ${_groupFcfa(amount)} FCFA',
+      '$verb $person · ${formatMoney?.call(amount) ?? '${_groupFcfa(amount)} FCFA'}',
       details,
     );
   } catch (_) {}
@@ -155,9 +154,10 @@ class ThresholdBanner extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w800),
         ),
         subtitle: Text(
-          l10n.isEnglish
-              ? 'Total ${_groupFcfa(total)} FCFA · threshold ${_groupFcfa(threshold)} FCFA'
-              : 'Total ${_groupFcfa(total)} FCFA · seuil ${_groupFcfa(threshold)} FCFA',
+          l10n.format('Total {total} FCFA · seuil {threshold} FCFA', {
+            'total': _groupFcfa(total),
+            'threshold': _groupFcfa(threshold),
+          }),
         ),
       ),
     );

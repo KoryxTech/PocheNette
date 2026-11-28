@@ -1,20 +1,26 @@
+import '../../../l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/config/brand_constants.dart';
 import '../../../design.dart';
 
 class AboutPage extends StatelessWidget {
-  const AboutPage({super.key, this.appVersion = '1.0.0'});
+  const AboutPage({super.key, this.appVersion});
 
-  final String appVersion;
+  final String? appVersion;
+  static final Future<Map<String, dynamic>?> _appInfo =
+      const MethodChannel('pochenette/local')
+          .invokeMapMethod<String, dynamic>('appInfo')
+          .catchError((Object _) => <String, dynamic>{});
 
   Future<void> _open(BuildContext context, String url) async {
     final uri = Uri.parse(url);
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Impossible d’ouvrir le lien.')),
+        SnackBar(content: Text(context.l10n.t('Impossible d’ouvrir le lien.'))),
       );
     }
   }
@@ -23,7 +29,7 @@ class AboutPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: canvas,
-      appBar: AppBar(title: const Text('À propos')),
+      appBar: AppBar(title: Text(context.l10n.t('À propos'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
@@ -43,7 +49,7 @@ class AboutPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Center(
+          Center(
             child: Text.rich(
               TextSpan(
                 children: [
@@ -69,18 +75,36 @@ class AboutPage extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Center(
-            child: Text(
-              'Version $appVersion',
-              style: const TextStyle(color: muted, fontWeight: FontWeight.w600),
+            child: FutureBuilder<Map<String, dynamic>?>(
+              future: _appInfo,
+              builder: (context, value) => Text(
+                context.l10n.format('Version {version}', {
+                  'version':
+                      appVersion ?? value.data?['version'] as String? ?? '—',
+                }),
+                style: const TextStyle(
+                  color: muted,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 10),
-          const Center(
+          Center(
             child: Text(
-              'Suivi de budget et Mobile Money, conçu pour le Cameroun.',
+              context.l10n.t(
+                'Suivi de budget, banques et services de paiement, partout avec toi.',
+              ),
               textAlign: TextAlign.center,
               style: TextStyle(color: muted, height: 1.4),
             ),
+          ),
+          TextButton(
+            onPressed: () => showLicensePage(
+              context: context,
+              applicationName: 'PocheNette',
+            ),
+            child: Text(context.l10n.t('Licences et sources des données')),
           ),
           const SizedBox(height: 24),
           Card(
@@ -89,12 +113,12 @@ class AboutPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Édité par',
+                  Text(
+                    context.l10n.t('Édité par'),
                     style: TextStyle(color: muted, fontSize: 12),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
+                  Text(
                     BrandConstants.publisherName,
                     style: TextStyle(
                       fontSize: 20,
@@ -117,7 +141,7 @@ class AboutPage extends StatelessWidget {
                       onPressed: () =>
                           _open(context, BrandConstants.publisherUrl),
                       icon: const Icon(Icons.language_rounded),
-                      label: const Text('Visiter www.koryx.net'),
+                      label: Text(context.l10n.t('Visiter www.koryx.net')),
                     ),
                   ),
                 ],
@@ -128,15 +152,15 @@ class AboutPage extends StatelessWidget {
           Card(
             child: ListTile(
               leading: const IconPlate(Icons.description_outlined),
-              title: const Text('Conditions générales d’utilisation'),
-              subtitle: const Text('Lire les CGU sur koryx.net'),
+              title: Text(context.l10n.t('Conditions générales d’utilisation')),
+              subtitle: Text(context.l10n.t('Lire les CGU sur koryx.net')),
               trailing: const Icon(Icons.open_in_new_rounded),
               onTap: () => _open(context, BrandConstants.termsUrl),
             ),
           ),
           const SizedBox(height: 18),
           Text(
-            '© ${DateTime.now().year} ${BrandConstants.publisherName}. Tous droits réservés.',
+            '© ${DateTime.now().year} ${BrandConstants.publisherName}. ${context.l10n.t('Tous droits réservés.')}',
             textAlign: TextAlign.center,
             style: const TextStyle(color: muted, fontSize: 12),
           ),

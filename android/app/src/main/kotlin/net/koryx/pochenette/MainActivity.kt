@@ -35,30 +35,28 @@ class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val state = getSharedPreferences("pochenette", MODE_PRIVATE)
-        val secure = getSharedPreferences("pochenette_secure", MODE_PRIVATE)
+        val vault = SecureVault(this)
+        val backup = BackupBridge(this)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "pochenette/backup").setMethodCallHandler(backup::handle)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "pochenette/local")
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
+                "appInfo" -> {
+                    val info = packageManager.getPackageInfo(packageName, 0)
+                    result.success(mapOf("version" to info.versionName, "build" to if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode.toString() else info.versionCode.toString()))
+                }
                 "load" -> result.success(state.getString("state", null))
                 "save" -> {
                     val saved = state.edit().putString("state", call.arguments as String).commit()
                     if (saved) result.success(null) else result.error("SAVE", "Écriture impossible", null)
                 }
-                "secureGet" -> result.success(secure.getString(call.arguments as String, null))
-                "secureSet" -> {
-                    @Suppress("UNCHECKED_CAST")
-                    val args = call.arguments as? Map<String, Any?>
-                    val key = args?.get("key") as? String
-                    if (key.isNullOrEmpty()) {
-                        result.error("SECURE", "Clé manquante", null)
-                    } else {
-                        val value = args?.get("value") as? String
-                        val editor = secure.edit()
-                        if (value == null) editor.remove(key) else editor.putString(key, value)
-                        if (editor.commit()) result.success(true)
-                        else result.error("SECURE", "Écriture sécurisée impossible", null)
-                    }
-                }
+                "secureGet" -> try { result.success(vault.read(call.arguments as String)) }
+                    catch (_: Exception) { result.error("SECURE", "Secure storage unavailable", null) }
+                "secureSet" -> try {
+                    val name = call.argument<String>("key") ?: error("Missing key")
+                    vault.write(name, call.argument<String>("value"))
+                    result.success(null)
+                } catch (_: Exception) { result.error("SECURE", "Secure storage unavailable", null) }
                 "dialUssd" -> {
                     try {
                         val code = call.arguments as String

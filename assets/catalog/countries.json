@@ -1,0 +1,5610 @@
+[
+  {
+    "code": "AD",
+    "names": {
+      "fr": "Andorre",
+      "en": "Andorra",
+      "es": "Andorra",
+      "pt": "Andorra",
+      "ar": "أندورا",
+      "sw": "Andorra"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "ca",
+      "es",
+      "fr"
+    ]
+  },
+  {
+    "code": "AE",
+    "names": {
+      "fr": "Émirats arabes unis",
+      "en": "United Arab Emirates",
+      "es": "Emiratos Árabes Unidos",
+      "pt": "Emirados Árabes Unidos",
+      "ar": "الإمارات العربية المتحدة",
+      "sw": "Falme za Kiarabu"
+    },
+    "currencies": [
+      "AED"
+    ],
+    "languages": [
+      "ar",
+      "bal",
+      "en",
+      "fa",
+      "ml",
+      "ps"
+    ]
+  },
+  {
+    "code": "AF",
+    "names": {
+      "fr": "Afghanistan",
+      "en": "Afghanistan",
+      "es": "Afganistán",
+      "pt": "Afeganistão",
+      "ar": "أفغانستان",
+      "sw": "Afghanistan"
+    },
+    "currencies": [
+      "AFN"
+    ],
+    "languages": [
+      "bgn",
+      "fa",
+      "haz",
+      "kaa",
+      "kk_Arab",
+      "prd",
+      "ps",
+      "tk",
+      "ug",
+      "uz_Arab"
+    ]
+  },
+  {
+    "code": "AG",
+    "names": {
+      "fr": "Antigua-et-Barbuda",
+      "en": "Antigua & Barbuda",
+      "es": "Antigua y Barbuda",
+      "pt": "Antígua e Barbuda",
+      "ar": "أنتيغوا وبربودا",
+      "sw": "Antigua na Barbuda"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en",
+      "pt"
+    ]
+  },
+  {
+    "code": "AI",
+    "names": {
+      "fr": "Anguilla",
+      "en": "Anguilla",
+      "es": "Anguila",
+      "pt": "Anguila",
+      "ar": "أنغويلا",
+      "sw": "Anguilla"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "AL",
+    "names": {
+      "fr": "Albanie",
+      "en": "Albania",
+      "es": "Albania",
+      "pt": "Albânia",
+      "ar": "ألبانيا",
+      "sw": "Albania"
+    },
+    "currencies": [
+      "ALL"
+    ],
+    "languages": [
+      "el",
+      "mk",
+      "sq"
+    ]
+  },
+  {
+    "code": "AM",
+    "names": {
+      "fr": "Arménie",
+      "en": "Armenia",
+      "es": "Armenia",
+      "pt": "Armênia",
+      "ar": "أرمينيا",
+      "sw": "Armenia"
+    },
+    "currencies": [
+      "AMD"
+    ],
+    "languages": [
+      "az",
+      "hy",
+      "ku",
+      "ku_Cyrl",
+      "ru"
+    ]
+  },
+  {
+    "code": "AO",
+    "names": {
+      "fr": "Angola",
+      "en": "Angola",
+      "es": "Angola",
+      "pt": "Angola",
+      "ar": "أنغولا",
+      "sw": "Angola"
+    },
+    "currencies": [
+      "AOA"
+    ],
+    "languages": [
+      "kmb",
+      "ln",
+      "pt",
+      "umb"
+    ]
+  },
+  {
+    "code": "AQ",
+    "names": {
+      "fr": "Antarctique",
+      "en": "Antarctica",
+      "es": "Antártida",
+      "pt": "Antártida",
+      "ar": "أنتاركتيكا",
+      "sw": "Antaktiki"
+    },
+    "currencies": [],
+    "languages": [
+      "und"
+    ]
+  },
+  {
+    "code": "AR",
+    "names": {
+      "fr": "Argentine",
+      "en": "Argentina",
+      "es": "Argentina",
+      "pt": "Argentina",
+      "ar": "الأرجنتين",
+      "sw": "Ajentina"
+    },
+    "currencies": [
+      "ARS"
+    ],
+    "languages": [
+      "cy",
+      "en",
+      "es",
+      "gn"
+    ]
+  },
+  {
+    "code": "AS",
+    "names": {
+      "fr": "Samoa américaines",
+      "en": "American Samoa",
+      "es": "Samoa Americana",
+      "pt": "Samoa Americana",
+      "ar": "ساموا الأمريكية",
+      "sw": "Samoa ya Marekani"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en",
+      "sm"
+    ]
+  },
+  {
+    "code": "AT",
+    "names": {
+      "fr": "Autriche",
+      "en": "Austria",
+      "es": "Austria",
+      "pt": "Áustria",
+      "ar": "النمسا",
+      "sw": "Austria"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "bar",
+      "de",
+      "en",
+      "fr",
+      "hr",
+      "hu",
+      "it",
+      "sl"
+    ]
+  },
+  {
+    "code": "AU",
+    "names": {
+      "fr": "Australie",
+      "en": "Australia",
+      "es": "Australia",
+      "pt": "Austrália",
+      "ar": "أستراليا",
+      "sw": "Australia"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "en",
+      "hnj",
+      "it",
+      "wbp",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "AW",
+    "names": {
+      "fr": "Aruba",
+      "en": "Aruba",
+      "es": "Aruba",
+      "pt": "Aruba",
+      "ar": "أروبا",
+      "sw": "Aruba"
+    },
+    "currencies": [
+      "AWG"
+    ],
+    "languages": [
+      "en",
+      "nl",
+      "pap"
+    ]
+  },
+  {
+    "code": "AX",
+    "names": {
+      "fr": "Îles Åland",
+      "en": "Åland Islands",
+      "es": "Islas Aland",
+      "pt": "Ilhas Aland",
+      "ar": "جزر آلاند",
+      "sw": "Visiwa vya Aland"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "sv"
+    ]
+  },
+  {
+    "code": "AZ",
+    "names": {
+      "fr": "Azerbaïdjan",
+      "en": "Azerbaijan",
+      "es": "Azerbaiyán",
+      "pt": "Azerbaijão",
+      "ar": "أذربيجان",
+      "sw": "Azerbaijani"
+    },
+    "currencies": [
+      "AZN"
+    ],
+    "languages": [
+      "az",
+      "az_Cyrl",
+      "ku",
+      "ku_Cyrl",
+      "tkr",
+      "tly",
+      "ttt"
+    ]
+  },
+  {
+    "code": "BA",
+    "names": {
+      "fr": "Bosnie-Herzégovine",
+      "en": "Bosnia & Herzegovina",
+      "es": "Bosnia y Herzegovina",
+      "pt": "Bósnia e Herzegovina",
+      "ar": "البوسنة والهرسك",
+      "sw": "Bosnia na Hezegovina"
+    },
+    "currencies": [
+      "BAM"
+    ],
+    "languages": [
+      "bs",
+      "bs_Cyrl",
+      "en",
+      "hr",
+      "sr",
+      "sr_Latn"
+    ]
+  },
+  {
+    "code": "BB",
+    "names": {
+      "fr": "Barbade",
+      "en": "Barbados",
+      "es": "Barbados",
+      "pt": "Barbados",
+      "ar": "بربادوس",
+      "sw": "Babadosi"
+    },
+    "currencies": [
+      "BBD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "BD",
+    "names": {
+      "fr": "Bangladesh",
+      "en": "Bangladesh",
+      "es": "Bangladés",
+      "pt": "Bangladesh",
+      "ar": "بنغلاديش",
+      "sw": "Bangladeshi"
+    },
+    "currencies": [
+      "BDT"
+    ],
+    "languages": [
+      "bn",
+      "ccp",
+      "en",
+      "grt",
+      "mni",
+      "mro",
+      "my",
+      "rhg",
+      "rkt",
+      "syl"
+    ]
+  },
+  {
+    "code": "BE",
+    "names": {
+      "fr": "Belgique",
+      "en": "Belgium",
+      "es": "Bélgica",
+      "pt": "Bélgica",
+      "ar": "بلجيكا",
+      "sw": "Ubelgiji"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "fr",
+      "nl",
+      "vls",
+      "wa"
+    ]
+  },
+  {
+    "code": "BF",
+    "names": {
+      "fr": "Burkina Faso",
+      "en": "Burkina Faso",
+      "es": "Burkina Faso",
+      "pt": "Burquina Faso",
+      "ar": "بوركينا فاسو",
+      "sw": "Bukinafaso"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "dyu",
+      "ff",
+      "ff_Adlm",
+      "fr",
+      "mos"
+    ]
+  },
+  {
+    "code": "BG",
+    "names": {
+      "fr": "Bulgarie",
+      "en": "Bulgaria",
+      "es": "Bulgaria",
+      "pt": "Bulgária",
+      "ar": "بلغاريا",
+      "sw": "Bulgaria"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "bg",
+      "de",
+      "en",
+      "ru",
+      "tr"
+    ]
+  },
+  {
+    "code": "BH",
+    "names": {
+      "fr": "Bahreïn",
+      "en": "Bahrain",
+      "es": "Baréin",
+      "pt": "Barein",
+      "ar": "البحرين",
+      "sw": "Bahareni"
+    },
+    "currencies": [
+      "BHD"
+    ],
+    "languages": [
+      "ar",
+      "ml"
+    ]
+  },
+  {
+    "code": "BI",
+    "names": {
+      "fr": "Burundi",
+      "en": "Burundi",
+      "es": "Burundi",
+      "pt": "Burundi",
+      "ar": "بوروندي",
+      "sw": "Burundi"
+    },
+    "currencies": [
+      "BIF"
+    ],
+    "languages": [
+      "en",
+      "fr",
+      "rn",
+      "sw"
+    ]
+  },
+  {
+    "code": "BJ",
+    "names": {
+      "fr": "Bénin",
+      "en": "Benin",
+      "es": "Benín",
+      "pt": "Benin",
+      "ar": "بنين",
+      "sw": "Benini"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "blo",
+      "fon",
+      "fr",
+      "yo"
+    ]
+  },
+  {
+    "code": "BL",
+    "names": {
+      "fr": "Saint-Barthélemy",
+      "en": "St. Barthélemy",
+      "es": "San Bartolomé",
+      "pt": "São Bartolomeu",
+      "ar": "سان بارتليمي",
+      "sw": "St. Barthelemy"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  {
+    "code": "BM",
+    "names": {
+      "fr": "Bermudes",
+      "en": "Bermuda",
+      "es": "Bermudas",
+      "pt": "Bermudas",
+      "ar": "برمودا",
+      "sw": "Bermuda"
+    },
+    "currencies": [
+      "BMD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "BN",
+    "names": {
+      "fr": "Brunei",
+      "en": "Brunei",
+      "es": "Brunéi",
+      "pt": "Brunei",
+      "ar": "بروناي",
+      "sw": "Brunei"
+    },
+    "currencies": [
+      "BND"
+    ],
+    "languages": [
+      "en",
+      "ms",
+      "ms_Arab",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "BO",
+    "names": {
+      "fr": "Bolivie",
+      "en": "Bolivia",
+      "es": "Bolivia",
+      "pt": "Bolívia",
+      "ar": "بوليفيا",
+      "sw": "Bolivia"
+    },
+    "currencies": [
+      "BOB"
+    ],
+    "languages": [
+      "aro",
+      "ay",
+      "es",
+      "gn",
+      "qu"
+    ]
+  },
+  {
+    "code": "BQ",
+    "names": {
+      "fr": "Pays-Bas caribéens",
+      "en": "Caribbean Netherlands",
+      "es": "Caribe neerlandés",
+      "pt": "Países Baixos Caribenhos",
+      "ar": "هولندا الكاريبية",
+      "sw": "Uholanzi ya Karibiani"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "nl",
+      "pap"
+    ]
+  },
+  {
+    "code": "BR",
+    "names": {
+      "fr": "Brésil",
+      "en": "Brazil",
+      "es": "Brasil",
+      "pt": "Brasil",
+      "ar": "البرازيل",
+      "sw": "Brazili"
+    },
+    "currencies": [
+      "BRL"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "gub",
+      "hrx",
+      "it",
+      "ja",
+      "kgp",
+      "ko",
+      "pt",
+      "vec",
+      "xav",
+      "yrl"
+    ]
+  },
+  {
+    "code": "BS",
+    "names": {
+      "fr": "Bahamas",
+      "en": "Bahamas",
+      "es": "Bahamas",
+      "pt": "Bahamas",
+      "ar": "جزر البهاما",
+      "sw": "Bahama"
+    },
+    "currencies": [
+      "BSD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "BT",
+    "names": {
+      "fr": "Bhoutan",
+      "en": "Bhutan",
+      "es": "Bután",
+      "pt": "Butão",
+      "ar": "بوتان",
+      "sw": "Bhutan"
+    },
+    "currencies": [
+      "BTN",
+      "INR"
+    ],
+    "languages": [
+      "dz",
+      "en",
+      "lep",
+      "ne",
+      "tsj"
+    ]
+  },
+  {
+    "code": "BV",
+    "names": {
+      "fr": "Île Bouvet",
+      "en": "Bouvet Island",
+      "es": "Isla Bouvet",
+      "pt": "Ilha Bouvet",
+      "ar": "جزيرة بوفيه",
+      "sw": "Kisiwa cha Bouvet"
+    },
+    "currencies": [
+      "NOK"
+    ],
+    "languages": [
+      "no"
+    ]
+  },
+  {
+    "code": "BW",
+    "names": {
+      "fr": "Botswana",
+      "en": "Botswana",
+      "es": "Botsuana",
+      "pt": "Botsuana",
+      "ar": "بوتسوانا",
+      "sw": "Botswana"
+    },
+    "currencies": [
+      "BWP"
+    ],
+    "languages": [
+      "af",
+      "en",
+      "tn"
+    ]
+  },
+  {
+    "code": "BY",
+    "names": {
+      "fr": "Biélorussie",
+      "en": "Belarus",
+      "es": "Bielorrusia",
+      "pt": "Bielorrússia",
+      "ar": "بيلاروس",
+      "sw": "Belarusi"
+    },
+    "currencies": [
+      "BYN"
+    ],
+    "languages": [
+      "be",
+      "ru"
+    ]
+  },
+  {
+    "code": "BZ",
+    "names": {
+      "fr": "Belize",
+      "en": "Belize",
+      "es": "Belice",
+      "pt": "Belize",
+      "ar": "بليز",
+      "sw": "Belize"
+    },
+    "currencies": [
+      "BZD"
+    ],
+    "languages": [
+      "bzj",
+      "cab",
+      "en",
+      "es",
+      "kek",
+      "mop"
+    ]
+  },
+  {
+    "code": "CA",
+    "names": {
+      "fr": "Canada",
+      "en": "Canada",
+      "es": "Canadá",
+      "pt": "Canadá",
+      "ar": "كندا",
+      "sw": "Kanada"
+    },
+    "currencies": [
+      "CAD"
+    ],
+    "languages": [
+      "ar",
+      "atj",
+      "bla",
+      "bn",
+      "chp",
+      "clc",
+      "cr",
+      "crg",
+      "crk",
+      "crl",
+      "csw",
+      "dak",
+      "de",
+      "den",
+      "dgr",
+      "el",
+      "en",
+      "es",
+      "fa",
+      "fil",
+      "fr",
+      "gu",
+      "gwi",
+      "hi",
+      "hr",
+      "hu",
+      "hur",
+      "it",
+      "iu",
+      "iu_Latn",
+      "ja",
+      "ko",
+      "kwk",
+      "lil",
+      "mic",
+      "moe",
+      "moh",
+      "nl",
+      "nsk",
+      "oj",
+      "ojs",
+      "ojw",
+      "oka",
+      "pa",
+      "pdt",
+      "pl",
+      "pqm",
+      "pt",
+      "ro",
+      "ru",
+      "so",
+      "sr",
+      "ta",
+      "tr",
+      "uk",
+      "ur",
+      "vi",
+      "war",
+      "yue",
+      "zh"
+    ]
+  },
+  {
+    "code": "CC",
+    "names": {
+      "fr": "Îles Cocos",
+      "en": "Cocos (Keeling) Islands",
+      "es": "Islas Cocos",
+      "pt": "Ilhas Cocos (Keeling)",
+      "ar": "جزر كوكوس (كيلينغ)",
+      "sw": "Visiwa vya Cocos (Keeling)"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "en",
+      "ms_Arab"
+    ]
+  },
+  {
+    "code": "CD",
+    "names": {
+      "fr": "Congo-Kinshasa",
+      "en": "Congo - Kinshasa",
+      "es": "República Democrática del Congo",
+      "pt": "Congo - Kinshasa",
+      "ar": "الكونغو - كينشاسا",
+      "sw": "Kongo - Kinshasa"
+    },
+    "currencies": [
+      "CDF"
+    ],
+    "languages": [
+      "fr",
+      "kg",
+      "ln",
+      "lol",
+      "lu",
+      "lua",
+      "rw",
+      "sw"
+    ]
+  },
+  {
+    "code": "CF",
+    "names": {
+      "fr": "République centrafricaine",
+      "en": "Central African Republic",
+      "es": "República Centroafricana",
+      "pt": "República Centro-Africana",
+      "ar": "جمهورية أفريقيا الوسطى",
+      "sw": "Jamhuri ya Afrika ya Kati"
+    },
+    "currencies": [
+      "XAF"
+    ],
+    "languages": [
+      "fr",
+      "ln",
+      "sg"
+    ]
+  },
+  {
+    "code": "CG",
+    "names": {
+      "fr": "Congo-Brazzaville",
+      "en": "Congo - Brazzaville",
+      "es": "Congo",
+      "pt": "República do Congo",
+      "ar": "الكونغو - برازافيل",
+      "sw": "Kongo - Brazzaville"
+    },
+    "currencies": [
+      "XAF"
+    ],
+    "languages": [
+      "fr",
+      "ln"
+    ]
+  },
+  {
+    "code": "CH",
+    "names": {
+      "fr": "Suisse",
+      "en": "Switzerland",
+      "es": "Suiza",
+      "pt": "Suíça",
+      "ar": "سويسرا",
+      "sw": "Uswisi"
+    },
+    "currencies": [
+      "CHF"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "fr",
+      "gsw",
+      "it",
+      "lmo",
+      "pt",
+      "rm",
+      "rmo",
+      "wae"
+    ]
+  },
+  {
+    "code": "CI",
+    "names": {
+      "fr": "Côte d’Ivoire",
+      "en": "Côte d’Ivoire",
+      "es": "Côte d’Ivoire",
+      "pt": "Costa do Marfim",
+      "ar": "ساحل العاج",
+      "sw": "Cote d’Ivoire"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "bci",
+      "dnj",
+      "fr",
+      "kfo",
+      "sef"
+    ]
+  },
+  {
+    "code": "CK",
+    "names": {
+      "fr": "Îles Cook",
+      "en": "Cook Islands",
+      "es": "Islas Cook",
+      "pt": "Ilhas Cook",
+      "ar": "جزر كوك",
+      "sw": "Visiwa vya Cook"
+    },
+    "currencies": [
+      "NZD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "CL",
+    "names": {
+      "fr": "Chili",
+      "en": "Chile",
+      "es": "Chile",
+      "pt": "Chile",
+      "ar": "تشيلي",
+      "sw": "Chile"
+    },
+    "currencies": [
+      "CLP"
+    ],
+    "languages": [
+      "arn",
+      "en",
+      "es"
+    ]
+  },
+  {
+    "code": "CM",
+    "names": {
+      "fr": "Cameroun",
+      "en": "Cameroon",
+      "es": "Camerún",
+      "pt": "Camarões",
+      "ar": "الكاميرون",
+      "sw": "Kameruni"
+    },
+    "currencies": [
+      "XAF"
+    ],
+    "languages": [
+      "agq",
+      "ar",
+      "bas",
+      "bax",
+      "bbj",
+      "bfd",
+      "bkm",
+      "bss",
+      "bum",
+      "byv",
+      "dua",
+      "en",
+      "ewo",
+      "ff",
+      "ff_Adlm",
+      "fr",
+      "ha_Arab",
+      "jgo",
+      "ken",
+      "kkj",
+      "ksf",
+      "maf",
+      "mgo",
+      "mua",
+      "nmg",
+      "nnh",
+      "yav",
+      "ybb"
+    ]
+  },
+  {
+    "code": "CN",
+    "names": {
+      "fr": "Chine",
+      "en": "China",
+      "es": "China",
+      "pt": "China",
+      "ar": "الصين",
+      "sw": "Uchina"
+    },
+    "currencies": [
+      "CNY"
+    ],
+    "languages": [
+      "bo",
+      "en",
+      "gan",
+      "hak",
+      "hnj",
+      "hsn",
+      "ii",
+      "khb",
+      "kk_Arab",
+      "ko",
+      "ky_Arab",
+      "lcp",
+      "lis",
+      "lzh",
+      "mn_Mong",
+      "mww",
+      "nan",
+      "nxq",
+      "ru",
+      "stu_Tale",
+      "tdd",
+      "ug",
+      "uz_Cyrl",
+      "vi",
+      "wuu",
+      "yue",
+      "yue_Hans",
+      "za",
+      "zh"
+    ]
+  },
+  {
+    "code": "CO",
+    "names": {
+      "fr": "Colombie",
+      "en": "Colombia",
+      "es": "Colombia",
+      "pt": "Colômbia",
+      "ar": "كولومبيا",
+      "sw": "Kolombia"
+    },
+    "currencies": [
+      "COP"
+    ],
+    "languages": [
+      "es",
+      "guc",
+      "yrl"
+    ]
+  },
+  {
+    "code": "CR",
+    "names": {
+      "fr": "Costa Rica",
+      "en": "Costa Rica",
+      "es": "Costa Rica",
+      "pt": "Costa Rica",
+      "ar": "كوستاريكا",
+      "sw": "Kostarika"
+    },
+    "currencies": [
+      "CRC"
+    ],
+    "languages": [
+      "es"
+    ]
+  },
+  {
+    "code": "CU",
+    "names": {
+      "fr": "Cuba",
+      "en": "Cuba",
+      "es": "Cuba",
+      "pt": "Cuba",
+      "ar": "كوبا",
+      "sw": "Kuba"
+    },
+    "currencies": [
+      "CUP"
+    ],
+    "languages": [
+      "es"
+    ]
+  },
+  {
+    "code": "CV",
+    "names": {
+      "fr": "Cap-Vert",
+      "en": "Cape Verde",
+      "es": "Cabo Verde",
+      "pt": "Cabo Verde",
+      "ar": "الرأس الأخضر",
+      "sw": "Cape Verde"
+    },
+    "currencies": [
+      "CVE"
+    ],
+    "languages": [
+      "kea",
+      "pt"
+    ]
+  },
+  {
+    "code": "CW",
+    "names": {
+      "fr": "Curaçao",
+      "en": "Curaçao",
+      "es": "Curazao",
+      "pt": "Curaçao",
+      "ar": "كوراساو",
+      "sw": "Curacao"
+    },
+    "currencies": [
+      "XCG"
+    ],
+    "languages": [
+      "es",
+      "nl",
+      "pap"
+    ]
+  },
+  {
+    "code": "CX",
+    "names": {
+      "fr": "Île Christmas",
+      "en": "Christmas Island",
+      "es": "Isla de Navidad",
+      "pt": "Ilha Christmas",
+      "ar": "جزيرة كريسماس",
+      "sw": "Kisiwa cha Krismasi"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "CY",
+    "names": {
+      "fr": "Chypre",
+      "en": "Cyprus",
+      "es": "Chipre",
+      "pt": "Chipre",
+      "ar": "قبرص",
+      "sw": "Saiprasi"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "ar",
+      "ecy",
+      "el",
+      "en",
+      "fr",
+      "hy",
+      "tr"
+    ]
+  },
+  {
+    "code": "CZ",
+    "names": {
+      "fr": "Tchéquie",
+      "en": "Czechia",
+      "es": "Chequia",
+      "pt": "Tchéquia",
+      "ar": "التشيك",
+      "sw": "Chechia"
+    },
+    "currencies": [
+      "CZK"
+    ],
+    "languages": [
+      "cs",
+      "de",
+      "en",
+      "pl",
+      "sk"
+    ]
+  },
+  {
+    "code": "DE",
+    "names": {
+      "fr": "Allemagne",
+      "en": "Germany",
+      "es": "Alemania",
+      "pt": "Alemanha",
+      "ar": "ألمانيا",
+      "sw": "Ujerumani"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "bar",
+      "da",
+      "de",
+      "dsb",
+      "el",
+      "en",
+      "es",
+      "fr",
+      "frr",
+      "frs",
+      "gsw",
+      "hr",
+      "hsb",
+      "it",
+      "ksh",
+      "ku",
+      "nds",
+      "nl",
+      "pfl",
+      "pl",
+      "ru",
+      "stq",
+      "swg",
+      "tr",
+      "vmf"
+    ]
+  },
+  {
+    "code": "DJ",
+    "names": {
+      "fr": "Djibouti",
+      "en": "Djibouti",
+      "es": "Yibuti",
+      "pt": "Djibuti",
+      "ar": "جيبوتي",
+      "sw": "Jibuti"
+    },
+    "currencies": [
+      "DJF"
+    ],
+    "languages": [
+      "aa",
+      "ar",
+      "fr",
+      "so"
+    ]
+  },
+  {
+    "code": "DK",
+    "names": {
+      "fr": "Danemark",
+      "en": "Denmark",
+      "es": "Dinamarca",
+      "pt": "Dinamarca",
+      "ar": "الدانمرك",
+      "sw": "Denmaki"
+    },
+    "currencies": [
+      "DKK"
+    ],
+    "languages": [
+      "da",
+      "de",
+      "en",
+      "fo",
+      "jut",
+      "kl",
+      "sv"
+    ]
+  },
+  {
+    "code": "DM",
+    "names": {
+      "fr": "Dominique",
+      "en": "Dominica",
+      "es": "Dominica",
+      "pt": "Dominica",
+      "ar": "دومينيكا",
+      "sw": "Dominika"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "DO",
+    "names": {
+      "fr": "République dominicaine",
+      "en": "Dominican Republic",
+      "es": "República Dominicana",
+      "pt": "República Dominicana",
+      "ar": "جمهورية الدومينيكان",
+      "sw": "Jamhuri ya Dominika"
+    },
+    "currencies": [
+      "DOP"
+    ],
+    "languages": [
+      "en",
+      "es"
+    ]
+  },
+  {
+    "code": "DZ",
+    "names": {
+      "fr": "Algérie",
+      "en": "Algeria",
+      "es": "Argelia",
+      "pt": "Argélia",
+      "ar": "الجزائر",
+      "sw": "Aljeria"
+    },
+    "currencies": [
+      "DZD"
+    ],
+    "languages": [
+      "ar",
+      "arq",
+      "en",
+      "fr",
+      "grr",
+      "kab",
+      "mey",
+      "mzb"
+    ]
+  },
+  {
+    "code": "EC",
+    "names": {
+      "fr": "Équateur",
+      "en": "Ecuador",
+      "es": "Ecuador",
+      "pt": "Equador",
+      "ar": "الإكوادور",
+      "sw": "Ekwado"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "es",
+      "qu",
+      "qug"
+    ]
+  },
+  {
+    "code": "EE",
+    "names": {
+      "fr": "Estonie",
+      "en": "Estonia",
+      "es": "Estonia",
+      "pt": "Estônia",
+      "ar": "إستونيا",
+      "sw": "Estonia"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "en",
+      "et",
+      "fi",
+      "ie",
+      "ru",
+      "vro"
+    ]
+  },
+  {
+    "code": "EG",
+    "names": {
+      "fr": "Égypte",
+      "en": "Egypt",
+      "es": "Egipto",
+      "pt": "Egito",
+      "ar": "مصر",
+      "sw": "Misri"
+    },
+    "currencies": [
+      "EGP"
+    ],
+    "languages": [
+      "ar",
+      "arz",
+      "cop",
+      "el",
+      "en"
+    ]
+  },
+  {
+    "code": "EH",
+    "names": {
+      "fr": "Sahara occidental",
+      "en": "Western Sahara",
+      "es": "Sáhara Occidental",
+      "pt": "Saara Ocidental",
+      "ar": "الصحراء الغربية",
+      "sw": "Sahara Magharibi"
+    },
+    "currencies": [
+      "MAD"
+    ],
+    "languages": [
+      "ar",
+      "mey"
+    ]
+  },
+  {
+    "code": "ER",
+    "names": {
+      "fr": "Érythrée",
+      "en": "Eritrea",
+      "es": "Eritrea",
+      "pt": "Eritreia",
+      "ar": "إريتريا",
+      "sw": "Eritrea"
+    },
+    "currencies": [
+      "ERN"
+    ],
+    "languages": [
+      "aa",
+      "ar",
+      "byn",
+      "en",
+      "ssy",
+      "ti",
+      "tig"
+    ]
+  },
+  {
+    "code": "ES",
+    "names": {
+      "fr": "Espagne",
+      "en": "Spain",
+      "es": "España",
+      "pt": "Espanha",
+      "ar": "إسبانيا",
+      "sw": "Uhispania"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "an",
+      "ast",
+      "ca",
+      "en",
+      "es",
+      "eu",
+      "ext",
+      "gl",
+      "oc"
+    ]
+  },
+  {
+    "code": "ET",
+    "names": {
+      "fr": "Éthiopie",
+      "en": "Ethiopia",
+      "es": "Etiopía",
+      "pt": "Etiópia",
+      "ar": "إثيوبيا",
+      "sw": "Ethiopia"
+    },
+    "currencies": [
+      "ETB"
+    ],
+    "languages": [
+      "aa",
+      "am",
+      "en",
+      "gez",
+      "om",
+      "sid",
+      "so",
+      "ti",
+      "wal"
+    ]
+  },
+  {
+    "code": "FI",
+    "names": {
+      "fr": "Finlande",
+      "en": "Finland",
+      "es": "Finlandia",
+      "pt": "Finlândia",
+      "ar": "فنلندا",
+      "sw": "Ufini"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "et",
+      "fi",
+      "rmf",
+      "ru",
+      "se",
+      "smn",
+      "sms",
+      "sv"
+    ]
+  },
+  {
+    "code": "FJ",
+    "names": {
+      "fr": "Fidji",
+      "en": "Fiji",
+      "es": "Fiyi",
+      "pt": "Fiji",
+      "ar": "فيجي",
+      "sw": "Fiji"
+    },
+    "currencies": [
+      "FJD"
+    ],
+    "languages": [
+      "en",
+      "fj",
+      "hi",
+      "hif",
+      "rtm"
+    ]
+  },
+  {
+    "code": "FK",
+    "names": {
+      "fr": "Îles Malouines",
+      "en": "Falkland Islands",
+      "es": "Islas Malvinas",
+      "pt": "Ilhas Malvinas",
+      "ar": "جزر فوكلاند",
+      "sw": "Visiwa vya Falkland"
+    },
+    "currencies": [
+      "FKP"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "FM",
+    "names": {
+      "fr": "Micronésie",
+      "en": "Micronesia",
+      "es": "Micronesia",
+      "pt": "Micronésia",
+      "ar": "ميكرونيزيا",
+      "sw": "Mikronesia"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "chk",
+      "en",
+      "kos",
+      "pon",
+      "uli",
+      "yap"
+    ]
+  },
+  {
+    "code": "FO",
+    "names": {
+      "fr": "Îles Féroé",
+      "en": "Faroe Islands",
+      "es": "Islas Feroe",
+      "pt": "Ilhas Faroé",
+      "ar": "جزر فارو",
+      "sw": "Visiwa vya Faroe"
+    },
+    "currencies": [
+      "DKK"
+    ],
+    "languages": [
+      "fo"
+    ]
+  },
+  {
+    "code": "FR",
+    "names": {
+      "fr": "France",
+      "en": "France",
+      "es": "Francia",
+      "pt": "França",
+      "ar": "فرنسا",
+      "sw": "Ufaransa"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "br",
+      "ca",
+      "co",
+      "de",
+      "en",
+      "es",
+      "eu",
+      "fr",
+      "frp",
+      "gsw",
+      "hnj",
+      "ia",
+      "it",
+      "mww",
+      "nl",
+      "oc",
+      "pcd",
+      "pt"
+    ]
+  },
+  {
+    "code": "GA",
+    "names": {
+      "fr": "Gabon",
+      "en": "Gabon",
+      "es": "Gabón",
+      "pt": "Gabão",
+      "ar": "الغابون",
+      "sw": "Goboni"
+    },
+    "currencies": [
+      "XAF"
+    ],
+    "languages": [
+      "fr",
+      "puu"
+    ]
+  },
+  {
+    "code": "GB",
+    "names": {
+      "fr": "Royaume-Uni",
+      "en": "United Kingdom",
+      "es": "Reino Unido",
+      "pt": "Reino Unido",
+      "ar": "المملكة المتحدة",
+      "sw": "Ufalme wa Muungano"
+    },
+    "currencies": [
+      "GBP"
+    ],
+    "languages": [
+      "ar",
+      "bn",
+      "cy",
+      "de",
+      "en",
+      "en_Shaw",
+      "es",
+      "fr",
+      "ga",
+      "gd",
+      "gu",
+      "it",
+      "kw",
+      "lt",
+      "pa",
+      "pi",
+      "pl",
+      "pt",
+      "ro",
+      "sco",
+      "so",
+      "ta",
+      "tr",
+      "ur",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "GD",
+    "names": {
+      "fr": "Grenade",
+      "en": "Grenada",
+      "es": "Granada",
+      "pt": "Granada",
+      "ar": "غرينادا",
+      "sw": "Grenada"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "GE",
+    "names": {
+      "fr": "Géorgie",
+      "en": "Georgia",
+      "es": "Georgia",
+      "pt": "Geórgia",
+      "ar": "جورجيا",
+      "sw": "Jojia"
+    },
+    "currencies": [
+      "GEL"
+    ],
+    "languages": [
+      "ab",
+      "hy",
+      "ka",
+      "ku_Cyrl",
+      "lzz_Geor",
+      "os",
+      "ru",
+      "xmf"
+    ]
+  },
+  {
+    "code": "GF",
+    "names": {
+      "fr": "Guyane française",
+      "en": "French Guiana",
+      "es": "Guayana Francesa",
+      "pt": "Guiana Francesa",
+      "ar": "غويانا الفرنسية",
+      "sw": "Guiana ya Ufaransa"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr",
+      "gcr",
+      "hnj",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "GG",
+    "names": {
+      "fr": "Guernesey",
+      "en": "Guernsey",
+      "es": "Guernesey",
+      "pt": "Guernsey",
+      "ar": "غيرنزي",
+      "sw": "Guernsey"
+    },
+    "currencies": [
+      "GBP"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "GH",
+    "names": {
+      "fr": "Ghana",
+      "en": "Ghana",
+      "es": "Ghana",
+      "pt": "Gana",
+      "ar": "غانا",
+      "sw": "Ghana"
+    },
+    "currencies": [
+      "GHS"
+    ],
+    "languages": [
+      "abr",
+      "ada",
+      "ak",
+      "ee",
+      "en",
+      "ff",
+      "ff_Adlm",
+      "gaa",
+      "gur",
+      "ha",
+      "nzi",
+      "saf"
+    ]
+  },
+  {
+    "code": "GI",
+    "names": {
+      "fr": "Gibraltar",
+      "en": "Gibraltar",
+      "es": "Gibraltar",
+      "pt": "Gibraltar",
+      "ar": "جبل طارق",
+      "sw": "Gibraltar"
+    },
+    "currencies": [
+      "GIP"
+    ],
+    "languages": [
+      "en",
+      "es"
+    ]
+  },
+  {
+    "code": "GL",
+    "names": {
+      "fr": "Groenland",
+      "en": "Greenland",
+      "es": "Groenlandia",
+      "pt": "Groenlândia",
+      "ar": "غرينلاند",
+      "sw": "Greenland"
+    },
+    "currencies": [
+      "DKK"
+    ],
+    "languages": [
+      "da",
+      "kl"
+    ]
+  },
+  {
+    "code": "GM",
+    "names": {
+      "fr": "Gambie",
+      "en": "Gambia",
+      "es": "Gambia",
+      "pt": "Gâmbia",
+      "ar": "غامبيا",
+      "sw": "Gambia"
+    },
+    "currencies": [
+      "GMD"
+    ],
+    "languages": [
+      "en",
+      "ff",
+      "ff_Adlm",
+      "man",
+      "man_Nkoo"
+    ]
+  },
+  {
+    "code": "GN",
+    "names": {
+      "fr": "Guinée",
+      "en": "Guinea",
+      "es": "Guinea",
+      "pt": "Guiné",
+      "ar": "غينيا",
+      "sw": "Gine"
+    },
+    "currencies": [
+      "GNF"
+    ],
+    "languages": [
+      "ff",
+      "ff_Adlm",
+      "fr",
+      "kpe",
+      "man",
+      "man_Nkoo",
+      "nqo",
+      "sus"
+    ]
+  },
+  {
+    "code": "GP",
+    "names": {
+      "fr": "Guadeloupe",
+      "en": "Guadeloupe",
+      "es": "Guadalupe",
+      "pt": "Guadalupe",
+      "ar": "غوادلوب",
+      "sw": "Guadeloupe"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  {
+    "code": "GQ",
+    "names": {
+      "fr": "Guinée équatoriale",
+      "en": "Equatorial Guinea",
+      "es": "Guinea Ecuatorial",
+      "pt": "Guiné Equatorial",
+      "ar": "غينيا الاستوائية",
+      "sw": "Guinea ya Ikweta"
+    },
+    "currencies": [
+      "XAF"
+    ],
+    "languages": [
+      "bvb",
+      "es",
+      "fan",
+      "fr",
+      "pt"
+    ]
+  },
+  {
+    "code": "GR",
+    "names": {
+      "fr": "Grèce",
+      "en": "Greece",
+      "es": "Grecia",
+      "pt": "Grécia",
+      "ar": "اليونان",
+      "sw": "Ugiriki"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "bg",
+      "de",
+      "el",
+      "en",
+      "fr",
+      "gmy",
+      "grc",
+      "mk",
+      "pnt",
+      "sq",
+      "tr",
+      "tsd"
+    ]
+  },
+  {
+    "code": "GS",
+    "names": {
+      "fr": "Géorgie du Sud-et-les Îles Sandwich du Sud",
+      "en": "South Georgia & South Sandwich Islands",
+      "es": "Islas Georgia del Sur y Sandwich del Sur",
+      "pt": "Ilhas Geórgia do Sul e Sandwich do Sul",
+      "ar": "جورجيا الجنوبية وجزر ساندويتش الجنوبية",
+      "sw": "Visiwa vya Georgia Kusini na Sandwich Kusini"
+    },
+    "currencies": [
+      "GBP"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "GT",
+    "names": {
+      "fr": "Guatemala",
+      "en": "Guatemala",
+      "es": "Guatemala",
+      "pt": "Guatemala",
+      "ar": "غواتيمالا",
+      "sw": "Guatemala"
+    },
+    "currencies": [
+      "GTQ"
+    ],
+    "languages": [
+      "acr",
+      "agu",
+      "caa",
+      "cab",
+      "cac",
+      "cak",
+      "ckz",
+      "en",
+      "es",
+      "itz",
+      "ixl",
+      "jac",
+      "kek",
+      "kjb",
+      "knj",
+      "mam",
+      "mop",
+      "poc",
+      "poh",
+      "quc",
+      "qum",
+      "quv",
+      "ttc",
+      "tzj",
+      "usp",
+      "xin"
+    ]
+  },
+  {
+    "code": "GU",
+    "names": {
+      "fr": "Guam",
+      "en": "Guam",
+      "es": "Guam",
+      "pt": "Guam",
+      "ar": "غوام",
+      "sw": "Guam"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "ch",
+      "en"
+    ]
+  },
+  {
+    "code": "GW",
+    "names": {
+      "fr": "Guinée-Bissau",
+      "en": "Guinea-Bissau",
+      "es": "Guinea-Bisáu",
+      "pt": "Guiné-Bissau",
+      "ar": "غينيا بيساو",
+      "sw": "Ginebisau"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "ff",
+      "ff_Adlm",
+      "fr",
+      "knf",
+      "pt"
+    ]
+  },
+  {
+    "code": "GY",
+    "names": {
+      "fr": "Guyana",
+      "en": "Guyana",
+      "es": "Guyana",
+      "pt": "Guiana",
+      "ar": "غيانا",
+      "sw": "Guyana"
+    },
+    "currencies": [
+      "GYD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "HK",
+    "names": {
+      "fr": "R.A.S. chinoise de Hong Kong",
+      "en": "Hong Kong SAR China",
+      "es": "RAE de Hong Kong (China)",
+      "pt": "Hong Kong, RAE da China",
+      "ar": "هونغ كونغ الصينية (منطقة إدارية خاصة)",
+      "sw": "Hong Kong SAR China"
+    },
+    "currencies": [
+      "HKD"
+    ],
+    "languages": [
+      "en",
+      "yue",
+      "zh",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "HM",
+    "names": {
+      "fr": "Îles Heard-et-MacDonald",
+      "en": "Heard Island & McDonald Islands",
+      "es": "Islas Heard y McDonald",
+      "pt": "Ilhas Heard e McDonald",
+      "ar": "جزيرة هيرد وجزر ماكدونالد",
+      "sw": "Kisiwa cha Heard na Visiwa vya McDonald"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "und"
+    ]
+  },
+  {
+    "code": "HN",
+    "names": {
+      "fr": "Honduras",
+      "en": "Honduras",
+      "es": "Honduras",
+      "pt": "Honduras",
+      "ar": "هندوراس",
+      "sw": "Honduras"
+    },
+    "currencies": [
+      "HNL"
+    ],
+    "languages": [
+      "cab",
+      "en",
+      "es"
+    ]
+  },
+  {
+    "code": "HR",
+    "names": {
+      "fr": "Croatie",
+      "en": "Croatia",
+      "es": "Croacia",
+      "pt": "Croácia",
+      "ar": "كرواتيا",
+      "sw": "Croatia"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "en",
+      "hr",
+      "it",
+      "vec"
+    ]
+  },
+  {
+    "code": "HT",
+    "names": {
+      "fr": "Haïti",
+      "en": "Haiti",
+      "es": "Haití",
+      "pt": "Haiti",
+      "ar": "هايتي",
+      "sw": "Haiti"
+    },
+    "currencies": [
+      "HTG",
+      "USD"
+    ],
+    "languages": [
+      "fr",
+      "ht"
+    ]
+  },
+  {
+    "code": "HU",
+    "names": {
+      "fr": "Hongrie",
+      "en": "Hungary",
+      "es": "Hungría",
+      "pt": "Hungria",
+      "ar": "هنغاريا",
+      "sw": "Hungaria"
+    },
+    "currencies": [
+      "HUF"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "fr",
+      "hr",
+      "hu",
+      "ro",
+      "sk",
+      "sl"
+    ]
+  },
+  {
+    "code": "ID",
+    "names": {
+      "fr": "Indonésie",
+      "en": "Indonesia",
+      "es": "Indonesia",
+      "pt": "Indonésia",
+      "ar": "إندونيسيا",
+      "sw": "Indonesia"
+    },
+    "currencies": [
+      "IDR"
+    ],
+    "languages": [
+      "ace",
+      "aoz",
+      "ban",
+      "ban_Bali",
+      "bbc",
+      "bew",
+      "bjn",
+      "bug",
+      "gay",
+      "gor",
+      "id",
+      "jv",
+      "kaw",
+      "kge",
+      "kvr",
+      "lbw",
+      "ljp",
+      "mad",
+      "mak",
+      "mdr",
+      "min",
+      "ms",
+      "ms_Arab",
+      "mwv",
+      "nij",
+      "rej",
+      "rob",
+      "sas",
+      "sly",
+      "su",
+      "sxn",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "IE",
+    "names": {
+      "fr": "Irlande",
+      "en": "Ireland",
+      "es": "Irlanda",
+      "pt": "Irlanda",
+      "ar": "أيرلندا",
+      "sw": "Ayalandi"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "en",
+      "fr",
+      "ga"
+    ]
+  },
+  {
+    "code": "IL",
+    "names": {
+      "fr": "Israël",
+      "en": "Israel",
+      "es": "Israel",
+      "pt": "Israel",
+      "ar": "إسرائيل",
+      "sw": "Israeli"
+    },
+    "currencies": [
+      "ILS"
+    ],
+    "languages": [
+      "am",
+      "apc",
+      "ar",
+      "en",
+      "he",
+      "hu",
+      "lad",
+      "ml",
+      "pl",
+      "ro",
+      "ru",
+      "ti",
+      "yi"
+    ]
+  },
+  {
+    "code": "IM",
+    "names": {
+      "fr": "Île de Man",
+      "en": "Isle of Man",
+      "es": "Isla de Man",
+      "pt": "Ilha de Man",
+      "ar": "جزيرة مان",
+      "sw": "Kisiwa cha Man"
+    },
+    "currencies": [
+      "GBP"
+    ],
+    "languages": [
+      "en",
+      "gv"
+    ]
+  },
+  {
+    "code": "IN",
+    "names": {
+      "fr": "Inde",
+      "en": "India",
+      "es": "India",
+      "pt": "Índia",
+      "ar": "الهند",
+      "sw": "India"
+    },
+    "currencies": [
+      "INR"
+    ],
+    "languages": [
+      "as",
+      "awa",
+      "bfq",
+      "bft",
+      "bfy",
+      "bgc",
+      "bhb",
+      "bhi",
+      "bho",
+      "bjj",
+      "bn",
+      "bo",
+      "bpy",
+      "bra",
+      "brx",
+      "btv",
+      "ccp",
+      "dcc",
+      "doi",
+      "dv",
+      "dz",
+      "en",
+      "gbm",
+      "gon",
+      "grt",
+      "gu",
+      "hi",
+      "hi_Latn",
+      "hne",
+      "hoc",
+      "hoj",
+      "kfr",
+      "kfy",
+      "kha",
+      "khn",
+      "kht",
+      "kn",
+      "knn",
+      "kok",
+      "kru",
+      "ks",
+      "kxv",
+      "lah",
+      "lep",
+      "lif",
+      "lmn",
+      "mag",
+      "mai",
+      "ml",
+      "mni",
+      "mr",
+      "mrh",
+      "mtr",
+      "mwr",
+      "ne",
+      "njo",
+      "noe",
+      "or",
+      "pa",
+      "pi_Deva",
+      "raj",
+      "ria",
+      "rkt",
+      "sa",
+      "sat",
+      "saz",
+      "sck",
+      "sd",
+      "sd_Deva",
+      "srx",
+      "swv",
+      "ta",
+      "tcy",
+      "te",
+      "unr",
+      "unx",
+      "ur",
+      "wbq",
+      "wbr",
+      "wsg",
+      "wtm",
+      "xnr"
+    ]
+  },
+  {
+    "code": "IO",
+    "names": {
+      "fr": "Territoire britannique de l’océan Indien",
+      "en": "British Indian Ocean Territory",
+      "es": "Territorio Británico del Océano Índico",
+      "pt": "Território Britânico do Oceano Índico",
+      "ar": "الإقليم البريطاني في المحيط الهندي",
+      "sw": "Eneo la Uingereza katika Bahari Hindi"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "IQ",
+    "names": {
+      "fr": "Irak",
+      "en": "Iraq",
+      "es": "Irak",
+      "pt": "Iraque",
+      "ar": "العراق",
+      "sw": "Iraki"
+    },
+    "currencies": [
+      "IQD"
+    ],
+    "languages": [
+      "ar",
+      "az_Arab",
+      "ckb",
+      "en",
+      "fa",
+      "ku_Arab",
+      "lrc",
+      "syr"
+    ]
+  },
+  {
+    "code": "IR",
+    "names": {
+      "fr": "Iran",
+      "en": "Iran",
+      "es": "Irán",
+      "pt": "Irã",
+      "ar": "إيران",
+      "sw": "Iran"
+    },
+    "currencies": [
+      "IRR"
+    ],
+    "languages": [
+      "ar",
+      "az_Arab",
+      "bal",
+      "bgn",
+      "bqi",
+      "ckb",
+      "fa",
+      "gbz",
+      "glk",
+      "hy",
+      "ka",
+      "kaa",
+      "kk_Arab",
+      "ku_Arab",
+      "lki",
+      "lrc",
+      "luz",
+      "mzn",
+      "prd",
+      "ps",
+      "rmt",
+      "sdh",
+      "tk"
+    ]
+  },
+  {
+    "code": "IS",
+    "names": {
+      "fr": "Islande",
+      "en": "Iceland",
+      "es": "Islandia",
+      "pt": "Islândia",
+      "ar": "آيسلندا",
+      "sw": "Aisilandi"
+    },
+    "currencies": [
+      "ISK"
+    ],
+    "languages": [
+      "da",
+      "is"
+    ]
+  },
+  {
+    "code": "IT",
+    "names": {
+      "fr": "Italie",
+      "en": "Italy",
+      "es": "Italia",
+      "pt": "Itália",
+      "ar": "إيطاليا",
+      "sw": "Italia"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "ca",
+      "de",
+      "egl",
+      "el",
+      "en",
+      "fr",
+      "fur",
+      "hr",
+      "it",
+      "lij",
+      "lld",
+      "lmo",
+      "mhn",
+      "nap",
+      "pms",
+      "rgn",
+      "sc",
+      "scn",
+      "sdc",
+      "sl",
+      "vec"
+    ]
+  },
+  {
+    "code": "JE",
+    "names": {
+      "fr": "Jersey",
+      "en": "Jersey",
+      "es": "Jersey",
+      "pt": "Jersey",
+      "ar": "جيرسي",
+      "sw": "Jersey"
+    },
+    "currencies": [
+      "GBP"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "JM",
+    "names": {
+      "fr": "Jamaïque",
+      "en": "Jamaica",
+      "es": "Jamaica",
+      "pt": "Jamaica",
+      "ar": "جامايكا",
+      "sw": "Jamaika"
+    },
+    "currencies": [
+      "JMD"
+    ],
+    "languages": [
+      "en",
+      "jam"
+    ]
+  },
+  {
+    "code": "JO",
+    "names": {
+      "fr": "Jordanie",
+      "en": "Jordan",
+      "es": "Jordania",
+      "pt": "Jordânia",
+      "ar": "الأردن",
+      "sw": "Jordan"
+    },
+    "currencies": [
+      "JOD"
+    ],
+    "languages": [
+      "ady",
+      "apc",
+      "ar",
+      "en"
+    ]
+  },
+  {
+    "code": "JP",
+    "names": {
+      "fr": "Japon",
+      "en": "Japan",
+      "es": "Japón",
+      "pt": "Japão",
+      "ar": "اليابان",
+      "sw": "Japani"
+    },
+    "currencies": [
+      "JPY"
+    ],
+    "languages": [
+      "ja",
+      "ko",
+      "ryu"
+    ]
+  },
+  {
+    "code": "KE",
+    "names": {
+      "fr": "Kenya",
+      "en": "Kenya",
+      "es": "Kenia",
+      "pt": "Quênia",
+      "ar": "كينيا",
+      "sw": "Kenya"
+    },
+    "currencies": [
+      "KES"
+    ],
+    "languages": [
+      "ar",
+      "dav",
+      "ebu",
+      "en",
+      "gu",
+      "guz",
+      "kam",
+      "ki",
+      "kln",
+      "luo",
+      "luy",
+      "mas",
+      "mer",
+      "om",
+      "pa",
+      "pko",
+      "saq",
+      "so",
+      "sw",
+      "teo"
+    ]
+  },
+  {
+    "code": "KG",
+    "names": {
+      "fr": "Kirghizstan",
+      "en": "Kyrgyzstan",
+      "es": "Kirguistán",
+      "pt": "Quirguistão",
+      "ar": "قيرغيزستان",
+      "sw": "Kirigizistani"
+    },
+    "currencies": [
+      "KGS"
+    ],
+    "languages": [
+      "kaa",
+      "ky",
+      "ru"
+    ]
+  },
+  {
+    "code": "KH",
+    "names": {
+      "fr": "Cambodge",
+      "en": "Cambodia",
+      "es": "Camboya",
+      "pt": "Camboja",
+      "ar": "كمبوديا",
+      "sw": "Kambodia"
+    },
+    "currencies": [
+      "KHR"
+    ],
+    "languages": [
+      "cja",
+      "kdt",
+      "km"
+    ]
+  },
+  {
+    "code": "KI",
+    "names": {
+      "fr": "Kiribati",
+      "en": "Kiribati",
+      "es": "Kiribati",
+      "pt": "Quiribati",
+      "ar": "كيريباتي",
+      "sw": "Kiribati"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "en",
+      "gil"
+    ]
+  },
+  {
+    "code": "KM",
+    "names": {
+      "fr": "Comores",
+      "en": "Comoros",
+      "es": "Comoras",
+      "pt": "Comores",
+      "ar": "جزر القمر",
+      "sw": "Komoro"
+    },
+    "currencies": [
+      "KMF"
+    ],
+    "languages": [
+      "ar",
+      "fr",
+      "wni",
+      "zdj"
+    ]
+  },
+  {
+    "code": "KN",
+    "names": {
+      "fr": "Saint-Christophe-et-Niévès",
+      "en": "St. Kitts & Nevis",
+      "es": "San Cristóbal y Nieves",
+      "pt": "São Cristóvão e Névis",
+      "ar": "سانت كيتس ونيفيس",
+      "sw": "St. Kitts na Nevis"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "KP",
+    "names": {
+      "fr": "Corée du Nord",
+      "en": "North Korea",
+      "es": "Corea del Norte",
+      "pt": "Coreia do Norte",
+      "ar": "كوريا الشمالية",
+      "sw": "Korea Kaskazini"
+    },
+    "currencies": [
+      "KPW"
+    ],
+    "languages": [
+      "ko"
+    ]
+  },
+  {
+    "code": "KR",
+    "names": {
+      "fr": "Corée du Sud",
+      "en": "South Korea",
+      "es": "Corea del Sur",
+      "pt": "Coreia do Sul",
+      "ar": "كوريا الجنوبية",
+      "sw": "Korea Kusini"
+    },
+    "currencies": [
+      "KRW"
+    ],
+    "languages": [
+      "ko"
+    ]
+  },
+  {
+    "code": "KW",
+    "names": {
+      "fr": "Koweït",
+      "en": "Kuwait",
+      "es": "Kuwait",
+      "pt": "Kuwait",
+      "ar": "الكويت",
+      "sw": "Kuwait"
+    },
+    "currencies": [
+      "KWD"
+    ],
+    "languages": [
+      "ar"
+    ]
+  },
+  {
+    "code": "KY",
+    "names": {
+      "fr": "Îles Caïmans",
+      "en": "Cayman Islands",
+      "es": "Islas Caimán",
+      "pt": "Ilhas Cayman",
+      "ar": "جزر كايمان",
+      "sw": "Visiwa vya Cayman"
+    },
+    "currencies": [
+      "KYD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "KZ",
+    "names": {
+      "fr": "Kazakhstan",
+      "en": "Kazakhstan",
+      "es": "Kazajistán",
+      "pt": "Cazaquistão",
+      "ar": "كازاخستان",
+      "sw": "Kazakistani"
+    },
+    "currencies": [
+      "KZT"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "kaa",
+      "kk",
+      "ru",
+      "ug_Cyrl"
+    ]
+  },
+  {
+    "code": "LA",
+    "names": {
+      "fr": "Laos",
+      "en": "Laos",
+      "es": "Laos",
+      "pt": "Laos",
+      "ar": "لاوس",
+      "sw": "Laos"
+    },
+    "currencies": [
+      "LAK"
+    ],
+    "languages": [
+      "hnj",
+      "kdt",
+      "kjg",
+      "lo",
+      "mww"
+    ]
+  },
+  {
+    "code": "LB",
+    "names": {
+      "fr": "Liban",
+      "en": "Lebanon",
+      "es": "Líbano",
+      "pt": "Líbano",
+      "ar": "لبنان",
+      "sw": "Lebanon"
+    },
+    "currencies": [
+      "LBP"
+    ],
+    "languages": [
+      "apc",
+      "ar",
+      "en",
+      "fr",
+      "hy",
+      "ku_Arab"
+    ]
+  },
+  {
+    "code": "LC",
+    "names": {
+      "fr": "Sainte-Lucie",
+      "en": "St. Lucia",
+      "es": "Santa Lucía",
+      "pt": "Santa Lúcia",
+      "ar": "سانت لوسيا",
+      "sw": "St. Lucia"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "LI",
+    "names": {
+      "fr": "Liechtenstein",
+      "en": "Liechtenstein",
+      "es": "Liechtenstein",
+      "pt": "Liechtenstein",
+      "ar": "ليختنشتاين",
+      "sw": "Liechtenstein"
+    },
+    "currencies": [
+      "CHF"
+    ],
+    "languages": [
+      "de",
+      "gsw",
+      "wae"
+    ]
+  },
+  {
+    "code": "LK",
+    "names": {
+      "fr": "Sri Lanka",
+      "en": "Sri Lanka",
+      "es": "Sri Lanka",
+      "pt": "Sri Lanka",
+      "ar": "سريلانكا",
+      "sw": "Sri Lanka"
+    },
+    "currencies": [
+      "LKR"
+    ],
+    "languages": [
+      "en",
+      "pi_Sinh",
+      "si",
+      "ta"
+    ]
+  },
+  {
+    "code": "LR",
+    "names": {
+      "fr": "Liberia",
+      "en": "Liberia",
+      "es": "Liberia",
+      "pt": "Libéria",
+      "ar": "ليبيريا",
+      "sw": "Liberia"
+    },
+    "currencies": [
+      "LRD"
+    ],
+    "languages": [
+      "bsq",
+      "bza",
+      "dnj",
+      "en",
+      "ff",
+      "ff_Adlm",
+      "grb",
+      "kpe",
+      "kro",
+      "kss",
+      "lir",
+      "men",
+      "mev",
+      "vai",
+      "vai_Latn"
+    ]
+  },
+  {
+    "code": "LS",
+    "names": {
+      "fr": "Lesotho",
+      "en": "Lesotho",
+      "es": "Lesoto",
+      "pt": "Lesoto",
+      "ar": "ليسوتو",
+      "sw": "Lesoto"
+    },
+    "currencies": [
+      "ZAR",
+      "LSL"
+    ],
+    "languages": [
+      "en",
+      "ss",
+      "st",
+      "xh",
+      "zu"
+    ]
+  },
+  {
+    "code": "LT",
+    "names": {
+      "fr": "Lituanie",
+      "en": "Lithuania",
+      "es": "Lituania",
+      "pt": "Lituânia",
+      "ar": "ليتوانيا",
+      "sw": "Lithuania"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "lt",
+      "ru",
+      "sgs"
+    ]
+  },
+  {
+    "code": "LU",
+    "names": {
+      "fr": "Luxembourg",
+      "en": "Luxembourg",
+      "es": "Luxemburgo",
+      "pt": "Luxemburgo",
+      "ar": "لوكسمبورغ",
+      "sw": "Lasembagi"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "fr",
+      "lb",
+      "pt"
+    ]
+  },
+  {
+    "code": "LV",
+    "names": {
+      "fr": "Lettonie",
+      "en": "Latvia",
+      "es": "Letonia",
+      "pt": "Letônia",
+      "ar": "لاتفيا",
+      "sw": "Latvia"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "en",
+      "ltg",
+      "lv",
+      "ru"
+    ]
+  },
+  {
+    "code": "LY",
+    "names": {
+      "fr": "Libye",
+      "en": "Libya",
+      "es": "Libia",
+      "pt": "Líbia",
+      "ar": "ليبيا",
+      "sw": "Libya"
+    },
+    "currencies": [
+      "LYD"
+    ],
+    "languages": [
+      "ar"
+    ]
+  },
+  {
+    "code": "MA",
+    "names": {
+      "fr": "Maroc",
+      "en": "Morocco",
+      "es": "Marruecos",
+      "pt": "Marrocos",
+      "ar": "المغرب",
+      "sw": "Moroko"
+    },
+    "currencies": [
+      "MAD"
+    ],
+    "languages": [
+      "ar",
+      "ary",
+      "en",
+      "es",
+      "fr",
+      "mey",
+      "rif",
+      "rif_Tfng",
+      "shi",
+      "shi_Latn",
+      "tzm",
+      "zgh"
+    ]
+  },
+  {
+    "code": "MC",
+    "names": {
+      "fr": "Monaco",
+      "en": "Monaco",
+      "es": "Mónaco",
+      "pt": "Mônaco",
+      "ar": "موناكو",
+      "sw": "Monako"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  {
+    "code": "MD",
+    "names": {
+      "fr": "Moldavie",
+      "en": "Moldova",
+      "es": "Moldavia",
+      "pt": "Moldávia",
+      "ar": "مولدوفا",
+      "sw": "Moldova"
+    },
+    "currencies": [
+      "MDL"
+    ],
+    "languages": [
+      "bg",
+      "gag",
+      "ro",
+      "ru",
+      "uk"
+    ]
+  },
+  {
+    "code": "ME",
+    "names": {
+      "fr": "Monténégro",
+      "en": "Montenegro",
+      "es": "Montenegro",
+      "pt": "Montenegro",
+      "ar": "الجبل الأسود",
+      "sw": "Montenegro"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "sq",
+      "sr",
+      "sr_Latn"
+    ]
+  },
+  {
+    "code": "MF",
+    "names": {
+      "fr": "Saint-Martin",
+      "en": "St. Martin",
+      "es": "San Martín",
+      "pt": "São Martinho",
+      "ar": "سان مارتن",
+      "sw": "St. Martin"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  {
+    "code": "MG",
+    "names": {
+      "fr": "Madagascar",
+      "en": "Madagascar",
+      "es": "Madagascar",
+      "pt": "Madagascar",
+      "ar": "مدغشقر",
+      "sw": "Madagaska"
+    },
+    "currencies": [
+      "MGA"
+    ],
+    "languages": [
+      "en",
+      "fr",
+      "mg"
+    ]
+  },
+  {
+    "code": "MH",
+    "names": {
+      "fr": "Îles Marshall",
+      "en": "Marshall Islands",
+      "es": "Islas Marshall",
+      "pt": "Ilhas Marshall",
+      "ar": "جزر مارشال",
+      "sw": "Visiwa vya Marshall"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en",
+      "mh"
+    ]
+  },
+  {
+    "code": "MK",
+    "names": {
+      "fr": "Macédoine du Nord",
+      "en": "North Macedonia",
+      "es": "Macedonia del Norte",
+      "pt": "Macedônia do Norte",
+      "ar": "مقدونيا الشمالية",
+      "sw": "Masedonia ya Kaskazini"
+    },
+    "currencies": [
+      "MKD"
+    ],
+    "languages": [
+      "mk",
+      "sq",
+      "tr"
+    ]
+  },
+  {
+    "code": "ML",
+    "names": {
+      "fr": "Mali",
+      "en": "Mali",
+      "es": "Mali",
+      "pt": "Mali",
+      "ar": "مالي",
+      "sw": "Mali"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "ar",
+      "bm",
+      "bm_Nkoo",
+      "bmq",
+      "bze",
+      "dtm",
+      "ffm",
+      "fr",
+      "kao",
+      "khq",
+      "mwk",
+      "ses",
+      "snk",
+      "tmh"
+    ]
+  },
+  {
+    "code": "MM",
+    "names": {
+      "fr": "Myanmar (Birmanie)",
+      "en": "Myanmar (Burma)",
+      "es": "Myanmar (Birmania)",
+      "pt": "Mianmar (Birmânia)",
+      "ar": "ميانمار (بورما)",
+      "sw": "Myanmar (Burma)"
+    },
+    "currencies": [
+      "MMK"
+    ],
+    "languages": [
+      "hnj",
+      "kac",
+      "kht",
+      "mnw",
+      "mrh",
+      "my",
+      "pi_Mymr",
+      "rhg",
+      "shn",
+      "stu"
+    ]
+  },
+  {
+    "code": "MN",
+    "names": {
+      "fr": "Mongolie",
+      "en": "Mongolia",
+      "es": "Mongolia",
+      "pt": "Mongólia",
+      "ar": "منغوليا",
+      "sw": "Mongolia"
+    },
+    "currencies": [
+      "MNT"
+    ],
+    "languages": [
+      "kk_Arab",
+      "mn",
+      "ru",
+      "ug_Cyrl",
+      "zh"
+    ]
+  },
+  {
+    "code": "MO",
+    "names": {
+      "fr": "R.A.S. chinoise de Macao",
+      "en": "Macao SAR China",
+      "es": "RAE de Macao (China)",
+      "pt": "Macau, RAE da China",
+      "ar": "منطقة ماكاو الإدارية الخاصة",
+      "sw": "Makau SAR China"
+    },
+    "currencies": [
+      "MOP"
+    ],
+    "languages": [
+      "en",
+      "fil",
+      "nan_Hant",
+      "pt",
+      "yue",
+      "zh",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "MP",
+    "names": {
+      "fr": "Îles Mariannes du Nord",
+      "en": "Northern Mariana Islands",
+      "es": "Islas Marianas del Norte",
+      "pt": "Ilhas Marianas do Norte",
+      "ar": "جزر ماريانا الشمالية",
+      "sw": "Visiwa vya Mariana vya Kaskazini"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "ch",
+      "en"
+    ]
+  },
+  {
+    "code": "MQ",
+    "names": {
+      "fr": "Martinique",
+      "en": "Martinique",
+      "es": "Martinica",
+      "pt": "Martinica",
+      "ar": "جزر المارتينيك",
+      "sw": "Martinique"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  {
+    "code": "MR",
+    "names": {
+      "fr": "Mauritanie",
+      "en": "Mauritania",
+      "es": "Mauritania",
+      "pt": "Mauritânia",
+      "ar": "موريتانيا",
+      "sw": "Moritania"
+    },
+    "currencies": [
+      "MRU"
+    ],
+    "languages": [
+      "ar",
+      "ff",
+      "ff_Adlm",
+      "fr",
+      "mey",
+      "wo"
+    ]
+  },
+  {
+    "code": "MS",
+    "names": {
+      "fr": "Montserrat",
+      "en": "Montserrat",
+      "es": "Montserrat",
+      "pt": "Montserrat",
+      "ar": "مونتسرات",
+      "sw": "Montserrat"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "MT",
+    "names": {
+      "fr": "Malte",
+      "en": "Malta",
+      "es": "Malta",
+      "pt": "Malta",
+      "ar": "مالطا",
+      "sw": "Malta"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "en",
+      "fr",
+      "it",
+      "mt"
+    ]
+  },
+  {
+    "code": "MU",
+    "names": {
+      "fr": "Maurice",
+      "en": "Mauritius",
+      "es": "Mauricio",
+      "pt": "Maurício",
+      "ar": "موريشيوس",
+      "sw": "Morisi"
+    },
+    "currencies": [
+      "MUR"
+    ],
+    "languages": [
+      "bho",
+      "en",
+      "fr",
+      "mfe",
+      "ta",
+      "ur"
+    ]
+  },
+  {
+    "code": "MV",
+    "names": {
+      "fr": "Maldives",
+      "en": "Maldives",
+      "es": "Maldivas",
+      "pt": "Maldivas",
+      "ar": "جزر المالديف",
+      "sw": "Maldivi"
+    },
+    "currencies": [
+      "MVR"
+    ],
+    "languages": [
+      "dv",
+      "en"
+    ]
+  },
+  {
+    "code": "MW",
+    "names": {
+      "fr": "Malawi",
+      "en": "Malawi",
+      "es": "Malaui",
+      "pt": "Malaui",
+      "ar": "ملاوي",
+      "sw": "Malawi"
+    },
+    "currencies": [
+      "MWK"
+    ],
+    "languages": [
+      "en",
+      "ny",
+      "tog",
+      "tum",
+      "zu"
+    ]
+  },
+  {
+    "code": "MX",
+    "names": {
+      "fr": "Mexique",
+      "en": "Mexico",
+      "es": "México",
+      "pt": "México",
+      "ar": "المكسيك",
+      "sw": "Meksiko"
+    },
+    "currencies": [
+      "MXN"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "maz",
+      "nch",
+      "nhe",
+      "nhw",
+      "sei",
+      "vec",
+      "yua"
+    ]
+  },
+  {
+    "code": "MY",
+    "names": {
+      "fr": "Malaisie",
+      "en": "Malaysia",
+      "es": "Malasia",
+      "pt": "Malásia",
+      "ar": "ماليزيا",
+      "sw": "Malesia"
+    },
+    "currencies": [
+      "MYR"
+    ],
+    "languages": [
+      "bjn",
+      "bug",
+      "dtp",
+      "en",
+      "iba",
+      "jv",
+      "ml",
+      "ms",
+      "ta",
+      "zh",
+      "zmi"
+    ]
+  },
+  {
+    "code": "MZ",
+    "names": {
+      "fr": "Mozambique",
+      "en": "Mozambique",
+      "es": "Mozambique",
+      "pt": "Moçambique",
+      "ar": "موزمبيق",
+      "sw": "Msumbiji"
+    },
+    "currencies": [
+      "MZN"
+    ],
+    "languages": [
+      "mgh",
+      "ndc",
+      "ngl",
+      "ny",
+      "pt",
+      "rng",
+      "seh",
+      "sw",
+      "ts",
+      "vmw",
+      "yao",
+      "zu"
+    ]
+  },
+  {
+    "code": "NA",
+    "names": {
+      "fr": "Namibie",
+      "en": "Namibia",
+      "es": "Namibia",
+      "pt": "Namíbia",
+      "ar": "ناميبيا",
+      "sw": "Namibia"
+    },
+    "currencies": [
+      "NAD",
+      "ZAR"
+    ],
+    "languages": [
+      "af",
+      "de",
+      "en",
+      "hz",
+      "kj",
+      "naq",
+      "ng",
+      "tn"
+    ]
+  },
+  {
+    "code": "NC",
+    "names": {
+      "fr": "Nouvelle-Calédonie",
+      "en": "New Caledonia",
+      "es": "Nueva Caledonia",
+      "pt": "Nova Caledônia",
+      "ar": "كاليدونيا الجديدة",
+      "sw": "New Caledonia"
+    },
+    "currencies": [
+      "XPF"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  {
+    "code": "NE",
+    "names": {
+      "fr": "Niger",
+      "en": "Niger",
+      "es": "Níger",
+      "pt": "Níger",
+      "ar": "النيجر",
+      "sw": "Niger"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "ar",
+      "dje",
+      "ff",
+      "ff_Adlm",
+      "fr",
+      "fuq",
+      "ha",
+      "tmh",
+      "twq"
+    ]
+  },
+  {
+    "code": "NF",
+    "names": {
+      "fr": "Île Norfolk",
+      "en": "Norfolk Island",
+      "es": "Isla Norfolk",
+      "pt": "Ilha Norfolk",
+      "ar": "جزيرة نورفولك",
+      "sw": "Kisiwa cha Norfolk"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "NG",
+    "names": {
+      "fr": "Nigeria",
+      "en": "Nigeria",
+      "es": "Nigeria",
+      "pt": "Nigéria",
+      "ar": "نيجيريا",
+      "sw": "Nigeria"
+    },
+    "currencies": [
+      "NGN"
+    ],
+    "languages": [
+      "amo",
+      "ann",
+      "ar",
+      "bin",
+      "cch",
+      "efi",
+      "en",
+      "ff",
+      "ff_Adlm",
+      "fuv",
+      "ha",
+      "ha_Arab",
+      "ibb",
+      "ig",
+      "kaj",
+      "kcg",
+      "pcm",
+      "tiv",
+      "yo"
+    ]
+  },
+  {
+    "code": "NI",
+    "names": {
+      "fr": "Nicaragua",
+      "en": "Nicaragua",
+      "es": "Nicaragua",
+      "pt": "Nicarágua",
+      "ar": "نيكاراغوا",
+      "sw": "Nikaragwa"
+    },
+    "currencies": [
+      "NIO"
+    ],
+    "languages": [
+      "es"
+    ]
+  },
+  {
+    "code": "NL",
+    "names": {
+      "fr": "Pays-Bas",
+      "en": "Netherlands",
+      "es": "Países Bajos",
+      "pt": "Países Baixos",
+      "ar": "هولندا",
+      "sw": "Uholanzi"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "fr",
+      "fy",
+      "gos",
+      "id",
+      "li",
+      "nds",
+      "nl",
+      "rif",
+      "tr",
+      "zea"
+    ]
+  },
+  {
+    "code": "NO",
+    "names": {
+      "fr": "Norvège",
+      "en": "Norway",
+      "es": "Noruega",
+      "pt": "Noruega",
+      "ar": "النرويج",
+      "sw": "Norway"
+    },
+    "currencies": [
+      "NOK"
+    ],
+    "languages": [
+      "nb",
+      "nn",
+      "no",
+      "se"
+    ]
+  },
+  {
+    "code": "NP",
+    "names": {
+      "fr": "Népal",
+      "en": "Nepal",
+      "es": "Nepal",
+      "pt": "Nepal",
+      "ar": "نيبال",
+      "sw": "Nepal"
+    },
+    "currencies": [
+      "NPR"
+    ],
+    "languages": [
+      "awa",
+      "bap",
+      "bfy",
+      "bho",
+      "bn",
+      "bo",
+      "dty",
+      "en",
+      "gvr",
+      "hi",
+      "jml",
+      "lep",
+      "lif",
+      "mai",
+      "mgp",
+      "ne",
+      "new",
+      "rjs",
+      "suz",
+      "taj",
+      "tdg",
+      "tdh",
+      "thl",
+      "thq",
+      "thr",
+      "tkt",
+      "unr_Deva",
+      "xsr"
+    ]
+  },
+  {
+    "code": "NR",
+    "names": {
+      "fr": "Nauru",
+      "en": "Nauru",
+      "es": "Nauru",
+      "pt": "Nauru",
+      "ar": "ناورو",
+      "sw": "Nauru"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "en",
+      "na"
+    ]
+  },
+  {
+    "code": "NU",
+    "names": {
+      "fr": "Niue",
+      "en": "Niue",
+      "es": "Niue",
+      "pt": "Niue",
+      "ar": "نيوي",
+      "sw": "Niue"
+    },
+    "currencies": [
+      "NZD"
+    ],
+    "languages": [
+      "en",
+      "niu"
+    ]
+  },
+  {
+    "code": "NZ",
+    "names": {
+      "fr": "Nouvelle-Zélande",
+      "en": "New Zealand",
+      "es": "Nueva Zelanda",
+      "pt": "Nova Zelândia",
+      "ar": "نيوزيلندا",
+      "sw": "Nyuzilandi"
+    },
+    "currencies": [
+      "NZD"
+    ],
+    "languages": [
+      "en",
+      "mi"
+    ]
+  },
+  {
+    "code": "OM",
+    "names": {
+      "fr": "Oman",
+      "en": "Oman",
+      "es": "Omán",
+      "pt": "Omã",
+      "ar": "عُمان",
+      "sw": "Omani"
+    },
+    "currencies": [
+      "OMR"
+    ],
+    "languages": [
+      "ar",
+      "bal",
+      "fa"
+    ]
+  },
+  {
+    "code": "PA",
+    "names": {
+      "fr": "Panama",
+      "en": "Panama",
+      "es": "Panamá",
+      "pt": "Panamá",
+      "ar": "بنما",
+      "sw": "Panama"
+    },
+    "currencies": [
+      "PAB",
+      "USD"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "PE",
+    "names": {
+      "fr": "Pérou",
+      "en": "Peru",
+      "es": "Perú",
+      "pt": "Peru",
+      "ar": "بيرو",
+      "sw": "Peru"
+    },
+    "currencies": [
+      "PEN"
+    ],
+    "languages": [
+      "ay",
+      "es",
+      "qu"
+    ]
+  },
+  {
+    "code": "PF",
+    "names": {
+      "fr": "Polynésie française",
+      "en": "French Polynesia",
+      "es": "Polinesia Francesa",
+      "pt": "Polinésia Francesa",
+      "ar": "بولينيزيا الفرنسية",
+      "sw": "Polynesia ya Ufaransa"
+    },
+    "currencies": [
+      "XPF"
+    ],
+    "languages": [
+      "fr",
+      "ty",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "PG",
+    "names": {
+      "fr": "Papouasie-Nouvelle-Guinée",
+      "en": "Papua New Guinea",
+      "es": "Papúa Nueva Guinea",
+      "pt": "Papua-Nova Guiné",
+      "ar": "بابوا غينيا الجديدة",
+      "sw": "Papua New Guinea"
+    },
+    "currencies": [
+      "PGK"
+    ],
+    "languages": [
+      "en",
+      "ho",
+      "tpi"
+    ]
+  },
+  {
+    "code": "PH",
+    "names": {
+      "fr": "Philippines",
+      "en": "Philippines",
+      "es": "Filipinas",
+      "pt": "Filipinas",
+      "ar": "الفلبين",
+      "sw": "Ufilipino"
+    },
+    "currencies": [
+      "PHP"
+    ],
+    "languages": [
+      "bik",
+      "bku",
+      "bto",
+      "ceb",
+      "cps",
+      "en",
+      "es",
+      "fbl",
+      "fil",
+      "hil",
+      "hnn",
+      "ilo",
+      "krj",
+      "mdh",
+      "pag",
+      "pam",
+      "tbw",
+      "tsg",
+      "war",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "PK",
+    "names": {
+      "fr": "Pakistan",
+      "en": "Pakistan",
+      "es": "Pakistán",
+      "pt": "Paquistão",
+      "ar": "باكستان",
+      "sw": "Pakistani"
+    },
+    "currencies": [
+      "PKR"
+    ],
+    "languages": [
+      "bal",
+      "bft",
+      "bgn",
+      "brh",
+      "btv",
+      "en",
+      "fa",
+      "gjk",
+      "gju",
+      "hnd",
+      "hno",
+      "khw",
+      "ks",
+      "kvx",
+      "kxp",
+      "lah",
+      "mvy",
+      "pa_Arab",
+      "ps",
+      "sd",
+      "skr",
+      "tg_Arab",
+      "trw",
+      "ur"
+    ]
+  },
+  {
+    "code": "PL",
+    "names": {
+      "fr": "Pologne",
+      "en": "Poland",
+      "es": "Polonia",
+      "pt": "Polônia",
+      "ar": "بولندا",
+      "sw": "Polandi"
+    },
+    "currencies": [
+      "PLN"
+    ],
+    "languages": [
+      "be",
+      "csb",
+      "de",
+      "en",
+      "lt",
+      "pl",
+      "prg",
+      "ru",
+      "sli",
+      "szl",
+      "uk"
+    ]
+  },
+  {
+    "code": "PM",
+    "names": {
+      "fr": "Saint-Pierre-et-Miquelon",
+      "en": "St. Pierre & Miquelon",
+      "es": "San Pedro y Miquelón",
+      "pt": "São Pedro e Miquelão",
+      "ar": "سان بيير ومكويلون",
+      "sw": "Santapierre na Miquelon"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "en",
+      "fr"
+    ]
+  },
+  {
+    "code": "PN",
+    "names": {
+      "fr": "Îles Pitcairn",
+      "en": "Pitcairn Islands",
+      "es": "Islas Pitcairn",
+      "pt": "Ilhas Pitcairn",
+      "ar": "جزر بيتكيرن",
+      "sw": "Visiwa vya Pitcairn"
+    },
+    "currencies": [
+      "NZD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "PR",
+    "names": {
+      "fr": "Porto Rico",
+      "en": "Puerto Rico",
+      "es": "Puerto Rico",
+      "pt": "Porto Rico",
+      "ar": "بورتوريكو",
+      "sw": "Puerto Rico"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en",
+      "es"
+    ]
+  },
+  {
+    "code": "PS",
+    "names": {
+      "fr": "Territoires palestiniens",
+      "en": "Palestinian Territories",
+      "es": "Territorios Palestinos",
+      "pt": "Territórios palestinos",
+      "ar": "الأراضي الفلسطينية",
+      "sw": "Maeneo ya Palestina"
+    },
+    "currencies": [
+      "ILS",
+      "JOD"
+    ],
+    "languages": [
+      "apc",
+      "ar"
+    ]
+  },
+  {
+    "code": "PT",
+    "names": {
+      "fr": "Portugal",
+      "en": "Portugal",
+      "es": "Portugal",
+      "pt": "Portugal",
+      "ar": "البرتغال",
+      "sw": "Ureno"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "fr",
+      "gl",
+      "pt"
+    ]
+  },
+  {
+    "code": "PW",
+    "names": {
+      "fr": "Palaos",
+      "en": "Palau",
+      "es": "Palaos",
+      "pt": "Palau",
+      "ar": "بالاو",
+      "sw": "Palau"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en",
+      "pau"
+    ]
+  },
+  {
+    "code": "PY",
+    "names": {
+      "fr": "Paraguay",
+      "en": "Paraguay",
+      "es": "Paraguay",
+      "pt": "Paraguai",
+      "ar": "باراغواي",
+      "sw": "Paragwai"
+    },
+    "currencies": [
+      "PYG"
+    ],
+    "languages": [
+      "aqt",
+      "ayo",
+      "cag",
+      "ceg",
+      "de",
+      "enl",
+      "enx",
+      "es",
+      "gn",
+      "gun",
+      "guq",
+      "gva",
+      "mca",
+      "nhd",
+      "pta",
+      "spn",
+      "tmf"
+    ]
+  },
+  {
+    "code": "QA",
+    "names": {
+      "fr": "Qatar",
+      "en": "Qatar",
+      "es": "Catar",
+      "pt": "Catar",
+      "ar": "قطر",
+      "sw": "Katari"
+    },
+    "currencies": [
+      "QAR"
+    ],
+    "languages": [
+      "ar",
+      "fa",
+      "ml"
+    ]
+  },
+  {
+    "code": "RE",
+    "names": {
+      "fr": "La Réunion",
+      "en": "Réunion",
+      "es": "Reunión",
+      "pt": "Reunião",
+      "ar": "روينيون",
+      "sw": "Reunion"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr",
+      "rcf",
+      "ta"
+    ]
+  },
+  {
+    "code": "RO",
+    "names": {
+      "fr": "Roumanie",
+      "en": "Romania",
+      "es": "Rumanía",
+      "pt": "Romênia",
+      "ar": "رومانيا",
+      "sw": "Romania"
+    },
+    "currencies": [
+      "RON"
+    ],
+    "languages": [
+      "bg",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fr",
+      "hu",
+      "pl",
+      "ro",
+      "sr_Latn",
+      "tr"
+    ]
+  },
+  {
+    "code": "RS",
+    "names": {
+      "fr": "Serbie",
+      "en": "Serbia",
+      "es": "Serbia",
+      "pt": "Sérvia",
+      "ar": "صربيا",
+      "sw": "Serbia"
+    },
+    "currencies": [
+      "RSD"
+    ],
+    "languages": [
+      "hr",
+      "hu",
+      "ro",
+      "sk",
+      "sq",
+      "sr",
+      "sr_Latn",
+      "uk"
+    ]
+  },
+  {
+    "code": "RU",
+    "names": {
+      "fr": "Russie",
+      "en": "Russia",
+      "es": "Rusia",
+      "pt": "Rússia",
+      "ar": "روسيا",
+      "sw": "Urusi"
+    },
+    "currencies": [
+      "RUB"
+    ],
+    "languages": [
+      "abq",
+      "ady",
+      "alt",
+      "av",
+      "az_Cyrl",
+      "ba",
+      "be",
+      "bua",
+      "ce",
+      "chm",
+      "cu",
+      "cv",
+      "dar",
+      "de",
+      "en",
+      "fi",
+      "hy",
+      "inh",
+      "izh",
+      "ka",
+      "kaa",
+      "kbd",
+      "kk",
+      "koi",
+      "krc",
+      "krl",
+      "kum",
+      "kv",
+      "lbe",
+      "lez",
+      "mdf",
+      "mn",
+      "mrj",
+      "myv",
+      "os",
+      "pnt_Cyrl",
+      "ru",
+      "sah",
+      "sr",
+      "tg",
+      "tt",
+      "tyv",
+      "udm",
+      "uk",
+      "uz",
+      "vep",
+      "vot",
+      "xal",
+      "xdq"
+    ]
+  },
+  {
+    "code": "RW",
+    "names": {
+      "fr": "Rwanda",
+      "en": "Rwanda",
+      "es": "Ruanda",
+      "pt": "Ruanda",
+      "ar": "رواندا",
+      "sw": "Rwanda"
+    },
+    "currencies": [
+      "RWF"
+    ],
+    "languages": [
+      "en",
+      "fr",
+      "rw"
+    ]
+  },
+  {
+    "code": "SA",
+    "names": {
+      "fr": "Arabie saoudite",
+      "en": "Saudi Arabia",
+      "es": "Arabia Saudí",
+      "pt": "Arábia Saudita",
+      "ar": "المملكة العربية السعودية",
+      "sw": "Saudia"
+    },
+    "currencies": [
+      "SAR"
+    ],
+    "languages": [
+      "ar",
+      "ars"
+    ]
+  },
+  {
+    "code": "SB",
+    "names": {
+      "fr": "Îles Salomon",
+      "en": "Solomon Islands",
+      "es": "Islas Salomón",
+      "pt": "Ilhas Salomão",
+      "ar": "جزر سليمان",
+      "sw": "Visiwa vya Solomon"
+    },
+    "currencies": [
+      "SBD"
+    ],
+    "languages": [
+      "en",
+      "pis",
+      "rug"
+    ]
+  },
+  {
+    "code": "SC",
+    "names": {
+      "fr": "Seychelles",
+      "en": "Seychelles",
+      "es": "Seychelles",
+      "pt": "Seicheles",
+      "ar": "سيشل",
+      "sw": "Ushelisheli"
+    },
+    "currencies": [
+      "SCR"
+    ],
+    "languages": [
+      "crs",
+      "en",
+      "fr"
+    ]
+  },
+  {
+    "code": "SD",
+    "names": {
+      "fr": "Soudan",
+      "en": "Sudan",
+      "es": "Sudán",
+      "pt": "Sudão",
+      "ar": "السودان",
+      "sw": "Sudani"
+    },
+    "currencies": [
+      "SDG"
+    ],
+    "languages": [
+      "apd",
+      "ar",
+      "bej",
+      "en",
+      "fia",
+      "fvr",
+      "ha_Arab",
+      "mls",
+      "zag"
+    ]
+  },
+  {
+    "code": "SE",
+    "names": {
+      "fr": "Suède",
+      "en": "Sweden",
+      "es": "Suecia",
+      "pt": "Suécia",
+      "ar": "السويد",
+      "sw": "Uswidi"
+    },
+    "currencies": [
+      "SEK"
+    ],
+    "languages": [
+      "en",
+      "fi",
+      "fit",
+      "ia",
+      "rmu",
+      "se",
+      "sma",
+      "smj",
+      "sv",
+      "yi"
+    ]
+  },
+  {
+    "code": "SG",
+    "names": {
+      "fr": "Singapour",
+      "en": "Singapore",
+      "es": "Singapur",
+      "pt": "Singapura",
+      "ar": "سنغافورة",
+      "sw": "Singapore"
+    },
+    "currencies": [
+      "SGD"
+    ],
+    "languages": [
+      "bn",
+      "cdo",
+      "cpx",
+      "en",
+      "fil",
+      "hak",
+      "id",
+      "ja",
+      "jv",
+      "mad",
+      "ml",
+      "mnp",
+      "ms",
+      "nan",
+      "pa",
+      "ta",
+      "th",
+      "yue",
+      "zh"
+    ]
+  },
+  {
+    "code": "SH",
+    "names": {
+      "fr": "Sainte-Hélène",
+      "en": "St. Helena, Ascension & Tristan da Cunha",
+      "es": "Santa Elena",
+      "pt": "Santa Helena",
+      "ar": "سانت هيلينا",
+      "sw": "St. Helena"
+    },
+    "currencies": [
+      "SHP"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "SI",
+    "names": {
+      "fr": "Slovénie",
+      "en": "Slovenia",
+      "es": "Eslovenia",
+      "pt": "Eslovênia",
+      "ar": "سلوفينيا",
+      "sw": "Slovenia"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "hr",
+      "hu",
+      "it",
+      "sl",
+      "vec"
+    ]
+  },
+  {
+    "code": "SJ",
+    "names": {
+      "fr": "Svalbard et Jan Mayen",
+      "en": "Svalbard & Jan Mayen",
+      "es": "Svalbard y Jan Mayen",
+      "pt": "Svalbard e Jan Mayen",
+      "ar": "سفالبارد وجان ماين",
+      "sw": "Svalbard na Jan Mayen"
+    },
+    "currencies": [
+      "NOK"
+    ],
+    "languages": [
+      "nb",
+      "ru"
+    ]
+  },
+  {
+    "code": "SK",
+    "names": {
+      "fr": "Slovaquie",
+      "en": "Slovakia",
+      "es": "Eslovaquia",
+      "pt": "Eslováquia",
+      "ar": "سلوفاكيا",
+      "sw": "Slovakia"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "cs",
+      "de",
+      "en",
+      "hu",
+      "pl",
+      "sk",
+      "uk"
+    ]
+  },
+  {
+    "code": "SL",
+    "names": {
+      "fr": "Sierra Leone",
+      "en": "Sierra Leone",
+      "es": "Sierra Leona",
+      "pt": "Serra Leoa",
+      "ar": "سيراليون",
+      "sw": "Siera Leoni"
+    },
+    "currencies": [
+      "SLE"
+    ],
+    "languages": [
+      "en",
+      "ff",
+      "ff_Adlm",
+      "kri",
+      "men",
+      "sus",
+      "tem"
+    ]
+  },
+  {
+    "code": "SM",
+    "names": {
+      "fr": "Saint-Marin",
+      "en": "San Marino",
+      "es": "San Marino",
+      "pt": "San Marino",
+      "ar": "سان مارينو",
+      "sw": "San Marino"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "eo",
+      "it"
+    ]
+  },
+  {
+    "code": "SN",
+    "names": {
+      "fr": "Sénégal",
+      "en": "Senegal",
+      "es": "Senegal",
+      "pt": "Senegal",
+      "ar": "السنغال",
+      "sw": "Senegali"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "bjt",
+      "bsc",
+      "dyo",
+      "ff",
+      "ff_Adlm",
+      "fr",
+      "knf",
+      "mey_Latn",
+      "mfv",
+      "sav",
+      "snf",
+      "srr",
+      "tnr",
+      "wo"
+    ]
+  },
+  {
+    "code": "SO",
+    "names": {
+      "fr": "Somalie",
+      "en": "Somalia",
+      "es": "Somalia",
+      "pt": "Somália",
+      "ar": "الصومال",
+      "sw": "Somalia"
+    },
+    "currencies": [
+      "SOS"
+    ],
+    "languages": [
+      "ar",
+      "om",
+      "so",
+      "sw"
+    ]
+  },
+  {
+    "code": "SR",
+    "names": {
+      "fr": "Suriname",
+      "en": "Suriname",
+      "es": "Surinam",
+      "pt": "Suriname",
+      "ar": "سورينام",
+      "sw": "Suriname"
+    },
+    "currencies": [
+      "SRD"
+    ],
+    "languages": [
+      "hnj",
+      "nl",
+      "srn",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "SS",
+    "names": {
+      "fr": "Soudan du Sud",
+      "en": "South Sudan",
+      "es": "Sudán del Sur",
+      "pt": "Sudão do Sul",
+      "ar": "جنوب السودان",
+      "sw": "Sudan Kusini"
+    },
+    "currencies": [
+      "SSP"
+    ],
+    "languages": [
+      "ar",
+      "en",
+      "nus"
+    ]
+  },
+  {
+    "code": "ST",
+    "names": {
+      "fr": "Sao Tomé-et-Principe",
+      "en": "São Tomé & Príncipe",
+      "es": "Santo Tomé y Príncipe",
+      "pt": "São Tomé e Príncipe",
+      "ar": "ساو تومي وبرينسيبي",
+      "sw": "Sao Tome na Principe"
+    },
+    "currencies": [
+      "STN"
+    ],
+    "languages": [
+      "fr",
+      "pt"
+    ]
+  },
+  {
+    "code": "SV",
+    "names": {
+      "fr": "Salvador",
+      "en": "El Salvador",
+      "es": "El Salvador",
+      "pt": "El Salvador",
+      "ar": "السلفادور",
+      "sw": "El Salvador"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "ccr",
+      "es",
+      "len",
+      "ppl"
+    ]
+  },
+  {
+    "code": "SX",
+    "names": {
+      "fr": "Saint-Martin (partie néerlandaise)",
+      "en": "Sint Maarten",
+      "es": "Sint Maarten",
+      "pt": "Sint Maarten",
+      "ar": "سانت مارتن",
+      "sw": "Sint Maarten"
+    },
+    "currencies": [
+      "XCG"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "nl",
+      "vic"
+    ]
+  },
+  {
+    "code": "SY",
+    "names": {
+      "fr": "Syrie",
+      "en": "Syria",
+      "es": "Siria",
+      "pt": "Síria",
+      "ar": "سوريا",
+      "sw": "Siria"
+    },
+    "currencies": [
+      "SYP"
+    ],
+    "languages": [
+      "apc",
+      "ar",
+      "fr",
+      "hy",
+      "ku",
+      "syr"
+    ]
+  },
+  {
+    "code": "SZ",
+    "names": {
+      "fr": "Eswatini",
+      "en": "Eswatini",
+      "es": "Esuatini",
+      "pt": "Essuatíni",
+      "ar": "إسواتيني",
+      "sw": "Eswatini"
+    },
+    "currencies": [
+      "SZL"
+    ],
+    "languages": [
+      "en",
+      "ss",
+      "ts",
+      "zu"
+    ]
+  },
+  {
+    "code": "TC",
+    "names": {
+      "fr": "Îles Turques-et-Caïques",
+      "en": "Turks & Caicos Islands",
+      "es": "Islas Turcas y Caicos",
+      "pt": "Ilhas Turcas e Caicos",
+      "ar": "جزر توركس وكايكوس",
+      "sw": "Visiwa vya Turks na Caicos"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "TD",
+    "names": {
+      "fr": "Tchad",
+      "en": "Chad",
+      "es": "Chad",
+      "pt": "Chade",
+      "ar": "تشاد",
+      "sw": "Chadi"
+    },
+    "currencies": [
+      "XAF"
+    ],
+    "languages": [
+      "ar",
+      "fr"
+    ]
+  },
+  {
+    "code": "TF",
+    "names": {
+      "fr": "Terres australes françaises",
+      "en": "French Southern and Antarctic Lands",
+      "es": "Territorios Australes Franceses",
+      "pt": "Territórios Franceses do Sul",
+      "ar": "الأقاليم الجنوبية الفرنسية",
+      "sw": "Himaya za Kusini za Kifaranza"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  {
+    "code": "TG",
+    "names": {
+      "fr": "Togo",
+      "en": "Togo",
+      "es": "Togo",
+      "pt": "Togo",
+      "ar": "توغو",
+      "sw": "Togo"
+    },
+    "currencies": [
+      "XOF"
+    ],
+    "languages": [
+      "blo",
+      "ee",
+      "fr",
+      "ife"
+    ]
+  },
+  {
+    "code": "TH",
+    "names": {
+      "fr": "Thaïlande",
+      "en": "Thailand",
+      "es": "Tailandia",
+      "pt": "Tailândia",
+      "ar": "تايلاند",
+      "sw": "Tailandi"
+    },
+    "currencies": [
+      "THB"
+    ],
+    "languages": [
+      "en",
+      "hnj",
+      "kdt",
+      "kxm",
+      "lcp",
+      "lwl",
+      "mfa",
+      "mnw",
+      "mww",
+      "nod",
+      "pi_Thai",
+      "shn",
+      "sou",
+      "th",
+      "tts",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "TJ",
+    "names": {
+      "fr": "Tadjikistan",
+      "en": "Tajikistan",
+      "es": "Tayikistán",
+      "pt": "Tadjiquistão",
+      "ar": "طاجيكستان",
+      "sw": "Tajikistani"
+    },
+    "currencies": [
+      "TJS"
+    ],
+    "languages": [
+      "ar",
+      "fa",
+      "ru",
+      "tg"
+    ]
+  },
+  {
+    "code": "TK",
+    "names": {
+      "fr": "Tokelau",
+      "en": "Tokelau",
+      "es": "Tokelau",
+      "pt": "Tokelau",
+      "ar": "توكيلاو",
+      "sw": "Tokelau"
+    },
+    "currencies": [
+      "NZD"
+    ],
+    "languages": [
+      "en",
+      "sm",
+      "tkl"
+    ]
+  },
+  {
+    "code": "TL",
+    "names": {
+      "fr": "Timor oriental",
+      "en": "Timor-Leste",
+      "es": "Timor-Leste",
+      "pt": "Timor-Leste",
+      "ar": "تيمور - ليشتي",
+      "sw": "Timor-Leste"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "pt",
+      "tet"
+    ]
+  },
+  {
+    "code": "TM",
+    "names": {
+      "fr": "Turkménistan",
+      "en": "Turkmenistan",
+      "es": "Turkmenistán",
+      "pt": "Turcomenistão",
+      "ar": "تركمانستان",
+      "sw": "Turkmenistan"
+    },
+    "currencies": [
+      "TMT"
+    ],
+    "languages": [
+      "kaa",
+      "ku_Cyrl",
+      "ru",
+      "tk",
+      "uz"
+    ]
+  },
+  {
+    "code": "TN",
+    "names": {
+      "fr": "Tunisie",
+      "en": "Tunisia",
+      "es": "Túnez",
+      "pt": "Tunísia",
+      "ar": "تونس",
+      "sw": "Tunisia"
+    },
+    "currencies": [
+      "TND"
+    ],
+    "languages": [
+      "aeb",
+      "ar",
+      "fr"
+    ]
+  },
+  {
+    "code": "TO",
+    "names": {
+      "fr": "Tonga",
+      "en": "Tonga",
+      "es": "Tonga",
+      "pt": "Tonga",
+      "ar": "تونغا",
+      "sw": "Tonga"
+    },
+    "currencies": [
+      "TOP"
+    ],
+    "languages": [
+      "en",
+      "to"
+    ]
+  },
+  {
+    "code": "TR",
+    "names": {
+      "fr": "Turquie",
+      "en": "Türkiye",
+      "es": "Turquía",
+      "pt": "Turquia",
+      "ar": "تركيا",
+      "sw": "Uturuki"
+    },
+    "currencies": [
+      "TRY"
+    ],
+    "languages": [
+      "ab",
+      "abq_Latn",
+      "ady",
+      "apc",
+      "ar",
+      "az",
+      "az_Arab",
+      "bg",
+      "bgx",
+      "el",
+      "en",
+      "hy",
+      "ka",
+      "kaa",
+      "kbd",
+      "kiu",
+      "kk",
+      "ku",
+      "ky_Latn",
+      "lzz",
+      "pnt_Latn",
+      "sq",
+      "sr_Latn",
+      "tr",
+      "tru",
+      "uz",
+      "zza"
+    ]
+  },
+  {
+    "code": "TT",
+    "names": {
+      "fr": "Trinité-et-Tobago",
+      "en": "Trinidad & Tobago",
+      "es": "Trinidad y Tobago",
+      "pt": "Trinidad e Tobago",
+      "ar": "ترينيداد وتوباغو",
+      "sw": "Trinidad na Tobago"
+    },
+    "currencies": [
+      "TTD"
+    ],
+    "languages": [
+      "en",
+      "es"
+    ]
+  },
+  {
+    "code": "TV",
+    "names": {
+      "fr": "Tuvalu",
+      "en": "Tuvalu",
+      "es": "Tuvalu",
+      "pt": "Tuvalu",
+      "ar": "توفالو",
+      "sw": "Tuvalu"
+    },
+    "currencies": [
+      "AUD"
+    ],
+    "languages": [
+      "en",
+      "tvl"
+    ]
+  },
+  {
+    "code": "TW",
+    "names": {
+      "fr": "Taïwan",
+      "en": "Taiwan",
+      "es": "Taiwán",
+      "pt": "Taiwan",
+      "ar": "تايوان",
+      "sw": "Taiwan"
+    },
+    "currencies": [
+      "TWD"
+    ],
+    "languages": [
+      "hak_Hant",
+      "nan_Hant",
+      "trv",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "TZ",
+    "names": {
+      "fr": "Tanzanie",
+      "en": "Tanzania",
+      "es": "Tanzania",
+      "pt": "Tanzânia",
+      "ar": "تنزانيا",
+      "sw": "Tanzania"
+    },
+    "currencies": [
+      "TZS"
+    ],
+    "languages": [
+      "asa",
+      "bez",
+      "en",
+      "jmc",
+      "kde",
+      "ksb",
+      "lag",
+      "mas",
+      "mgy",
+      "nym",
+      "rof",
+      "rwk",
+      "sbp",
+      "suk",
+      "sw",
+      "vun"
+    ]
+  },
+  {
+    "code": "UA",
+    "names": {
+      "fr": "Ukraine",
+      "en": "Ukraine",
+      "es": "Ucrania",
+      "pt": "Ucrânia",
+      "ar": "أوكرانيا",
+      "sw": "Ukraine"
+    },
+    "currencies": [
+      "UAH"
+    ],
+    "languages": [
+      "be",
+      "bg",
+      "crh",
+      "el",
+      "hu",
+      "pl",
+      "ro",
+      "ru",
+      "rue",
+      "tr",
+      "uk",
+      "yi"
+    ]
+  },
+  {
+    "code": "UG",
+    "names": {
+      "fr": "Ouganda",
+      "en": "Uganda",
+      "es": "Uganda",
+      "pt": "Uganda",
+      "ar": "أوغندا",
+      "sw": "Uganda"
+    },
+    "currencies": [
+      "UGX"
+    ],
+    "languages": [
+      "ach",
+      "cgg",
+      "en",
+      "hi",
+      "laj",
+      "lg",
+      "myx",
+      "nyn",
+      "rw",
+      "sw",
+      "teo",
+      "ttj",
+      "xog"
+    ]
+  },
+  {
+    "code": "UM",
+    "names": {
+      "fr": "Îles mineures éloignées des États-Unis",
+      "en": "U.S. Outlying Islands",
+      "es": "Islas menores alejadas de EE. UU.",
+      "pt": "Ilhas Menores Distantes dos EUA",
+      "ar": "جزر الولايات المتحدة النائية",
+      "sw": "Visiwa Vidogo vya Nje vya Marekani"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "US",
+    "names": {
+      "fr": "États-Unis",
+      "en": "United States",
+      "es": "Estados Unidos",
+      "pt": "Estados Unidos",
+      "ar": "الولايات المتحدة",
+      "sw": "Marekani"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "cad",
+      "cho",
+      "chr",
+      "cic",
+      "dak",
+      "de",
+      "en",
+      "es",
+      "esu",
+      "fil",
+      "fr",
+      "frc",
+      "haw",
+      "hnj",
+      "ik",
+      "io",
+      "it",
+      "jbo",
+      "ko",
+      "lkt",
+      "mus",
+      "mww",
+      "nv",
+      "oka",
+      "osa",
+      "pdc",
+      "ru",
+      "vi",
+      "yi",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "UY",
+    "names": {
+      "fr": "Uruguay",
+      "en": "Uruguay",
+      "es": "Uruguay",
+      "pt": "Uruguai",
+      "ar": "أورغواي",
+      "sw": "Urugwai"
+    },
+    "currencies": [
+      "UYU"
+    ],
+    "languages": [
+      "es"
+    ]
+  },
+  {
+    "code": "UZ",
+    "names": {
+      "fr": "Ouzbékistan",
+      "en": "Uzbekistan",
+      "es": "Uzbekistán",
+      "pt": "Uzbequistão",
+      "ar": "أوزبكستان",
+      "sw": "Uzibekistani"
+    },
+    "currencies": [
+      "UZS"
+    ],
+    "languages": [
+      "kaa",
+      "ru",
+      "tr",
+      "uz",
+      "uz_Cyrl"
+    ]
+  },
+  {
+    "code": "VA",
+    "names": {
+      "fr": "État de la Cité du Vatican",
+      "en": "Vatican City",
+      "es": "Ciudad del Vaticano",
+      "pt": "Cidade do Vaticano",
+      "ar": "الفاتيكان",
+      "sw": "Mji wa Vatican"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "it",
+      "la"
+    ]
+  },
+  {
+    "code": "VC",
+    "names": {
+      "fr": "Saint-Vincent-et-les Grenadines",
+      "en": "St. Vincent & Grenadines",
+      "es": "San Vicente y las Granadinas",
+      "pt": "São Vicente e Granadinas",
+      "ar": "سانت فنسنت وجزر غرينادين",
+      "sw": "St. Vincent na Grenadines"
+    },
+    "currencies": [
+      "XCD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "VE",
+    "names": {
+      "fr": "Venezuela",
+      "en": "Venezuela",
+      "es": "Venezuela",
+      "pt": "Venezuela",
+      "ar": "فنزويلا",
+      "sw": "Venezuela"
+    },
+    "currencies": [
+      "VES"
+    ],
+    "languages": [
+      "es",
+      "yrl"
+    ]
+  },
+  {
+    "code": "VG",
+    "names": {
+      "fr": "Îles Vierges britanniques",
+      "en": "British Virgin Islands",
+      "es": "Islas Vírgenes Británicas",
+      "pt": "Ilhas Virgens Britânicas",
+      "ar": "جزر فيرجن البريطانية",
+      "sw": "Visiwa vya Virgin, Uingereza"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "VI",
+    "names": {
+      "fr": "Îles Vierges des États-Unis",
+      "en": "U.S. Virgin Islands",
+      "es": "Islas Vírgenes de EE. UU.",
+      "pt": "Ilhas Virgens Americanas",
+      "ar": "جزر فيرجن الأمريكية",
+      "sw": "Visiwa vya Virgin, Marekani"
+    },
+    "currencies": [
+      "USD"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "code": "VN",
+    "names": {
+      "fr": "Viêt Nam",
+      "en": "Vietnam",
+      "es": "Vietnam",
+      "pt": "Vietnã",
+      "ar": "فيتنام",
+      "sw": "Vietnamu"
+    },
+    "currencies": [
+      "VND"
+    ],
+    "languages": [
+      "blt",
+      "cjm",
+      "hnj",
+      "mww",
+      "vi",
+      "zh_Hant"
+    ]
+  },
+  {
+    "code": "VU",
+    "names": {
+      "fr": "Vanuatu",
+      "en": "Vanuatu",
+      "es": "Vanuatu",
+      "pt": "Vanuatu",
+      "ar": "فانواتو",
+      "sw": "Vanuatu"
+    },
+    "currencies": [
+      "VUV"
+    ],
+    "languages": [
+      "bi",
+      "en",
+      "fr"
+    ]
+  },
+  {
+    "code": "WF",
+    "names": {
+      "fr": "Wallis-et-Futuna",
+      "en": "Wallis & Futuna",
+      "es": "Wallis y Futuna",
+      "pt": "Wallis e Futuna",
+      "ar": "جزر والس وفوتونا",
+      "sw": "Wallis na Futuna"
+    },
+    "currencies": [
+      "XPF"
+    ],
+    "languages": [
+      "fr",
+      "fud",
+      "wls"
+    ]
+  },
+  {
+    "code": "WS",
+    "names": {
+      "fr": "Samoa",
+      "en": "Samoa",
+      "es": "Samoa",
+      "pt": "Samoa",
+      "ar": "ساموا",
+      "sw": "Samoa"
+    },
+    "currencies": [
+      "WST"
+    ],
+    "languages": [
+      "en",
+      "sm"
+    ]
+  },
+  {
+    "code": "YE",
+    "names": {
+      "fr": "Yémen",
+      "en": "Yemen",
+      "es": "Yemen",
+      "pt": "Iêmen",
+      "ar": "اليمن",
+      "sw": "Yemeni"
+    },
+    "currencies": [
+      "YER"
+    ],
+    "languages": [
+      "ar",
+      "en"
+    ]
+  },
+  {
+    "code": "YT",
+    "names": {
+      "fr": "Mayotte",
+      "en": "Mayotte",
+      "es": "Mayotte",
+      "pt": "Mayotte",
+      "ar": "مايوت",
+      "sw": "Mayotte"
+    },
+    "currencies": [
+      "EUR"
+    ],
+    "languages": [
+      "buc",
+      "fr",
+      "sw",
+      "swb"
+    ]
+  },
+  {
+    "code": "ZA",
+    "names": {
+      "fr": "Afrique du Sud",
+      "en": "South Africa",
+      "es": "Sudáfrica",
+      "pt": "África do Sul",
+      "ar": "جنوب أفريقيا",
+      "sw": "Afrika Kusini"
+    },
+    "currencies": [
+      "ZAR"
+    ],
+    "languages": [
+      "af",
+      "en",
+      "hi",
+      "nr",
+      "nso",
+      "ss",
+      "st",
+      "sw",
+      "tn",
+      "ts",
+      "ve",
+      "xh",
+      "zu"
+    ]
+  },
+  {
+    "code": "ZM",
+    "names": {
+      "fr": "Zambie",
+      "en": "Zambia",
+      "es": "Zambia",
+      "pt": "Zâmbia",
+      "ar": "زامبيا",
+      "sw": "Zambia"
+    },
+    "currencies": [
+      "ZMW"
+    ],
+    "languages": [
+      "bem",
+      "en",
+      "kqn",
+      "leb",
+      "loz",
+      "lue",
+      "lun",
+      "nse",
+      "ny",
+      "toi",
+      "tum"
+    ]
+  },
+  {
+    "code": "ZW",
+    "names": {
+      "fr": "Zimbabwe",
+      "en": "Zimbabwe",
+      "es": "Zimbabue",
+      "pt": "Zimbábue",
+      "ar": "زيمبابوي",
+      "sw": "Zimbabwe"
+    },
+    "currencies": [
+      "ZWG",
+      "USD"
+    ],
+    "languages": [
+      "en",
+      "kck",
+      "mxc",
+      "nd",
+      "ndc",
+      "ny",
+      "sn",
+      "tn",
+      "ve"
+    ]
+  }
+]

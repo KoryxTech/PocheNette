@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:network_info_plus/network_info_plus.dart';
-
 import '../domain/transfer_bundle.dart';
 import 'transfer_crypto.dart';
 
@@ -15,16 +13,16 @@ class TransferHost {
   TransferDownloaded? onDownloaded;
 
   Future<String?> _localIpv4() async {
-    try {
-      final wifi = await NetworkInfo().getWifiIP();
-      if (wifi != null && wifi.isNotEmpty && wifi != '0.0.0.0') {
-        return wifi;
-      }
-    } catch (_) {}
-    for (final interface in await NetworkInterface.list(
+    final interfaces = await NetworkInterface.list(
       includeLinkLocal: false,
       type: InternetAddressType.IPv4,
-    )) {
+    );
+    interfaces.sort((a, b) {
+      int priority(NetworkInterface value) =>
+          RegExp(r'^(en|wlan|eth|ap)').hasMatch(value.name) ? 0 : 1;
+      return priority(a).compareTo(priority(b));
+    });
+    for (final interface in interfaces) {
       for (final addr in interface.addresses) {
         if (!addr.isLoopback) return addr.address;
       }
@@ -32,9 +30,7 @@ class TransferHost {
     return null;
   }
 
-  Future<TransferOffer> start({
-    required TransferBundle bundle,
-  }) async {
+  Future<TransferOffer> start({required TransferBundle bundle}) async {
     await stop();
     final host = await _localIpv4();
     if (host == null) {
@@ -58,7 +54,22 @@ class TransferHost {
 
     final server = await HttpServer.bind(InternetAddress.anyIPv4, 0);
     _server = server;
-    unawaited(_serve(server, token: token, body: encrypted));
+    unawaited(
+      _serve(
+        server,
+        token: token,
+        body: encrypted,
+        requiresCrypto: (bundle.state['schemaVersion'] as int? ?? 1) >= 4,
+        legacyCompatible:
+            (bundle.state['countryCode'] ?? 'CM') == 'CM' &&
+            (bundle.state['currencyCode'] ?? 'XAF') == 'XAF' &&
+            ['wallets', 'operations', 'charges', 'goals', 'debts'].every(
+              (key) => (bundle.state[key] as List? ?? const []).every(
+                (row) => row is Map && (row['currencyCode'] ?? 'XAF') == 'XAF',
+              ),
+            ),
+      ),
+    );
 
     final port = server.port;
     final qr =
@@ -79,6 +90,8 @@ class TransferHost {
     HttpServer server, {
     required String token,
     required Uint8List body,
+    required bool legacyCompatible,
+    required bool requiresCrypto,
   }) async {
     await for (final request in server) {
       try {
@@ -86,11 +99,26 @@ class TransferHost {
           request.response
             ..statusCode = HttpStatus.ok
             ..headers.contentType = ContentType.json
-            ..write(jsonEncode({'app': 'pochenette', 'ok': true}));
+            ..write(
+              jsonEncode({
+                'app': 'pochenette',
+                'ok': true,
+                'transferVersion': requiresCrypto ? 3 : 2,
+              }),
+            );
           await request.response.close();
           continue;
         }
-        if (request.method == 'GET' && request.uri.path == '/v1/transfer') {
+        if (request.method == 'GET' &&
+            (request.uri.path == '/v1/transfer' ||
+                request.uri.path == '/v2/transfer' ||
+                request.uri.path == '/v3/transfer')) {
+          if ((request.uri.path == '/v1/transfer' && !legacyCompatible) ||
+              (requiresCrypto && request.uri.path != '/v3/transfer')) {
+            request.response.statusCode = HttpStatus.upgradeRequired;
+            await request.response.close();
+            continue;
+          }
           final auth = request.headers.value(HttpHeaders.authorizationHeader);
           if (auth != 'Bearer $token') {
             request.response.statusCode = HttpStatus.forbidden;

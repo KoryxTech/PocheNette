@@ -1,6 +1,14 @@
 # PocheNette
 
-Application Android Flutter de suivi des portefeuilles en FCFA. Les données sont conservées dans le stockage privé de l’appareil.
+Application Flutter Android/iOS de suivi de budget : espèces, banques, Mobile Money et portefeuille « Crypto (USDT/USDC) ». Les données restent sur l’appareil ; la sauvegarde Google Drive facultative est chiffrée et ne passe pas par un serveur PocheNette.
+
+Le catalogue couvre 249 pays et territoires, 153 devises fiat et deux actifs de suivi crypto. La création d’un portefeuille propose les devises du pays et USDT/USDC. Les montants natifs sont conservés exactement ; les contre-valeurs locales restent des estimations. Six langues sont proposées, avec une relecture humaine encore nécessaire pour les traductions supplémentaires.
+
+- [Catalogue, devises et crypto](docs/catalogue-international.md)
+- [Sauvegarde et restauration](docs/sauvegarde-personnelle.md)
+- [Complément de confidentialité à publier](docs/confidentialite-sauvegarde.md)
+
+La version 1.1.2 (5) a été compilée et installée sur un téléphone Android le 28 novembre 2026. Les 44 tests passent et l’analyse Flutter ne signale aucun problème. La dernière compilation iOS vérifiée est la version 1.1.0 (3) sur simulateur. Les builds release des versions actuelles et une sauvegarde/restauration Google Drive réelle entre Android et iPhone restent à valider avant publication.
 
 ## Essai sur Android
 

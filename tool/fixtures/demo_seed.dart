@@ -1,4 +1,4 @@
-import '../../catalog.dart';
+import 'package:pochenette/catalog.dart';
 
 /// Jeu de données démo réaliste (contexte Cameroun / FCFA).
 Map<String, dynamic> buildDemoSeed({DateTime? now}) {

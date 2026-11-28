@@ -1,0 +1,614 @@
+[
+  {
+    "code": "AED",
+    "digits": 2
+  },
+  {
+    "code": "AFN",
+    "digits": 0
+  },
+  {
+    "code": "ALL",
+    "digits": 0
+  },
+  {
+    "code": "AMD",
+    "digits": 2
+  },
+  {
+    "code": "AOA",
+    "digits": 2
+  },
+  {
+    "code": "ARS",
+    "digits": 2
+  },
+  {
+    "code": "AUD",
+    "digits": 2
+  },
+  {
+    "code": "AWG",
+    "digits": 2
+  },
+  {
+    "code": "AZN",
+    "digits": 2
+  },
+  {
+    "code": "BAM",
+    "digits": 2
+  },
+  {
+    "code": "BBD",
+    "digits": 2
+  },
+  {
+    "code": "BDT",
+    "digits": 2
+  },
+  {
+    "code": "BHD",
+    "digits": 3
+  },
+  {
+    "code": "BIF",
+    "digits": 0
+  },
+  {
+    "code": "BMD",
+    "digits": 2
+  },
+  {
+    "code": "BND",
+    "digits": 2
+  },
+  {
+    "code": "BOB",
+    "digits": 2
+  },
+  {
+    "code": "BRL",
+    "digits": 2
+  },
+  {
+    "code": "BSD",
+    "digits": 2
+  },
+  {
+    "code": "BTN",
+    "digits": 2
+  },
+  {
+    "code": "BWP",
+    "digits": 2
+  },
+  {
+    "code": "BYN",
+    "digits": 2
+  },
+  {
+    "code": "BZD",
+    "digits": 2
+  },
+  {
+    "code": "CAD",
+    "digits": 2
+  },
+  {
+    "code": "CDF",
+    "digits": 2
+  },
+  {
+    "code": "CHF",
+    "digits": 2
+  },
+  {
+    "code": "CLP",
+    "digits": 0
+  },
+  {
+    "code": "CNY",
+    "digits": 2
+  },
+  {
+    "code": "COP",
+    "digits": 0
+  },
+  {
+    "code": "CRC",
+    "digits": 2
+  },
+  {
+    "code": "CUP",
+    "digits": 2
+  },
+  {
+    "code": "CVE",
+    "digits": 2
+  },
+  {
+    "code": "CZK",
+    "digits": 2
+  },
+  {
+    "code": "DJF",
+    "digits": 0
+  },
+  {
+    "code": "DKK",
+    "digits": 2
+  },
+  {
+    "code": "DOP",
+    "digits": 2
+  },
+  {
+    "code": "DZD",
+    "digits": 2
+  },
+  {
+    "code": "EGP",
+    "digits": 2
+  },
+  {
+    "code": "ERN",
+    "digits": 2
+  },
+  {
+    "code": "ETB",
+    "digits": 2
+  },
+  {
+    "code": "EUR",
+    "digits": 2
+  },
+  {
+    "code": "FJD",
+    "digits": 2
+  },
+  {
+    "code": "FKP",
+    "digits": 2
+  },
+  {
+    "code": "GBP",
+    "digits": 2
+  },
+  {
+    "code": "GEL",
+    "digits": 2
+  },
+  {
+    "code": "GHS",
+    "digits": 2
+  },
+  {
+    "code": "GIP",
+    "digits": 2
+  },
+  {
+    "code": "GMD",
+    "digits": 2
+  },
+  {
+    "code": "GNF",
+    "digits": 0
+  },
+  {
+    "code": "GTQ",
+    "digits": 2
+  },
+  {
+    "code": "GYD",
+    "digits": 2
+  },
+  {
+    "code": "HKD",
+    "digits": 2
+  },
+  {
+    "code": "HNL",
+    "digits": 2
+  },
+  {
+    "code": "HTG",
+    "digits": 2
+  },
+  {
+    "code": "HUF",
+    "digits": 0
+  },
+  {
+    "code": "IDR",
+    "digits": 0
+  },
+  {
+    "code": "ILS",
+    "digits": 2
+  },
+  {
+    "code": "INR",
+    "digits": 2
+  },
+  {
+    "code": "IQD",
+    "digits": 0
+  },
+  {
+    "code": "IRR",
+    "digits": 0
+  },
+  {
+    "code": "ISK",
+    "digits": 0
+  },
+  {
+    "code": "JMD",
+    "digits": 2
+  },
+  {
+    "code": "JOD",
+    "digits": 3
+  },
+  {
+    "code": "JPY",
+    "digits": 0
+  },
+  {
+    "code": "KES",
+    "digits": 2
+  },
+  {
+    "code": "KGS",
+    "digits": 2
+  },
+  {
+    "code": "KHR",
+    "digits": 2
+  },
+  {
+    "code": "KMF",
+    "digits": 0
+  },
+  {
+    "code": "KPW",
+    "digits": 0
+  },
+  {
+    "code": "KRW",
+    "digits": 0
+  },
+  {
+    "code": "KWD",
+    "digits": 3
+  },
+  {
+    "code": "KYD",
+    "digits": 2
+  },
+  {
+    "code": "KZT",
+    "digits": 2
+  },
+  {
+    "code": "LAK",
+    "digits": 0
+  },
+  {
+    "code": "LBP",
+    "digits": 0
+  },
+  {
+    "code": "LKR",
+    "digits": 2
+  },
+  {
+    "code": "LRD",
+    "digits": 2
+  },
+  {
+    "code": "LSL",
+    "digits": 2
+  },
+  {
+    "code": "LYD",
+    "digits": 3
+  },
+  {
+    "code": "MAD",
+    "digits": 2
+  },
+  {
+    "code": "MDL",
+    "digits": 2
+  },
+  {
+    "code": "MGA",
+    "digits": 0
+  },
+  {
+    "code": "MKD",
+    "digits": 2
+  },
+  {
+    "code": "MMK",
+    "digits": 0
+  },
+  {
+    "code": "MNT",
+    "digits": 2
+  },
+  {
+    "code": "MOP",
+    "digits": 2
+  },
+  {
+    "code": "MRU",
+    "digits": 2
+  },
+  {
+    "code": "MUR",
+    "digits": 2
+  },
+  {
+    "code": "MVR",
+    "digits": 2
+  },
+  {
+    "code": "MWK",
+    "digits": 2
+  },
+  {
+    "code": "MXN",
+    "digits": 2
+  },
+  {
+    "code": "MYR",
+    "digits": 2
+  },
+  {
+    "code": "MZN",
+    "digits": 2
+  },
+  {
+    "code": "NAD",
+    "digits": 2
+  },
+  {
+    "code": "NGN",
+    "digits": 2
+  },
+  {
+    "code": "NIO",
+    "digits": 2
+  },
+  {
+    "code": "NOK",
+    "digits": 2
+  },
+  {
+    "code": "NPR",
+    "digits": 2
+  },
+  {
+    "code": "NZD",
+    "digits": 2
+  },
+  {
+    "code": "OMR",
+    "digits": 3
+  },
+  {
+    "code": "PAB",
+    "digits": 2
+  },
+  {
+    "code": "PEN",
+    "digits": 2
+  },
+  {
+    "code": "PGK",
+    "digits": 2
+  },
+  {
+    "code": "PHP",
+    "digits": 2
+  },
+  {
+    "code": "PKR",
+    "digits": 2
+  },
+  {
+    "code": "PLN",
+    "digits": 2
+  },
+  {
+    "code": "PYG",
+    "digits": 0
+  },
+  {
+    "code": "QAR",
+    "digits": 2
+  },
+  {
+    "code": "RON",
+    "digits": 2
+  },
+  {
+    "code": "RSD",
+    "digits": 2
+  },
+  {
+    "code": "RUB",
+    "digits": 2
+  },
+  {
+    "code": "RWF",
+    "digits": 0
+  },
+  {
+    "code": "SAR",
+    "digits": 2
+  },
+  {
+    "code": "SBD",
+    "digits": 2
+  },
+  {
+    "code": "SCR",
+    "digits": 2
+  },
+  {
+    "code": "SDG",
+    "digits": 2
+  },
+  {
+    "code": "SEK",
+    "digits": 2
+  },
+  {
+    "code": "SGD",
+    "digits": 2
+  },
+  {
+    "code": "SHP",
+    "digits": 2
+  },
+  {
+    "code": "SLE",
+    "digits": 2
+  },
+  {
+    "code": "SOS",
+    "digits": 0
+  },
+  {
+    "code": "SRD",
+    "digits": 2
+  },
+  {
+    "code": "SSP",
+    "digits": 2
+  },
+  {
+    "code": "STN",
+    "digits": 2
+  },
+  {
+    "code": "SYP",
+    "digits": 0
+  },
+  {
+    "code": "SZL",
+    "digits": 2
+  },
+  {
+    "code": "THB",
+    "digits": 2
+  },
+  {
+    "code": "TJS",
+    "digits": 2
+  },
+  {
+    "code": "TMT",
+    "digits": 2
+  },
+  {
+    "code": "TND",
+    "digits": 3
+  },
+  {
+    "code": "TOP",
+    "digits": 2
+  },
+  {
+    "code": "TRY",
+    "digits": 2
+  },
+  {
+    "code": "TTD",
+    "digits": 2
+  },
+  {
+    "code": "TWD",
+    "digits": 2
+  },
+  {
+    "code": "TZS",
+    "digits": 2
+  },
+  {
+    "code": "UAH",
+    "digits": 2
+  },
+  {
+    "code": "UGX",
+    "digits": 0
+  },
+  {
+    "code": "USD",
+    "digits": 2
+  },
+  {
+    "code": "UYU",
+    "digits": 2
+  },
+  {
+    "code": "UZS",
+    "digits": 2
+  },
+  {
+    "code": "VES",
+    "digits": 2
+  },
+  {
+    "code": "VND",
+    "digits": 0
+  },
+  {
+    "code": "VUV",
+    "digits": 0
+  },
+  {
+    "code": "WST",
+    "digits": 2
+  },
+  {
+    "code": "XAF",
+    "digits": 0
+  },
+  {
+    "code": "XCD",
+    "digits": 2
+  },
+  {
+    "code": "XCG",
+    "digits": 2
+  },
+  {
+    "code": "XOF",
+    "digits": 0
+  },
+  {
+    "code": "XPF",
+    "digits": 0
+  },
+  {
+    "code": "YER",
+    "digits": 0
+  },
+  {
+    "code": "ZAR",
+    "digits": 2
+  },
+  {
+    "code": "ZMW",
+    "digits": 2
+  },
+  {
+    "code": "ZWG",
+    "digits": 2
+  }
+]

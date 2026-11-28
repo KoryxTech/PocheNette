@@ -63,9 +63,13 @@ class TransferClient {
       throw const FormatException('Réponse inattendue de l’appareil source');
     }
 
+    final transferVersion = helloJson['transferVersion'] ?? 1;
+    if (transferVersion is! int || transferVersion < 1 || transferVersion > 3) {
+      throw const FormatException('Fichier de sauvegarde incompatible');
+    }
     final response = await http
         .get(
-          Uri.parse('$base/v1/transfer'),
+          Uri.parse('$base/v$transferVersion/transfer'),
           headers: {'Authorization': 'Bearer ${pairing.token}'},
         )
         .timeout(const Duration(seconds: 60));

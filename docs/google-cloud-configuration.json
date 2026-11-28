@@ -1,0 +1,43 @@
+{
+  "projectId": "pochenette-cloud-2026",
+  "projectNumber": "865283005426",
+  "configuredAt": "2026-11-26",
+  "oauthAudience": "production",
+  "supportEmail": "internis.emp@gmail.com",
+  "developerEmail": "contact@koryx.net",
+  "androidPackage": "net.koryx.pochenette",
+  "androidClients": [
+    {
+      "name": "PocheNette Android Debug",
+      "clientId": "865283005426-21ckbib194bfk5mpokjlclv4drn593qm.apps.googleusercontent.com",
+      "sha1": "AE:AB:2D:9A:F8:CD:FD:32:96:CA:80:3D:27:97:58:DB:34:51:DE:A4"
+    },
+    {
+      "name": "PocheNette Android Release Local",
+      "clientId": "865283005426-pvoc200d6agfo31hnl151fjve701pkr9.apps.googleusercontent.com",
+      "sha1": "6C:A3:F7:2C:F0:55:E8:6F:0F:2F:FC:33:44:A2:7D:94:DE:C9:C8:DC"
+    },
+    {
+      "name": "PocheNette Android Play 41D9",
+      "clientId": "865283005426-e5kuv6cmlstsjuceub5n2fsphks7tl1k.apps.googleusercontent.com",
+      "sha1": "41:D9:2E:1C:79:21:E4:58:AE:7F:B7:6E:F8:BD:D1:89:40:6D:00:04"
+    },
+    {
+      "name": "PocheNette Android Play CA5E",
+      "clientId": "865283005426-ca88rsnlpjmtrspb98ldu5nsnajefc39.apps.googleusercontent.com",
+      "sha1": "CA:5E:1B:F5:EC:15:7F:EB:0B:83:C8:18:D5:D6:34:29:E2:B6:93:DC"
+    },
+    {
+      "name": "PocheNette Android Play 46B9",
+      "clientId": "865283005426-kne7tapaocta0k41na1nl9v3qs6rppui.apps.googleusercontent.com",
+      "sha1": "46:B9:30:47:C7:F5:00:4E:A5:5D:EE:52:75:0F:EF:D0:BA:CE:23:3C"
+    }
+  ],
+  "scopes": [
+    "openid",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/userinfo.profile",
+    "https://www.googleapis.com/auth/drive.appdata"
+  ],
+  "driveApiEnabled": true
+}

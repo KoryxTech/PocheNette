@@ -1,0 +1,5514 @@
+[
+  {
+    "id": "orange-money",
+    "name": "Orange Money",
+    "kind": "mobile",
+    "countries": [
+      "CM",
+      "CI",
+      "SN",
+      "ML",
+      "BF",
+      "GN",
+      "GW",
+      "SL",
+      "LR",
+      "MG",
+      "BW",
+      "CF",
+      "CD",
+      "MA",
+      "JO"
+    ],
+    "sources": [
+      "https://www.orange.com/en/our-group/our-international-presence/africa-and-middle-east"
+    ],
+    "website": "https://orangemoney.orange.cm",
+    "logo": "orange",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mtn-momo",
+    "name": "MTN MoMo",
+    "kind": "mobile",
+    "countries": [
+      "CM",
+      "BJ",
+      "CI",
+      "CG",
+      "SZ",
+      "GN",
+      "GW",
+      "GH",
+      "LR",
+      "RW",
+      "ZA",
+      "UG",
+      "ZM",
+      "NG",
+      "SS",
+      "SD",
+      "AF"
+    ],
+    "sources": [
+      "https://momo.mtn.com/receiving-countries/"
+    ],
+    "website": "https://momo.mtn.com",
+    "logo": "mtn",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "airtel-money",
+    "name": "Airtel Money",
+    "kind": "mobile",
+    "countries": [
+      "UG",
+      "TZ",
+      "ZM",
+      "CD",
+      "MW",
+      "MG",
+      "KE",
+      "CG",
+      "NE",
+      "TD",
+      "RW",
+      "SC",
+      "GA"
+    ],
+    "sources": [
+      "https://www.airtel.africa/mobile-money"
+    ],
+    "website": "https://www.airtel.africa",
+    "logo": "catalog_airtel-money",
+    "logoSource": "https://www.airtel.africa/sites/default/files/favicon-16x16_0.png",
+    "logoSha256": "ec0c4cccccb7579729703ef2823d667ac00fe263a632db4901164518010f54bc",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "wave",
+    "name": "Wave",
+    "kind": "mobile",
+    "countries": [
+      "SN",
+      "CI",
+      "BF",
+      "ML",
+      "GM",
+      "UG"
+    ],
+    "sources": [
+      "https://www.wave.com/en/"
+    ],
+    "website": "https://www.wave.com",
+    "logo": "wave",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mpesa-ke",
+    "name": "M-PESA",
+    "kind": "mobile",
+    "countries": [
+      "KE"
+    ],
+    "sources": [
+      "https://www.safaricom.co.ke/personal/m-pesa"
+    ],
+    "website": "https://www.safaricom.co.ke",
+    "logo": "catalog_mpesa-ke",
+    "logoSource": "https://www.safaricom.co.ke//templates/protostar/favicon.ico",
+    "logoSha256": "03f760f721e7bb4e4122e75872762aa16e10e755740d598501e35e1ad6d20766",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mpesa",
+    "name": "M-PESA",
+    "kind": "mobile",
+    "countries": [
+      "TZ",
+      "MZ",
+      "CD",
+      "LS",
+      "ET"
+    ],
+    "sources": [
+      "https://www.vodafone.com/about-vodafone/what-we-do/consumer-products-and-services/m-pesa"
+    ],
+    "website": "https://www.vodafone.com",
+    "logo": "catalog_mpesa",
+    "logoSource": "https://www.vodafone.com/~/media/C202CC9916254ACCB647C18EC991C36B.png",
+    "logoSha256": "85bf4140eae35ada71229c8f140a08223ada22703c02e4b94babc5a589625deb",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "moov-money",
+    "name": "Moov Money",
+    "kind": "mobile",
+    "countries": [
+      "BJ",
+      "TG",
+      "CI",
+      "BF",
+      "ML",
+      "NE",
+      "GA",
+      "TD",
+      "CF"
+    ],
+    "sources": [
+      "https://www.moov-africa.com/"
+    ],
+    "website": "https://www.moov-africa.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "free-money",
+    "name": "Free Money",
+    "kind": "mobile",
+    "countries": [
+      "SN"
+    ],
+    "sources": [
+      "https://www.free.sn/"
+    ],
+    "website": "https://www.free.sn",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "yas-mixx",
+    "name": "Mixx by Yas",
+    "kind": "mobile",
+    "countries": [
+      "TZ",
+      "TG",
+      "SN",
+      "MG"
+    ],
+    "sources": [
+      "https://www.axian-telecom.com/"
+    ],
+    "website": "https://www.yas.tg",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mvola",
+    "name": "MVola",
+    "kind": "mobile",
+    "countries": [
+      "MG"
+    ],
+    "sources": [
+      "https://www.mvola.mg/"
+    ],
+    "website": "https://www.mvola.mg",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "telebirr",
+    "name": "telebirr",
+    "kind": "mobile",
+    "countries": [
+      "ET"
+    ],
+    "sources": [
+      "https://www.ethiotelecom.et/telebirr/"
+    ],
+    "website": "https://www.ethiotelecom.et",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mpamba",
+    "name": "TNM Mpamba",
+    "kind": "mobile",
+    "countries": [
+      "MW"
+    ],
+    "sources": [
+      "https://www.tnm.co.mw/"
+    ],
+    "website": "https://www.tnm.co.mw",
+    "logo": "catalog_mpamba",
+    "logoSource": "https://www.tnm.co.mw/favicon.png",
+    "logoSha256": "6db546391c514e9ab957bc9eba9ac8f24ae719a53fb133821b5b2422b1522f6c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ecocash",
+    "name": "EcoCash",
+    "kind": "mobile",
+    "countries": [
+      "ZW"
+    ],
+    "sources": [
+      "https://www.ecocash.co.zw/"
+    ],
+    "website": "https://www.ecocash.co.zw",
+    "logo": "catalog_ecocash",
+    "logoSource": "https://ecocash.co.zw/storage/2025/08/cropped-ecocash_favicon_-32x32.png",
+    "logoSha256": "2946f688090291bbb6bde6312bfaa70a83f1067b4d2ae582cafc5068cade78d6",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "evc-plus",
+    "name": "EVC Plus",
+    "kind": "mobile",
+    "countries": [
+      "SO"
+    ],
+    "sources": [
+      "https://www.hormuud.com/"
+    ],
+    "website": "https://www.hormuud.com",
+    "logo": "catalog_evc-plus",
+    "logoSource": "https://www.hormuud.com/images/icons/favicon.ico",
+    "logoSha256": "ec08a7c1ab04a9fc19f96ea2dde03a04a115ae746ba9c111c387eb2f6804b52d",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "zaad",
+    "name": "ZAAD",
+    "kind": "mobile",
+    "countries": [
+      "SO"
+    ],
+    "sources": [
+      "https://www.telesom.com/"
+    ],
+    "website": "https://www.telesom.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "emola",
+    "name": "e-Mola",
+    "kind": "mobile",
+    "countries": [
+      "MZ"
+    ],
+    "sources": [
+      "https://movitel.co.mz/"
+    ],
+    "website": "https://movitel.co.mz",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "unitel-money",
+    "name": "Unitel Money",
+    "kind": "mobile",
+    "countries": [
+      "AO"
+    ],
+    "sources": [
+      "https://www.unitel.ao/"
+    ],
+    "website": "https://www.unitel.ao",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "moncash",
+    "name": "MonCash",
+    "kind": "mobile",
+    "countries": [
+      "HT"
+    ],
+    "sources": [
+      "https://moncashdfs.com/"
+    ],
+    "website": "https://moncashdfs.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "orange-cash",
+    "name": "Orange Cash",
+    "kind": "mobile",
+    "countries": [
+      "EG"
+    ],
+    "sources": [
+      "https://www.orange.eg/en/services/orange-cash"
+    ],
+    "website": "https://www.orange.eg",
+    "logo": "orange",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "vodafone-cash",
+    "name": "Vodafone Cash",
+    "kind": "mobile",
+    "countries": [
+      "EG"
+    ],
+    "sources": [
+      "https://web.vodafone.com.eg/en/vodafone-cash"
+    ],
+    "website": "https://web.vodafone.com.eg",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "instapay",
+    "name": "InstaPay",
+    "kind": "wallet",
+    "countries": [
+      "EG"
+    ],
+    "sources": [
+      "https://www.instapay.eg/"
+    ],
+    "website": "https://www.instapay.eg",
+    "logo": "catalog_instapay",
+    "logoSource": "https://www.instapay.eg/wp-content/uploads/2022/03/logo.png",
+    "logoSha256": "131326898d2803dd655d7bf27950c1bb42501d495de68fb59efaa4cc41293857",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "stc-pay",
+    "name": "STC Bank",
+    "kind": "wallet",
+    "countries": [
+      "SA"
+    ],
+    "sources": [
+      "https://www.stcbank.com.sa/"
+    ],
+    "website": "https://www.stcbank.com.sa",
+    "logo": "catalog_stc-pay",
+    "logoSource": "https://stcbank.com.sa/o/stc-theme/images/apple-touch-icon.png",
+    "logoSha256": "59dbbf3846d32b98613350f6d2fafddb9bd5669d352e9f07d00abe4e01608620",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "eand-money",
+    "name": "e& money",
+    "kind": "wallet",
+    "countries": [
+      "AE"
+    ],
+    "sources": [
+      "https://www.eandmoney.com/"
+    ],
+    "website": "https://www.eandmoney.com",
+    "logo": "catalog_eand-money",
+    "logoSource": "https://www.eandmoney.com/content/dam/emoney/img/common/favicon.ico",
+    "logoSha256": "a7d6552e95be36ad5e9dc1a437c6681af8de3c2b2d1101a9870fe95f1897c36e",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "jazzcash",
+    "name": "JazzCash",
+    "kind": "mobile",
+    "countries": [
+      "PK"
+    ],
+    "sources": [
+      "https://www.jazzcash.com.pk/"
+    ],
+    "website": "https://www.jazzcash.com.pk",
+    "logo": "catalog_jazzcash",
+    "logoSource": "https://www.jazzcash.com.pk/assets/images/icon_32x32.png",
+    "logoSha256": "3dff4564bf65857b86afb7ce99eb1b4225ce10b70d46dbe902a841317e686d76",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "easypaisa",
+    "name": "easypaisa",
+    "kind": "mobile",
+    "countries": [
+      "PK"
+    ],
+    "sources": [
+      "https://easypaisa.com.pk/"
+    ],
+    "website": "https://easypaisa.com.pk",
+    "logo": "catalog_easypaisa",
+    "logoSource": "https://easypaisa.com.pk/wp-content/uploads/2026/03/cropped-e-3-1-150x150.png",
+    "logoSha256": "8ac8dd5ac01012767aaa859b07a51a8d6c0bbb41b38aeea2e6a13695c4182458",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bkash",
+    "name": "bKash",
+    "kind": "mobile",
+    "countries": [
+      "BD"
+    ],
+    "sources": [
+      "https://www.bkash.com/en"
+    ],
+    "website": "https://www.bkash.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nagad",
+    "name": "Nagad",
+    "kind": "mobile",
+    "countries": [
+      "BD"
+    ],
+    "sources": [
+      "https://nagad.com.bd/"
+    ],
+    "website": "https://nagad.com.bd",
+    "logo": "catalog_nagad",
+    "logoSource": "https://nagad.com.bd/favicon.png",
+    "logoSha256": "a7ccfec9e77ac4d87ffc32cb00b25b142a6db8b0ffcd94de94391a1d8106882b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "rocket",
+    "name": "Rocket",
+    "kind": "mobile",
+    "countries": [
+      "BD"
+    ],
+    "sources": [
+      "https://www.dutchbanglabank.com/rocket/rocket.html"
+    ],
+    "website": "https://www.dutchbanglabank.com",
+    "logo": "catalog_rocket",
+    "logoSource": "https://www.dutchbanglabank.com/favicon.ico",
+    "logoSha256": "39199581a62bc2968fb604a950081b75c6eaca8442d27dae6fd41a88a2724cbb",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "gcash",
+    "name": "GCash",
+    "kind": "wallet",
+    "countries": [
+      "PH"
+    ],
+    "sources": [
+      "https://gcash.com/"
+    ],
+    "website": "https://gcash.com",
+    "logo": "catalog_gcash",
+    "logoSource": "https://cdn.prod.website-files.com/6385b55675a0bd614777a5c1/64265ab25a034a5ebc8cb946_logo32.ico",
+    "logoSha256": "4ffc4f136c09cc41b9100ab9b0faf817dba0ef0df7857abc2faf14c4bae573de",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "maya",
+    "name": "Maya",
+    "kind": "wallet",
+    "countries": [
+      "PH"
+    ],
+    "sources": [
+      "https://www.maya.ph/"
+    ],
+    "website": "https://www.maya.ph",
+    "logo": "catalog_maya",
+    "logoSource": "https://www.maya.ph/hubfs/Maya/favicons/MAYA_FAVICONS-Mint-OnBlackBG.png",
+    "logoSha256": "0576b0c933cc9759d062b591659a74c263d75898c10e668d0fdf03111120ba93",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "gopay",
+    "name": "GoPay",
+    "kind": "wallet",
+    "countries": [
+      "ID"
+    ],
+    "sources": [
+      "https://gopay.co.id/"
+    ],
+    "website": "https://gopay.co.id",
+    "logo": "catalog_gopay",
+    "logoSource": "https://gopay-website.al-gp-id-p.cdn.gtflabs.io/assets/img/homepage/apple-touch-icon.png",
+    "logoSha256": "12367b449f654ca3b622528ae782eab5813837643f1edd981e8a416c4579c59b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ovo",
+    "name": "OVO",
+    "kind": "wallet",
+    "countries": [
+      "ID"
+    ],
+    "sources": [
+      "https://www.ovo.id/"
+    ],
+    "website": "https://www.ovo.id",
+    "logo": "catalog_ovo",
+    "logoSource": "https://www.ovo.id/ovo_front_res/favicon.png",
+    "logoSha256": "403d413ae10408719b8b0db200c652788aa414ee40503d3f7866723a64dc52a0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "dana",
+    "name": "DANA",
+    "kind": "wallet",
+    "countries": [
+      "ID"
+    ],
+    "sources": [
+      "https://www.dana.id/"
+    ],
+    "website": "https://www.dana.id",
+    "logo": "catalog_dana",
+    "logoSource": "https://www.dana.id/favicon.ico",
+    "logoSha256": "4d1dd7fae51ff110e2616885c1c4a41bad0cb2c26c8481d3e365fd92e629529d",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "shopeepay",
+    "name": "ShopeePay",
+    "kind": "wallet",
+    "countries": [
+      "ID",
+      "MY",
+      "PH",
+      "SG",
+      "TH",
+      "VN"
+    ],
+    "sources": [
+      "https://www.seamoney.com/"
+    ],
+    "website": "https://www.seamoney.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "grabpay",
+    "name": "GrabPay",
+    "kind": "wallet",
+    "countries": [
+      "SG",
+      "MY",
+      "PH"
+    ],
+    "sources": [
+      "https://www.grab.com/sg/pay/"
+    ],
+    "website": "https://www.grab.com",
+    "logo": "catalog_grabpay",
+    "logoSource": "https://www.grab.com/favicon.ico",
+    "logoSha256": "59636a51fad63ada20e6b7dc70c343ff6f9f1cb8916c3a99aacf6f2f0a53e7dc",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "touchngo",
+    "name": "Touch ’n Go eWallet",
+    "kind": "wallet",
+    "countries": [
+      "MY"
+    ],
+    "sources": [
+      "https://www.touchngo.com.my/"
+    ],
+    "website": "https://www.touchngo.com.my",
+    "logo": "catalog_touchngo",
+    "logoSource": "https://www.touchngo.com.my/images/favicon.gif",
+    "logoSha256": "7575339a9eee30eacd0c1c8e2d7ec4c7647c7cfdc4ff86576ac148e2f85014b7",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "truemoney",
+    "name": "TrueMoney",
+    "kind": "wallet",
+    "countries": [
+      "TH",
+      "KH"
+    ],
+    "sources": [
+      "https://www.truemoney.com/"
+    ],
+    "website": "https://www.truemoney.com",
+    "logo": "catalog_truemoney",
+    "logoSource": "https://www.truemoney.com/wp-content/uploads/2026/08/truemoney-icon-64.png",
+    "logoSha256": "aa86dc974ee92fb1eac315e12f1a68aea30a6971228626605a9c8db819803a90",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "aba",
+    "name": "ABA Bank",
+    "kind": "bank",
+    "countries": [
+      "KH"
+    ],
+    "sources": [
+      "https://www.ababank.com/"
+    ],
+    "website": "https://www.ababank.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "wing",
+    "name": "Wing Bank",
+    "kind": "bank",
+    "countries": [
+      "KH"
+    ],
+    "sources": [
+      "https://www.wingbank.com.kh/"
+    ],
+    "website": "https://www.wingbank.com.kh/",
+    "logo": "catalog_wing",
+    "logoSource": "https://www.wingbank.com.kh/images/icon/favicon.ico",
+    "logoSha256": "4410fc500e9c99462bde36576b3c69299c53cb02941db112501585e2b3b7340f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "wave-mm",
+    "name": "Wave Money",
+    "kind": "mobile",
+    "countries": [
+      "MM"
+    ],
+    "sources": [
+      "https://wavemoney.com.mm/"
+    ],
+    "website": "https://wavemoney.com.mm",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kbzpay",
+    "name": "KBZPay",
+    "kind": "wallet",
+    "countries": [
+      "MM"
+    ],
+    "sources": [
+      "https://www.kbzpay.com/"
+    ],
+    "website": "https://www.kbzpay.com",
+    "logo": "catalog_kbzpay",
+    "logoSource": "https://www.kbzpay.com/favicon.ico",
+    "logoSha256": "3938d4988e90daff56c1f7ced362e00944558fa6de0e28167763299458fdee96",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "momo-vn",
+    "name": "MoMo",
+    "kind": "wallet",
+    "countries": [
+      "VN"
+    ],
+    "sources": [
+      "https://www.momo.vn/"
+    ],
+    "website": "https://www.momo.vn",
+    "logo": "catalog_momo-vn",
+    "logoSource": "https://homepage.momocdn.net/fileuploads/momo-amazone-s3-api-241023154047-638652948474913797.ico",
+    "logoSha256": "6eed4c364d23e54d16a909266db60c9700696309a865ec571e5737d99ff02dff",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "zalopay",
+    "name": "ZaloPay",
+    "kind": "wallet",
+    "countries": [
+      "VN"
+    ],
+    "sources": [
+      "https://zalopay.vn/"
+    ],
+    "website": "https://zalopay.vn",
+    "logo": "catalog_zalopay",
+    "logoSource": "https://zalopay.vn/new-zalopay.ico",
+    "logoSha256": "50443c0e5d1648ef51726728062e0c504e663c4f0abfbf30f212f407b0708123",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "phonepe",
+    "name": "PhonePe",
+    "kind": "wallet",
+    "countries": [
+      "IN"
+    ],
+    "sources": [
+      "https://www.phonepe.com/"
+    ],
+    "website": "https://www.phonepe.com",
+    "logo": "catalog_phonepe",
+    "logoSource": "https://www.phonepe.com/webstatic/15648/favicon-32x32.png?v=1e5c98f168b1aeec4e1d02c0739fa229",
+    "logoSha256": "1bbaa48fd8e98507691ba30a7bbecc93899c2bd691f7e0e87c707cd8a15219f5",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "paytm",
+    "name": "Paytm",
+    "kind": "wallet",
+    "countries": [
+      "IN"
+    ],
+    "sources": [
+      "https://paytm.com/"
+    ],
+    "website": "https://paytm.com",
+    "logo": "catalog_paytm",
+    "logoSource": "https://paytm.com/favicon.ico",
+    "logoSha256": "3af5206d94f712c454572e711aa15b9dcf958d9a247da24e5f343a9fc47464eb",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "esewa",
+    "name": "eSewa",
+    "kind": "wallet",
+    "countries": [
+      "NP"
+    ],
+    "sources": [
+      "https://esewa.com.np/"
+    ],
+    "website": "https://esewa.com.np",
+    "logo": "catalog_esewa",
+    "logoSource": "https://esewa.com.np/favicon.ico",
+    "logoSha256": "05106d68a28cd7bce0cbebab1cd56a7ba0b08bc7d6f9474a0c00ed1df8191f8d",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "khalti",
+    "name": "Khalti",
+    "kind": "wallet",
+    "countries": [
+      "NP"
+    ],
+    "sources": [
+      "https://khalti.com/"
+    ],
+    "website": "https://khalti.com",
+    "logo": "catalog_khalti",
+    "logoSource": "https://khalti-static.s3.ap-south-1.amazonaws.com/cloudfront-cdn/jamara/web19/images/favicon.png",
+    "logoSha256": "c1a9bc0702594ef63a6618059796fa94f41360a95c238121cfa70b776f6e862d",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "alipay",
+    "name": "Alipay",
+    "kind": "wallet",
+    "countries": [
+      "CN"
+    ],
+    "sources": [
+      "https://www.alipay.com/"
+    ],
+    "website": "https://www.alipay.com",
+    "logo": "catalog_alipay",
+    "logoSource": "https://mdn.alipayobjects.com/rms/afts/file/A*7EyORZxdNDkAAAAAAAAAAAAAARQnAQ",
+    "logoSha256": "a3180587e4e4a34192d183c8fdd7208c90b53f84fa3d6832e162d07752c48dfc",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "alipayhk",
+    "name": "AlipayHK",
+    "kind": "wallet",
+    "countries": [
+      "HK"
+    ],
+    "sources": [
+      "https://www.alipayhk.com/"
+    ],
+    "website": "https://www.alipayhk.com",
+    "logo": "catalog_alipayhk",
+    "logoSource": "https://www.alipayhk.com/wp-content/uploads/2020/11/favicon-32x32.png",
+    "logoSha256": "34c9670544c128fb1675655ade266512a9099531b24a54be3f6ecc77021bf816",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "wechat-pay",
+    "name": "WeChat Pay",
+    "kind": "wallet",
+    "countries": [
+      "CN"
+    ],
+    "sources": [
+      "https://pay.weixin.qq.com/"
+    ],
+    "website": "https://pay.weixin.qq.com",
+    "logo": "catalog_wechat-pay",
+    "logoSource": "https://gtimg.wechatpay.cn/core/favicon.ico",
+    "logoSha256": "eeb48bf6bf07da2f0c24ac61e6a20a116460f18b3e3a17126eba1dbc38d67ffb",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "paypay",
+    "name": "PayPay",
+    "kind": "wallet",
+    "countries": [
+      "JP"
+    ],
+    "sources": [
+      "https://paypay.ne.jp/"
+    ],
+    "website": "https://paypay.ne.jp",
+    "logo": "catalog_paypay",
+    "logoSource": "https://paypay.ne.jp/uploads/2022/03/cropped-cropped-paypay-32x32.png",
+    "logoSha256": "d1f9e1f82ccab2aebbfc7f5124d20bf56af6e15244949d4335770cae7064eb46",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kakaopay",
+    "name": "Kakao Pay",
+    "kind": "wallet",
+    "countries": [
+      "KR"
+    ],
+    "sources": [
+      "https://www.kakaopay.com/"
+    ],
+    "website": "https://www.kakaopay.com",
+    "logo": "catalog_kakaopay",
+    "logoSource": "https://t1.kakaocdn.net/kakaopay/icons/favicon.ico",
+    "logoSha256": "833601c9c64bc596c9e0af9a72429ec890b9a033c772de9be2fc5bcb9c21352c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "linepay",
+    "name": "LINE Pay",
+    "kind": "wallet",
+    "countries": [
+      "TW"
+    ],
+    "sources": [
+      "https://pay.line.me/portal/tw/main"
+    ],
+    "website": "https://pay.line.me",
+    "logo": "catalog_linepay",
+    "logoSource": "https://pay.line.me/portal/tw/new-static/favicon_tw_th.ico",
+    "logoSha256": "a96ad58dd6032a5e94387ad0c4e1a2ab2546b680ce3a7624320747580dfc9132",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "dbs",
+    "name": "DBS",
+    "kind": "bank",
+    "countries": [
+      "SG",
+      "HK",
+      "TW"
+    ],
+    "sources": [
+      "https://www.dbs.com/"
+    ],
+    "website": "https://www.dbs.com",
+    "logo": "catalog_dbs",
+    "logoSource": "https://www.dbs.com/group/_next/public/favicon.ico",
+    "logoSha256": "04786ae2f150182d321267ba57692dd2e0b357095a7ee6b6a0d3f5f42b7100fa",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ocbc",
+    "name": "OCBC",
+    "kind": "bank",
+    "countries": [
+      "SG",
+      "MY"
+    ],
+    "sources": [
+      "https://www.ocbc.com/"
+    ],
+    "website": "https://www.ocbc.com",
+    "logo": "catalog_ocbc",
+    "logoSource": "https://www.ocbc.com/favicon.ico",
+    "logoSha256": "53ccfe9a9726892057295dbeae606be4b6eb72126fe9e134befa440edef131e2",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "uob",
+    "name": "UOB",
+    "kind": "bank",
+    "countries": [
+      "SG",
+      "MY",
+      "TH"
+    ],
+    "sources": [
+      "https://www.uobgroup.com/"
+    ],
+    "website": "https://www.uobgroup.com",
+    "logo": "catalog_uob",
+    "logoSource": "https://www.uobgroup.com/favicon.ico",
+    "logoSha256": "be81935b9a6f716c6563924497cbf082be1a562609831bf36f242d22118ac6c3",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "maybank",
+    "name": "Maybank",
+    "kind": "bank",
+    "countries": [
+      "MY",
+      "SG",
+      "ID"
+    ],
+    "sources": [
+      "https://www.maybank.com/"
+    ],
+    "website": "https://www.maybank.com",
+    "logo": "catalog_maybank",
+    "logoSource": "https://www.maybank.com/favicon.ico",
+    "logoSha256": "f9d13bd5cc6136daa0195fa1f02509c706113339de43d3d4a35a25eb951f6ad7",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "cimb",
+    "name": "CIMB",
+    "kind": "bank",
+    "countries": [
+      "MY",
+      "SG",
+      "ID",
+      "TH",
+      "KH"
+    ],
+    "sources": [
+      "https://www.cimb.com/"
+    ],
+    "website": "https://www.cimb.com",
+    "logo": "catalog_cimb",
+    "logoSource": "https://www.cimb.com/content/dam/cimb/favicon/apple-touch-icon-57x57.png",
+    "logoSha256": "ea9859c0cc99c6e6ff2d5cfb0f9e0784903d6a226a8ab36785d4202f692f9de2",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bca",
+    "name": "BCA",
+    "kind": "bank",
+    "countries": [
+      "ID"
+    ],
+    "sources": [
+      "https://www.bca.co.id/"
+    ],
+    "website": "https://www.bca.co.id",
+    "logo": "catalog_bca",
+    "logoSource": "https://pustaka.bca.co.id/public-assets/favicon-bca.png?v=1782729730356",
+    "logoSha256": "174001d8b7f12b8b9b8707ecdb79fff9484f5d9de8d255b7479dffbf7ab1d355",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mandiri",
+    "name": "Bank Mandiri",
+    "kind": "bank",
+    "countries": [
+      "ID"
+    ],
+    "sources": [
+      "https://www.bankmandiri.co.id/"
+    ],
+    "website": "https://www.bankmandiri.co.id",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bri",
+    "name": "BRI",
+    "kind": "bank",
+    "countries": [
+      "ID"
+    ],
+    "sources": [
+      "https://bri.co.id/"
+    ],
+    "website": "https://bri.co.id",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bdo",
+    "name": "BDO",
+    "kind": "bank",
+    "countries": [
+      "PH"
+    ],
+    "sources": [
+      "https://www.bdo.com.ph/"
+    ],
+    "website": "https://www.bdo.com.ph",
+    "logo": "catalog_bdo",
+    "logoSource": "https://www.bdo.com.ph/favicon.ico",
+    "logoSha256": "ed03ca90abf3101a443278cbc699b76e433cc7d79d080e5cb9ca691a70244298",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bpi",
+    "name": "BPI",
+    "kind": "bank",
+    "countries": [
+      "PH"
+    ],
+    "sources": [
+      "https://www.bpi.com.ph/"
+    ],
+    "website": "https://www.bpi.com.ph",
+    "logo": "catalog_bpi",
+    "logoSource": "https://www.bpi.com.ph/etc.clientlibs/bpi/clientlibs/clientlib-bpi-ph/resources/BrowserIcon.png",
+    "logoSha256": "f4a2f708147f604a07b64d7b432fbd56cafc548bc6a552acb5f2ea5b8f713f3c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "metrobank",
+    "name": "Metrobank",
+    "kind": "bank",
+    "countries": [
+      "PH"
+    ],
+    "sources": [
+      "https://www.metrobank.com.ph/"
+    ],
+    "website": "https://www.metrobank.com.ph",
+    "logo": "catalog_metrobank",
+    "logoSource": "https://www.metrobank.com.ph/favicon.ico",
+    "logoSha256": "bfc3736cab98a875b2d811218b110fdc5470d1732e14ee52ce1e8581a802e89c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kasikorn",
+    "name": "Kasikornbank",
+    "kind": "bank",
+    "countries": [
+      "TH"
+    ],
+    "sources": [
+      "https://www.kasikornbank.com/"
+    ],
+    "website": "https://www.kasikornbank.com",
+    "logo": "catalog_kasikorn",
+    "logoSource": "https://www.kasikornbank.com/favicon.ico",
+    "logoSha256": "817a49ac1d0147489bc848e221e697d377fc227fe52fd724577e4ec3cb8d116c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bangkok-bank",
+    "name": "Bangkok Bank",
+    "kind": "bank",
+    "countries": [
+      "TH"
+    ],
+    "sources": [
+      "https://www.bangkokbank.com/"
+    ],
+    "website": "https://www.bangkokbank.com",
+    "logo": "catalog_bangkok-bank",
+    "logoSource": "https://www.bangkokbank.com/favicon.ico",
+    "logoSha256": "18a46f5e7f408147ef6fb40a5aa54767ba57cc6afa06c0af6fec6f23c902de9e",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "vietcombank",
+    "name": "Vietcombank",
+    "kind": "bank",
+    "countries": [
+      "VN"
+    ],
+    "sources": [
+      "https://www.vietcombank.com.vn/"
+    ],
+    "website": "https://www.vietcombank.com.vn",
+    "logo": "catalog_vietcombank",
+    "logoSource": "https://www.vietcombank.com.vn/-/media/Default-Website/Default-Images/Icons/favicon.ico?ts=00010101000000",
+    "logoSha256": "e409a3012af1660a9a5097efbce3493000763edb133c20de757f227eaa457767",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "techcombank",
+    "name": "Techcombank",
+    "kind": "bank",
+    "countries": [
+      "VN"
+    ],
+    "sources": [
+      "https://techcombank.com/"
+    ],
+    "website": "https://techcombank.com",
+    "logo": "catalog_techcombank",
+    "logoSource": "https://techcombank.com/content/dam/techcombank/public-site/seo/favicon.ico",
+    "logoSha256": "489057a4cea50e9425ef845771fe61a6cef786b3f08db0c8243a75bef8457481",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "sbi",
+    "name": "State Bank of India",
+    "kind": "bank",
+    "countries": [
+      "IN"
+    ],
+    "sources": [
+      "https://sbi.co.in/"
+    ],
+    "website": "https://sbi.co.in",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "hdfc",
+    "name": "HDFC Bank",
+    "kind": "bank",
+    "countries": [
+      "IN"
+    ],
+    "sources": [
+      "https://www.hdfcbank.com/"
+    ],
+    "website": "https://www.hdfcbank.com",
+    "logo": "catalog_hdfc",
+    "logoSource": "https://www.hdfc.bank.in/favicon.ico",
+    "logoSha256": "12d339e7f927ac287be960b447acc671819fb75e6b921ab1fe089e6722b13f87",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "icici",
+    "name": "ICICI Bank",
+    "kind": "bank",
+    "countries": [
+      "IN"
+    ],
+    "sources": [
+      "https://www.icicibank.com/"
+    ],
+    "website": "https://www.icicibank.com",
+    "logo": "catalog_icici",
+    "logoSource": "https://www.icici.bank.in/favicon.ico",
+    "logoSha256": "461479427628f2ef8f277e934eb5fac037fdd30ff640378d980fffc647382fda",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "axis",
+    "name": "Axis Bank",
+    "kind": "bank",
+    "countries": [
+      "IN"
+    ],
+    "sources": [
+      "https://www.axisbank.com/"
+    ],
+    "website": "https://www.axisbank.com",
+    "logo": "catalog_axis",
+    "logoSource": "https://www.axis.bank.in/assets/images/favicon.ico",
+    "logoSha256": "d0348289e11d05fd1501f044e599e5fb1a92f6839af27b193943131cae43785b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "hbl",
+    "name": "HBL",
+    "kind": "bank",
+    "countries": [
+      "PK"
+    ],
+    "sources": [
+      "https://www.hbl.com/"
+    ],
+    "website": "https://www.hbl.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "commercial-bank-lk",
+    "name": "Commercial Bank",
+    "kind": "bank",
+    "countries": [
+      "LK"
+    ],
+    "sources": [
+      "https://www.combank.lk/"
+    ],
+    "website": "https://www.combank.lk",
+    "logo": "catalog_commercial-bank-lk",
+    "logoSource": "https://www.combank.lk/assets/images/favicon/favicon-96x96.png",
+    "logoSha256": "940d07c49ae1ef4d8ce7b4ca73fcccac7a4262c282f4c4b516a6b5a3bc224836",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "boa-cn",
+    "name": "Bank of China",
+    "kind": "bank",
+    "countries": [
+      "CN",
+      "HK",
+      "MO"
+    ],
+    "sources": [
+      "https://www.boc.cn/en/"
+    ],
+    "website": "https://www.boc.cn",
+    "logo": "catalog_boa-cn",
+    "logoSource": "https://www.boc.cn/favicon.ico",
+    "logoSha256": "abffbaf7cdd3cf19a6385138f7217b046264e268f9e2e9c5d20c0c01e15c1ee5",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "icbc",
+    "name": "ICBC",
+    "kind": "bank",
+    "countries": [
+      "CN"
+    ],
+    "sources": [
+      "https://www.icbc.com.cn/"
+    ],
+    "website": "https://www.icbc.com.cn",
+    "logo": "catalog_icbc",
+    "logoSource": "https://www.icbc.com.cn/favicon.ico",
+    "logoSha256": "99f15619171ac1a0de438c5199c611ddd45065d4738081812584c08be5ca09d0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ccb",
+    "name": "China Construction Bank",
+    "kind": "bank",
+    "countries": [
+      "CN"
+    ],
+    "sources": [
+      "https://www.ccb.com/"
+    ],
+    "website": "https://www.ccb.com",
+    "logo": "catalog_ccb",
+    "logoSource": "https://www.ccb.com/favicon.ico",
+    "logoSha256": "3b39882f51d3465ff42d3853620187391ecbcf798707361406ace5b98848b1b6",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mufg",
+    "name": "MUFG Bank",
+    "kind": "bank",
+    "countries": [
+      "JP"
+    ],
+    "sources": [
+      "https://www.bk.mufg.jp/"
+    ],
+    "website": "https://www.bk.mufg.jp",
+    "logo": "catalog_mufg",
+    "logoSource": "https://www.bk.mufg.jp/shared2019/cmn/favicon.ico",
+    "logoSha256": "c8922e3a9eb9524dec5eb48415b687c44c5762a7482a46d7aa122a1bfb9fef40",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "smbc",
+    "name": "SMBC",
+    "kind": "bank",
+    "countries": [
+      "JP"
+    ],
+    "sources": [
+      "https://www.smbc.co.jp/"
+    ],
+    "website": "https://www.smbc.co.jp",
+    "logo": "catalog_smbc",
+    "logoSource": "https://www.smbc.co.jp/favicon.ico",
+    "logoSha256": "7650926956e8a16f98c3983684e13a52d471b821b29d1ea8dab2bf208226689a",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "shinhan",
+    "name": "Shinhan Bank",
+    "kind": "bank",
+    "countries": [
+      "KR"
+    ],
+    "sources": [
+      "https://www.shinhan.com/"
+    ],
+    "website": "https://www.shinhan.com",
+    "logo": "catalog_shinhan",
+    "logoSource": "https://image.shinhan.com/favicon.ico",
+    "logoSha256": "6fd55aebea003b5a4c3921fc778637d3e65fb30cde20215fc4d70e201b1c1ade",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kookmin",
+    "name": "KB Kookmin Bank",
+    "kind": "bank",
+    "countries": [
+      "KR"
+    ],
+    "sources": [
+      "https://www.kbstar.com/"
+    ],
+    "website": "https://www.kbstar.com",
+    "logo": "catalog_kookmin",
+    "logoSource": "https://www.kbstar.com/openimg/favi_iphone_n201512.png",
+    "logoSha256": "8a13982fdd1cdae200dd79a3a02df242954933df4f2047bb4a2dc23d52073b77",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ecobank",
+    "name": "Ecobank",
+    "kind": "bank",
+    "countries": [
+      "BJ",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "CG",
+      "CD",
+      "CI",
+      "GQ",
+      "GA",
+      "GH",
+      "GM",
+      "GN",
+      "GW",
+      "KE",
+      "LR",
+      "MW",
+      "ML",
+      "MZ",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SL",
+      "SS",
+      "TZ",
+      "TG",
+      "UG",
+      "ZM",
+      "ZW"
+    ],
+    "sources": [
+      "https://ecobank.com/group/about-us"
+    ],
+    "website": "https://ecobank.com",
+    "logo": "ecobank",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "uba",
+    "name": "UBA",
+    "kind": "bank",
+    "countries": [
+      "CM",
+      "NG",
+      "BJ",
+      "BF",
+      "TD",
+      "CG",
+      "CD",
+      "CI",
+      "GA",
+      "GH",
+      "GN",
+      "KE",
+      "LR",
+      "ML",
+      "MZ",
+      "SN",
+      "SL",
+      "TZ",
+      "UG",
+      "ZM"
+    ],
+    "sources": [
+      "https://www.ubagroup.com/"
+    ],
+    "website": "https://www.ubagroup.com",
+    "logo": "uba",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-of-africa",
+    "name": "Bank of Africa",
+    "kind": "bank",
+    "countries": [
+      "BJ",
+      "BF",
+      "CI",
+      "GH",
+      "KE",
+      "MG",
+      "ML",
+      "NE",
+      "RW",
+      "SN",
+      "TZ",
+      "TG",
+      "UG",
+      "CD",
+      "MA"
+    ],
+    "sources": [
+      "https://www.bank-of-africa.net/"
+    ],
+    "website": "https://www.bank-of-africa.net",
+    "logo": "catalog_bank-of-africa",
+    "logoSource": "https://bank-of-africa.net/wp-content/uploads/2019/11/cropped-favicon-32x32.png",
+    "logoSha256": "a1447a803687c43c56a25fe39b9e45782de9bd65ce86de7eca85419b3a9b382a",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "access-bank",
+    "name": "Access Bank",
+    "kind": "bank",
+    "countries": [
+      "NG",
+      "GH",
+      "GM",
+      "SL",
+      "RW",
+      "ZM",
+      "BW",
+      "KE",
+      "CD",
+      "ZA",
+      "MZ"
+    ],
+    "sources": [
+      "https://www.accessbankplc.com/"
+    ],
+    "website": "https://www.accessbankplc.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "stanbic",
+    "name": "Stanbic Bank",
+    "kind": "bank",
+    "countries": [
+      "BW",
+      "GH",
+      "KE",
+      "SS",
+      "TZ",
+      "UG",
+      "ZM",
+      "ZW"
+    ],
+    "sources": [
+      "https://www.standardbank.com/"
+    ],
+    "website": "https://www.standardbank.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "standard-bank",
+    "name": "Standard Bank",
+    "kind": "bank",
+    "countries": [
+      "ZA",
+      "NA",
+      "SZ",
+      "LS",
+      "MW",
+      "MZ",
+      "MU",
+      "AO"
+    ],
+    "sources": [
+      "https://www.standardbank.com/"
+    ],
+    "website": "https://www.standardbank.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "equity",
+    "name": "Equity Bank",
+    "kind": "bank",
+    "countries": [
+      "KE",
+      "UG",
+      "RW",
+      "TZ",
+      "CD",
+      "SS"
+    ],
+    "sources": [
+      "https://equitygroupholdings.com/"
+    ],
+    "website": "https://equitygroupholdings.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kcb",
+    "name": "KCB Bank",
+    "kind": "bank",
+    "countries": [
+      "KE",
+      "UG",
+      "TZ",
+      "RW",
+      "BI",
+      "SS"
+    ],
+    "sources": [
+      "https://kcbgroup.com/"
+    ],
+    "website": "https://kcbgroup.com",
+    "logo": "catalog_kcb",
+    "logoSource": "https://kcbgroup.com/images/favicon.ico",
+    "logoSha256": "2f27ad77b716a0e3d79b88cc4eb2d4e57b7efac66ac6226d06a0fe8e862c926f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "gtbank",
+    "name": "GTBank",
+    "kind": "bank",
+    "countries": [
+      "NG",
+      "GH",
+      "GM",
+      "SL",
+      "LR",
+      "CI",
+      "KE",
+      "RW",
+      "UG"
+    ],
+    "sources": [
+      "https://www.gtbank.com/"
+    ],
+    "website": "https://www.gtbank.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "zenith",
+    "name": "Zenith Bank",
+    "kind": "bank",
+    "countries": [
+      "NG",
+      "GH",
+      "GM",
+      "SL"
+    ],
+    "sources": [
+      "https://www.zenithbank.com/"
+    ],
+    "website": "https://www.zenithbank.com",
+    "logo": "catalog_zenith",
+    "logoSource": "https://www.zenithbank.com/favicon.ico",
+    "logoSha256": "dd6f0d5c456e63d1750849819b8c68c466d5477f7c50bc73f9690d337d19fe73",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "firstbank",
+    "name": "FirstBank",
+    "kind": "bank",
+    "countries": [
+      "NG",
+      "GH",
+      "GM",
+      "GN",
+      "CD",
+      "SN",
+      "SL"
+    ],
+    "sources": [
+      "https://www.firstbanknigeria.com/"
+    ],
+    "website": "https://www.firstbanknigeria.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "afriland",
+    "name": "Afriland First Bank",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://www.afrilandfirstbank.com/"
+    ],
+    "website": "https://www.afrilandfirstbank.com",
+    "logo": "afriland",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bicec",
+    "name": "BICEC",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://www.bicec.com/"
+    ],
+    "website": "https://www.bicec.com",
+    "logo": "bicec",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "gbc",
+    "name": "General Bank of Cameroon",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://www.generalbank.cm/"
+    ],
+    "website": "https://www.generalbank.cm",
+    "logo": "gbc",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "scb",
+    "name": "SCB Cameroun",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://www.scbcameroun.com/"
+    ],
+    "website": "https://www.scbcameroun.com",
+    "logo": "scb",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "cca",
+    "name": "CCA Bank",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://www.cca-bank.com/"
+    ],
+    "website": "https://www.cca-bank.com",
+    "logo": "cca",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "cbc",
+    "name": "Commercial Bank Cameroun",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://commercialbank-cm.com/"
+    ],
+    "website": "https://commercialbank-cm.com",
+    "logo": "cbc",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bgfi",
+    "name": "BGFIBank",
+    "kind": "bank",
+    "countries": [
+      "GA",
+      "CG",
+      "CD",
+      "GQ",
+      "BJ",
+      "CI",
+      "SN"
+    ],
+    "sources": [
+      "https://groupebgfibank.com/"
+    ],
+    "website": "https://groupebgfibank.com",
+    "logo": "bgfi",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bgfi-cm",
+    "name": "BGFIBank Cameroun",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://groupebgfibank.com/"
+    ],
+    "website": "https://groupebgfibank.com",
+    "logo": "bgfi",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "afg-cm",
+    "name": "AFG Bank Cameroun",
+    "kind": "bank",
+    "countries": [
+      "CM"
+    ],
+    "sources": [
+      "https://afgbank.cm/"
+    ],
+    "website": "https://afgbank.cm",
+    "logo": "afg",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "attijari",
+    "name": "Attijariwafa bank",
+    "kind": "bank",
+    "countries": [
+      "MA",
+      "TN"
+    ],
+    "sources": [
+      "https://www.attijariwafabank.com/en/our-international-network"
+    ],
+    "website": "https://www.attijariwafabank.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bcp-ma",
+    "name": "Banque Populaire",
+    "kind": "bank",
+    "countries": [
+      "MA"
+    ],
+    "sources": [
+      "https://www.groupebcp.com/"
+    ],
+    "website": "https://www.groupebcp.com",
+    "logo": "catalog_bcp-ma",
+    "logoSource": "https://www.groupebcp.com/_catalogs/masterpage/favicon.ico",
+    "logoSha256": "f26f5759162bda7549009fefae7e16927d9fec852792786511d6973021f92b6c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "cih",
+    "name": "CIH Bank",
+    "kind": "bank",
+    "countries": [
+      "MA"
+    ],
+    "sources": [
+      "https://www.cihbank.ma/"
+    ],
+    "website": "https://www.cihbank.ma",
+    "logo": "catalog_cih",
+    "logoSource": "https://www.cihbank.ma/sites/default/files/favicon.ico",
+    "logoSha256": "117f4cafed7349e71d1ac36ebc01b069c12d4174ac73fdd786da196b3be1cd7b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banque-tunisie",
+    "name": "Banque de Tunisie",
+    "kind": "bank",
+    "countries": [
+      "TN"
+    ],
+    "sources": [
+      "https://www.bt.com.tn/"
+    ],
+    "website": "https://www.bt.com.tn",
+    "logo": "catalog_banque-tunisie",
+    "logoSource": "https://www.bt.com.tn/Themes/BT/Content/bt.ico",
+    "logoSha256": "c5ba9ec0a76ab59faa01e8833a27942999a7d48badc21d5c76ff8d301eafa132",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "biat",
+    "name": "BIAT",
+    "kind": "bank",
+    "countries": [
+      "TN"
+    ],
+    "sources": [
+      "https://www.biat.com.tn/"
+    ],
+    "website": "https://www.biat.com.tn",
+    "logo": "catalog_biat",
+    "logoSource": "https://www.biat.com.tn/sites/default/files/faviconlogobiat.png",
+    "logoSha256": "41f502e45c6a49d1d74fcf9a40199558d34c85a2b2b7691695f48b3a973bcfc5",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bea",
+    "name": "Banque Extérieure d’Algérie",
+    "kind": "bank",
+    "countries": [
+      "DZ"
+    ],
+    "sources": [
+      "https://www.bea.dz/"
+    ],
+    "website": "https://www.bea.dz",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "badr",
+    "name": "BADR Banque",
+    "kind": "bank",
+    "countries": [
+      "DZ"
+    ],
+    "sources": [
+      "https://badrbanque.dz/"
+    ],
+    "website": "https://badrbanque.dz",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "cib-eg",
+    "name": "CIB",
+    "kind": "bank",
+    "countries": [
+      "EG"
+    ],
+    "sources": [
+      "https://www.cibeg.com/"
+    ],
+    "website": "https://www.cibeg.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nbe",
+    "name": "National Bank of Egypt",
+    "kind": "bank",
+    "countries": [
+      "EG"
+    ],
+    "sources": [
+      "https://www.nbe.com.eg/"
+    ],
+    "website": "https://www.nbe.com.eg",
+    "logo": "catalog_nbe",
+    "logoSource": "https://www.nbe.com.eg/NBE/Mainsite/siteimages/favicon.ico",
+    "logoSha256": "c4df88d5aabdb757c9cd4775cdd84d969777ccc3d0344c25d0a95af6e93265a7",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "fnb",
+    "name": "FNB",
+    "kind": "bank",
+    "countries": [
+      "ZA",
+      "BW",
+      "NA",
+      "SZ",
+      "LS",
+      "ZM"
+    ],
+    "sources": [
+      "https://www.fnb.co.za/"
+    ],
+    "website": "https://www.fnb.co.za",
+    "logo": "catalog_fnb",
+    "logoSource": "https://www.fnb.co.za/favicon.ico",
+    "logoSha256": "1d445ff9d30186b2c09a03cf0a3d46eb17061a7621fefba525b9c7c69ffbe253",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "capitec",
+    "name": "Capitec",
+    "kind": "bank",
+    "countries": [
+      "ZA"
+    ],
+    "sources": [
+      "https://www.capitecbank.co.za/"
+    ],
+    "website": "https://www.capitecbank.co.za",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "absa",
+    "name": "Absa",
+    "kind": "bank",
+    "countries": [
+      "ZA",
+      "BW",
+      "GH",
+      "KE",
+      "MU",
+      "MZ",
+      "SC",
+      "TZ",
+      "UG",
+      "ZM"
+    ],
+    "sources": [
+      "https://www.absa.africa/"
+    ],
+    "website": "https://www.absa.africa",
+    "logo": "catalog_absa",
+    "logoSource": "https://www.absa.africa/wp-content/themes/absa/assets/images/ico/favicon.ico",
+    "logoSha256": "16597054404e6acdff9afd7781da5e4fcf5c47beb67b450dabfb302a3052205d",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nedbank",
+    "name": "Nedbank",
+    "kind": "bank",
+    "countries": [
+      "ZA",
+      "NA",
+      "SZ",
+      "LS",
+      "ZW"
+    ],
+    "sources": [
+      "https://www.nedbank.co.za/"
+    ],
+    "website": "https://www.nedbank.co.za",
+    "logo": "catalog_nedbank",
+    "logoSource": "https://personal.nedbank.co.za/content/dam/nedbank/logos/favicon.ico",
+    "logoSha256": "a3aa9a829fea85b811e685b3b21202a41ba65e48fb3f215c5912ff8011cf210b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mcb",
+    "name": "MCB",
+    "kind": "bank",
+    "countries": [
+      "MU",
+      "SC",
+      "MV"
+    ],
+    "sources": [
+      "https://mcbgroup.com/"
+    ],
+    "website": "https://mcbgroup.com",
+    "logo": "catalog_mcb",
+    "logoSource": "https://mcbgroup.com/ResourcePackages/MCB/assets/dist/images/favicon.ico",
+    "logoSha256": "286bbf546b9e09c5686de45f7c8354e693d615c3b7599d57fb89d9c83f7301a4",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bml",
+    "name": "Bank of Maldives",
+    "kind": "bank",
+    "countries": [
+      "MV"
+    ],
+    "sources": [
+      "https://www.bankofmaldives.com.mv/"
+    ],
+    "website": "https://www.bankofmaldives.com.mv",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "chase",
+    "name": "Chase",
+    "kind": "bank",
+    "countries": [
+      "US",
+      "GB"
+    ],
+    "sources": [
+      "https://www.chase.com/"
+    ],
+    "website": "https://www.chase.com",
+    "logo": "catalog_chase",
+    "logoSource": "https://www.chase.com/etc/designs/chase-ux/favicon.ico",
+    "logoSha256": "c689c0795ba35aa3da3648bb92ead5f4ca31ede5ce48a4ef00d168c5f73aa8a9",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-of-america",
+    "name": "Bank of America",
+    "kind": "bank",
+    "countries": [
+      "US"
+    ],
+    "sources": [
+      "https://www.bankofamerica.com/"
+    ],
+    "website": "https://www.bankofamerica.com",
+    "logo": "catalog_bank-of-america",
+    "logoSource": "https://www.bankofamerica.com/homepage/spa-assets/images/assets-images-global-favicon-apple-touch-icon-CSX889b28c.png",
+    "logoSha256": "49a86d7cd707cf393b3db55366df6d9eb899d5ed4c24bf4d16a4ff1311612967",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "wells-fargo",
+    "name": "Wells Fargo",
+    "kind": "bank",
+    "countries": [
+      "US"
+    ],
+    "sources": [
+      "https://www.wellsfargo.com/"
+    ],
+    "website": "https://www.wellsfargo.com",
+    "logo": "catalog_wells-fargo",
+    "logoSource": "https://www17.wellsfargomedia.com/assets/images/icons/ico/favicon.ico",
+    "logoSha256": "d55b0077a330fe5c90b605f9ac265365b4aafd55d3c36772fff8a1e0e849390f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "capital-one",
+    "name": "Capital One",
+    "kind": "bank",
+    "countries": [
+      "US"
+    ],
+    "sources": [
+      "https://www.capitalone.com/"
+    ],
+    "website": "https://www.capitalone.com",
+    "logo": "catalog_capital-one",
+    "logoSource": "https://www.capitalone.com/assets/shell/favicon.ico",
+    "logoSha256": "c4e534ccc38c8af3068e69219c8ec0002ce2c56cec2c5b73f4f5d17ce65dca29",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "citi",
+    "name": "Citibank",
+    "kind": "bank",
+    "countries": [
+      "US",
+      "SG",
+      "HK"
+    ],
+    "sources": [
+      "https://www.citigroup.com/"
+    ],
+    "website": "https://www.citigroup.com",
+    "logo": "catalog_citi",
+    "logoSource": "https://www.citigroup.com/global/citigroup-ui/akpublic/images/gpa_favicon.ico",
+    "logoSha256": "8864b1ad6098373b5efd1f22325b68c242089ea140d1811dfd1f9981c2412943",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "rbc",
+    "name": "RBC Royal Bank",
+    "kind": "bank",
+    "countries": [
+      "CA"
+    ],
+    "sources": [
+      "https://www.rbcroyalbank.com/"
+    ],
+    "website": "https://www.rbcroyalbank.com",
+    "logo": "catalog_rbc",
+    "logoSource": "https://www.rbcroyalbank.com/favicon.ico",
+    "logoSha256": "9e11776725246b890a9d4a0907313be7a06e04e713a08f3c05d56c73819e2ea1",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "td",
+    "name": "TD Canada Trust",
+    "kind": "bank",
+    "countries": [
+      "CA"
+    ],
+    "sources": [
+      "https://www.td.com/"
+    ],
+    "website": "https://www.td.com",
+    "logo": "catalog_td",
+    "logoSource": "https://www.td.com/etc.clientlibs/tdsite/clientlibs/clientlib-wealth/resources/images/favicon.ico",
+    "logoSha256": "4d9e9f9474af76d92cd6f127ea8913c021d1bda82ad09f1c500afd311d9f4de5",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "scotiabank",
+    "name": "Scotiabank",
+    "kind": "bank",
+    "countries": [
+      "CA",
+      "MX",
+      "CL",
+      "PE",
+      "JM",
+      "TT",
+      "BS",
+      "BB",
+      "TC"
+    ],
+    "sources": [
+      "https://www.scotiabank.com/",
+      "https://tc.scotiabank.com/about-scotiabank/inside-scotiabank/scotiabank-in-turks-and-caicos.html"
+    ],
+    "website": "https://www.scotiabank.com",
+    "logo": "catalog_scotiabank",
+    "logoSource": "https://www.scotiabank.com/content/dam/scotiabank/enterprise/images/logos/favicon.ico",
+    "logoSha256": "5e75c517661d76f1225f753a6ff42d87e4c2fccfc4b5045dec8d034996ac4e5c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bmo",
+    "name": "BMO",
+    "kind": "bank",
+    "countries": [
+      "CA",
+      "US"
+    ],
+    "sources": [
+      "https://www.bmo.com/"
+    ],
+    "website": "https://www.bmo.com",
+    "logo": "catalog_bmo",
+    "logoSource": "https://www.bmo.com/favicon.ico",
+    "logoSha256": "ef9fae09ea568faa7af202f5749ecc876c99ac1afc99845660aa5aec4a20232b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "cibc",
+    "name": "CIBC",
+    "kind": "bank",
+    "countries": [
+      "CA"
+    ],
+    "sources": [
+      "https://www.cibc.com/"
+    ],
+    "website": "https://www.cibc.com",
+    "logo": "catalog_cibc",
+    "logoSource": "https://www.cibc.com/content/dam/favicon/cibc-favicon/favicon.ico",
+    "logoSha256": "44390ff4944b16541bf842d0b9cc4adb4f87af6fda1ab43b31eaa38f16b8d8a7",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "desjardins",
+    "name": "Desjardins",
+    "kind": "bank",
+    "countries": [
+      "CA"
+    ],
+    "sources": [
+      "https://www.desjardins.com/"
+    ],
+    "website": "https://www.desjardins.com",
+    "logo": "catalog_desjardins",
+    "logoSource": "https://www.desjardins.com/etc.clientlibs/dcom/clientlibs/clientlib-base/resources/favicon.ico",
+    "logoSha256": "58a59a5488c9919d719e0f48d0bd251e945170226cd0713797a62a18c98ccefa",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "santander",
+    "name": "Santander",
+    "kind": "bank",
+    "countries": [
+      "ES",
+      "PT",
+      "GB",
+      "DE",
+      "US",
+      "MX",
+      "BR",
+      "AR",
+      "CL",
+      "PE",
+      "UY"
+    ],
+    "sources": [
+      "https://www.santander.com/en/about-us/our-model"
+    ],
+    "website": "https://www.santander.com",
+    "logo": "catalog_santander",
+    "logoSource": "https://www.santander.com/content/dam/santander-com/resources/favicon/apple-touch-icon.png",
+    "logoSha256": "79689bcaa8b6eb938bb40abd5a5772982ca9f0d630c5be07eccc9fe418d0841b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bbva",
+    "name": "BBVA",
+    "kind": "bank",
+    "countries": [
+      "ES",
+      "MX",
+      "TR",
+      "CO",
+      "PE",
+      "AR",
+      "UY"
+    ],
+    "sources": [
+      "https://www.bbva.com/"
+    ],
+    "website": "https://www.bbva.com",
+    "logo": "catalog_bbva",
+    "logoSource": "https://www.bbva.com/wp-content/themes/coronita-bbvacom/assets/images/comun/favicon.ico",
+    "logoSha256": "5dceb9539af5791cc6ea09cce6bada034cce7e9464939b0a888c2a8a430ddd3a",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bnp",
+    "name": "BNP Paribas",
+    "kind": "bank",
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      "https://mabanque.bnpparibas/"
+    ],
+    "website": "https://mabanque.bnpparibas",
+    "logo": "catalog_bnp",
+    "logoSource": "https://mabanque.bnpparibas/apple-touch-icon.png",
+    "logoSha256": "a9ab5691cf75378349e27f95562a79880b77d8ce28f83337ec7a2823394fc5d9",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bnp-fortis",
+    "name": "BNP Paribas Fortis",
+    "kind": "bank",
+    "countries": [
+      "BE"
+    ],
+    "sources": [
+      "https://www.bnpparibasfortis.be/"
+    ],
+    "website": "https://www.bnpparibasfortis.be",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bgl",
+    "name": "BGL BNP Paribas",
+    "kind": "bank",
+    "countries": [
+      "LU"
+    ],
+    "sources": [
+      "https://www.bgl.lu/"
+    ],
+    "website": "https://www.bgl.lu",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bnl",
+    "name": "BNL BNP Paribas",
+    "kind": "bank",
+    "countries": [
+      "IT"
+    ],
+    "sources": [
+      "https://bnl.it/"
+    ],
+    "website": "https://bnl.it",
+    "logo": "catalog_bnl",
+    "logoSource": "https://bnl.it/it/per-te/favicon.ico",
+    "logoSha256": "ece91c808c4c11293c9e12b2e97c9d241fce76caf2bbafbc3c1cc574a717e99f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bnp-pl",
+    "name": "BNP Paribas Bank Polska",
+    "kind": "bank",
+    "countries": [
+      "PL"
+    ],
+    "sources": [
+      "https://www.bnpparibas.pl/"
+    ],
+    "website": "https://www.bnpparibas.pl",
+    "logo": "catalog_bnp-pl",
+    "logoSource": "https://www.bnpparibas.pl/_template/time20250904080008/1500010/util/favicon.ico",
+    "logoSha256": "6b02c5be10b4c0fa015ec7574ab71ba30f939ad916897419d3780f239266278d",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bmci",
+    "name": "BMCI",
+    "kind": "bank",
+    "countries": [
+      "MA"
+    ],
+    "sources": [
+      "https://www.bmci.ma/"
+    ],
+    "website": "https://www.bmci.ma",
+    "logo": "catalog_bmci",
+    "logoSource": "https://www.bmci.ma/wp-content/themes/bmci_new/assets/favicons/apple-touch-icon-57x57.png",
+    "logoSha256": "639095d383f554147b34825cb972591c23194ed19a63c3dc57c02d2db8cc2201",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bnp-dz",
+    "name": "BNP Paribas El Djazaïr",
+    "kind": "bank",
+    "countries": [
+      "DZ"
+    ],
+    "sources": [
+      "https://www.bnpparibas.dz/"
+    ],
+    "website": "https://www.bnpparibas.dz",
+    "logo": "catalog_bnp-dz",
+    "logoSource": "https://www.bnpparibas.dz/apple-touch-icon-57x57.png",
+    "logoSha256": "639095d383f554147b34825cb972591c23194ed19a63c3dc57c02d2db8cc2201",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "credit-agricole",
+    "name": "Crédit Agricole",
+    "kind": "bank",
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      "https://www.credit-agricole.fr/"
+    ],
+    "website": "https://www.credit-agricole.fr",
+    "logo": "catalog_credit-agricole",
+    "logoSource": "https://www.credit-agricole.fr/content/dam/assetsca/npc/logos/icone_ca_pwa.png",
+    "logoSha256": "214dd71bd64c450e363459675afa00deb15cc217787f93a3a5c30821eb94487c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "sg",
+    "name": "SG",
+    "kind": "bank",
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      "https://particuliers.sg.fr/"
+    ],
+    "website": "https://particuliers.sg.fr",
+    "logo": "catalog_sg",
+    "logoSource": "https://particuliers.sg.fr/static/Resources/img/favicon.ico",
+    "logoSha256": "5e194eeb1f97f9235b781e76835fd17df72e1482a57d4297332bedb903aa6cec",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "credit-mutuel",
+    "name": "Crédit Mutuel",
+    "kind": "bank",
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      "https://www.creditmutuel.fr/"
+    ],
+    "website": "https://www.creditmutuel.fr",
+    "logo": "catalog_credit-mutuel",
+    "logoSource": "https://cdnsi.e-i.com/INGR/sd/cm_2015/61.130.4/fr/images/std/favicons/apple-touch-icon.png",
+    "logoSha256": "f8702054183ce5046e648653112189f5cac4e557ad6e062238d1a681d442afbd",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "boursobank",
+    "name": "BoursoBank",
+    "kind": "bank",
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      "https://www.boursobank.com/"
+    ],
+    "website": "https://www.boursobank.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banque-postale",
+    "name": "La Banque Postale",
+    "kind": "bank",
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      "https://www.labanquepostale.fr/"
+    ],
+    "website": "https://www.labanquepostale.fr",
+    "logo": "catalog_banque-postale",
+    "logoSource": "https://www.labanquepostale.fr/favicon.ico",
+    "logoSha256": "007f86aa853b0cacd2471731cfd4929c057b74118ccf4bba8b8c1a31f2c67fbf",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "revolut",
+    "name": "Revolut",
+    "kind": "bank",
+    "countries": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IS",
+      "IE",
+      "IT",
+      "LV",
+      "LI",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "GB",
+      "CH",
+      "AU",
+      "BR",
+      "JP",
+      "NZ",
+      "SG",
+      "US",
+      "GF",
+      "GP",
+      "YT",
+      "MQ",
+      "RE",
+      "MF",
+      "GG",
+      "IM",
+      "JE",
+      "IO"
+    ],
+    "sources": [
+      "https://help.revolut.com/help/profile-and-plan/profile-plan/verifying-identity/what-countries-are-supported/"
+    ],
+    "website": "https://www.revolut.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "n26",
+    "name": "N26",
+    "kind": "bank",
+    "countries": [
+      "AT",
+      "BE",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "IS",
+      "IE",
+      "IT",
+      "LV",
+      "LI",
+      "LT",
+      "LU",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "CH"
+    ],
+    "sources": [
+      "https://support.n26.com/en-eu/account-and-personal-details/opening-an-account/can-i-open-an-n26-account-in-my-country"
+    ],
+    "website": "https://n26.com",
+    "logo": "catalog_n26",
+    "logoSource": "https://n26.com/_build/logo-256x256.png",
+    "logoSha256": "33c586531e0088222067fcfd8db82e2fb6de2014bdb5b2d74655f6f89368d82c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "hsbc",
+    "name": "HSBC",
+    "kind": "bank",
+    "countries": [
+      "GB",
+      "HK",
+      "CN",
+      "SG",
+      "IN",
+      "MY",
+      "TW",
+      "AE",
+      "BH",
+      "QA",
+      "MT",
+      "BM",
+      "US"
+    ],
+    "sources": [
+      "https://www.hsbc.com/who-we-are/our-markets"
+    ],
+    "website": "https://www.hsbc.com",
+    "logo": "catalog_hsbc",
+    "logoSource": "https://www.hsbc.com/assets/basekit.features/favicon/images/favicon.ico",
+    "logoSha256": "63608c57b543984ff2db29f5848bc5c1ea7eb4354cb8a8ab176f0dbf940c6ee7",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "standard-chartered",
+    "name": "Standard Chartered",
+    "kind": "bank",
+    "countries": [
+      "GB",
+      "BD",
+      "BN",
+      "CN",
+      "HK",
+      "IN",
+      "ID",
+      "MY",
+      "NP",
+      "PK",
+      "SG",
+      "KR",
+      "TW",
+      "VN",
+      "BW",
+      "KE",
+      "MU",
+      "NG",
+      "UG",
+      "ZM",
+      "AE",
+      "BH",
+      "JO",
+      "OM",
+      "QA",
+      "SA"
+    ],
+    "sources": [
+      "https://www.sc.com/en/our-locations/"
+    ],
+    "website": "https://www.sc.com",
+    "logo": "catalog_standard-chartered",
+    "logoSource": "https://www.sc.com/favicon.ico",
+    "logoSha256": "9ed0cf373a656b3e22df0d0846586a9e0ca593c9689ecebbf170b6dfe1cfdea7",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "barclays",
+    "name": "Barclays",
+    "kind": "bank",
+    "countries": [
+      "GB"
+    ],
+    "sources": [
+      "https://www.barclays.co.uk/"
+    ],
+    "website": "https://www.barclays.co.uk",
+    "logo": "catalog_barclays",
+    "logoSource": "https://www.barclays.co.uk/content/dam/icons/favicons/barclays/favicon.ico",
+    "logoSha256": "fcff499c70f7a09dd3c4175fb71b8eb21a3f6d52bd351249330a83b798a04309",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "lloyds",
+    "name": "Lloyds Bank",
+    "kind": "bank",
+    "countries": [
+      "GB"
+    ],
+    "sources": [
+      "https://www.lloydsbank.com/"
+    ],
+    "website": "https://www.lloydsbank.com",
+    "logo": "catalog_lloyds",
+    "logoSource": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAgVBMVEX////a2drIx8e0s7NiXl8/PkAZFRa+vb1VVVVGQkNraGlgX2DEw8PIx8g2MjN4dncTDxClpKSwr68lISIgHB08ODmAfX3k5ORmZmYWEhNcWFqZmZkHBAUiHh9RTk6IhYYbFhcdGBksJyj+/v5YVFXPz883MzMoIyTMzMzv7++UkpPSyGXQAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+ILAg0FCt/7Z7sAAACQSURBVBjTdU/ZEoIwDFysLVAxbU0FEbQeeP7/B9rBY+iDO5NJspNNNsAH2QwpxFykhFQqn/aFUqpMiEzLxVhVy+xNkdRjNpacWDkuvVzX1ADWGGs3zF61nohqNNuu6Hvbet7tA1UUNXw4noLWXXXGgEvcyteb+7qLA3BDZ37X7zE4Bz+mlsIAwckX3ICf+IsXfOwHc56kzdQAAAAldEVYdGRhdGU6Y3JlYXRlADIwMTgtMTEtMDJUMTI6MDU6MTArMDE6MDCZcx8wAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDE4LTExLTAyVDEyOjA1OjEwKzAxOjAw6C6njAAAAABJRU5ErkJggg==",
+    "logoSha256": "d6616ad86d5cc5bcfe44013e8ddb5dcb42a31a5183cd3903b66e20fd63a16f32",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "natwest",
+    "name": "NatWest",
+    "kind": "bank",
+    "countries": [
+      "GB"
+    ],
+    "sources": [
+      "https://www.natwest.com/"
+    ],
+    "website": "https://www.natwest.com",
+    "logo": "catalog_natwest",
+    "logoSource": "https://www.natwest.com/apps/settings/wcm/designs/responsive_champion/clientlibs/resources/responsive_natwest_personal_favicon.png",
+    "logoSha256": "a6c05d73667da31ecc5487caccece91bc4c21c33478e6262f8a9d607927469f0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "monzo",
+    "name": "Monzo",
+    "kind": "bank",
+    "countries": [
+      "GB"
+    ],
+    "sources": [
+      "https://monzo.com/"
+    ],
+    "website": "https://monzo.com",
+    "logo": "catalog_monzo",
+    "logoSource": "https://static-assets.monzo.com/monzo-com/549dd774ffb6e28fa07b3092e5a68064017b65a1/_next/static/media/favicon.87a9df8c.png",
+    "logoSha256": "eb588bdd6b5dbaeccb5992a215e461547667c4fa98e22cf5a1e903abe61589f6",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "starling",
+    "name": "Starling Bank",
+    "kind": "bank",
+    "countries": [
+      "GB"
+    ],
+    "sources": [
+      "https://www.starlingbank.com/"
+    ],
+    "website": "https://www.starlingbank.com",
+    "logo": "catalog_starling",
+    "logoSource": "https://www.starlingbank.com/apple-touch-icon.png",
+    "logoSha256": "6c9eb4cbe4c3e9c15bb0211105100f0166021a83f36049bd0828513eea160660",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "deutsche",
+    "name": "Deutsche Bank",
+    "kind": "bank",
+    "countries": [
+      "DE"
+    ],
+    "sources": [
+      "https://www.deutsche-bank.de/"
+    ],
+    "website": "https://www.deutsche-bank.de",
+    "logo": "catalog_deutsche",
+    "logoSource": "https://www.deutsche-bank.de/etc/designs/db-eccs-pws-pwcc/assets/db-favicon-192x192.png",
+    "logoSha256": "19bf83804c4be985af8034f6aa2703f8699b41701c1f52d179b52e383fc75c4d",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "commerzbank",
+    "name": "Commerzbank",
+    "kind": "bank",
+    "countries": [
+      "DE"
+    ],
+    "sources": [
+      "https://www.commerzbank.de/"
+    ],
+    "website": "https://www.commerzbank.de",
+    "logo": "catalog_commerzbank",
+    "logoSource": "https://www.commerzbank.de/ms/media/favicons/favicon.ico",
+    "logoSha256": "c6af8afafa4270bceefbabe27ed867ea1eda9db6a15c417a2eb09f820940e54c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ing",
+    "name": "ING",
+    "kind": "bank",
+    "countries": [
+      "NL",
+      "BE",
+      "DE",
+      "PL",
+      "RO",
+      "ES",
+      "IT",
+      "AU"
+    ],
+    "sources": [
+      "https://www.ing.com/"
+    ],
+    "website": "https://www.ing.com",
+    "logo": "catalog_ing",
+    "logoSource": "https://ing.com/webfiles/1792143907485/images/favicon.ico",
+    "logoSha256": "dd28211119e9c9619ea2b505e95f860c4630e77b834b287a25a64c6cfddcde7c",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "abn-amro",
+    "name": "ABN AMRO",
+    "kind": "bank",
+    "countries": [
+      "NL"
+    ],
+    "sources": [
+      "https://www.abnamro.nl/"
+    ],
+    "website": "https://www.abnamro.nl",
+    "logo": "catalog_abn-amro",
+    "logoSource": "https://www.abnamro.nl/nl/owa/static//favicon.ico",
+    "logoSha256": "9516fd7ffc3cb723655ed6d13a361f3fbdf305570d4741bdf1319b6557c511b2",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "rabobank",
+    "name": "Rabobank",
+    "kind": "bank",
+    "countries": [
+      "NL"
+    ],
+    "sources": [
+      "https://www.rabobank.nl/"
+    ],
+    "website": "https://www.rabobank.nl",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kbc",
+    "name": "KBC",
+    "kind": "bank",
+    "countries": [
+      "BE"
+    ],
+    "sources": [
+      "https://www.kbc.be/"
+    ],
+    "website": "https://www.kbc.be",
+    "logo": "catalog_kbc",
+    "logoSource": "https://wcmassets.kbc.be/content/dam/kdl-assets/favicons/kbc/favicon.ico.cdn.res/last-modified/0/favicon.ico",
+    "logoSha256": "00b199ee1102b6136096eb8d695cd07abbf8d5296d892b19e9fd104cdf2ea98b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "belfius",
+    "name": "Belfius",
+    "kind": "bank",
+    "countries": [
+      "BE"
+    ],
+    "sources": [
+      "https://www.belfius.be/"
+    ],
+    "website": "https://www.belfius.be",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ubs",
+    "name": "UBS",
+    "kind": "bank",
+    "countries": [
+      "CH"
+    ],
+    "sources": [
+      "https://www.ubs.com/ch/"
+    ],
+    "website": "https://www.ubs.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "postfinance",
+    "name": "PostFinance",
+    "kind": "bank",
+    "countries": [
+      "CH"
+    ],
+    "sources": [
+      "https://www.postfinance.ch/"
+    ],
+    "website": "https://www.postfinance.ch",
+    "logo": "catalog_postfinance",
+    "logoSource": "https://www.postfinance.ch/etc.clientlibs/pfch/clientlibs/publish/resources/images/app-icons/apple-icon-180x180.png",
+    "logoSha256": "6b50df616d67ee9c2446c1ad2697d193601222d174039bcd96d609f549650f8b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "caixabank",
+    "name": "CaixaBank",
+    "kind": "bank",
+    "countries": [
+      "ES"
+    ],
+    "sources": [
+      "https://www.caixabank.es/"
+    ],
+    "website": "https://www.caixabank.es",
+    "logo": "catalog_caixabank",
+    "logoSource": "https://www.caixabank.es/favicon.ico",
+    "logoSha256": "3c00210b8739bccc9a08c283d35aaa607e3ccb2f76956496162a9fc87264f452",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "sabadell",
+    "name": "Banco Sabadell",
+    "kind": "bank",
+    "countries": [
+      "ES"
+    ],
+    "sources": [
+      "https://www.bancsabadell.com/"
+    ],
+    "website": "https://www.bancsabadell.com",
+    "logo": "catalog_sabadell",
+    "logoSource": "https://www.bancsabadell.com/StaticFiles/BSNacional/Favicon/apple-icon-57x57.png?version=26.11",
+    "logoSha256": "7e611593d6ac45831b0f50b7e3ddd7d9ea392a6b34a68b0e8862be7231dace3b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "cgd",
+    "name": "Caixa Geral de Depósitos",
+    "kind": "bank",
+    "countries": [
+      "PT"
+    ],
+    "sources": [
+      "https://www.cgd.pt/"
+    ],
+    "website": "https://www.cgd.pt",
+    "logo": "catalog_cgd",
+    "logoSource": "https://www.cgd.pt/PublishingImages/WSImages/Novo-CGD/favicon.ico.png",
+    "logoSha256": "89b0b9e64665bec031450af94e43642c93906e5e3513250332631eaf20a5f932",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "millennium",
+    "name": "Millennium bcp",
+    "kind": "bank",
+    "countries": [
+      "PT"
+    ],
+    "sources": [
+      "https://www.millenniumbcp.pt/"
+    ],
+    "website": "https://www.millenniumbcp.pt",
+    "logo": "catalog_millennium",
+    "logoSource": "https://www.millenniumbcp.pt/media/1nqjeztu/logo_m_180x180-1.png",
+    "logoSha256": "c165696352ddbd36dc94c781e525cd2dde3c2095e868a9a780f720aea64a9057",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "intesa",
+    "name": "Intesa Sanpaolo",
+    "kind": "bank",
+    "countries": [
+      "IT"
+    ],
+    "sources": [
+      "https://www.intesasanpaolo.com/"
+    ],
+    "website": "https://www.intesasanpaolo.com",
+    "logo": "catalog_intesa",
+    "logoSource": "https://www.intesasanpaolo.com/etc/designs/vetrina/favicon.ico",
+    "logoSha256": "071ae044bd5a1ee8829d1c11b79a24a1380657b2f71df94b2b25c0518b842dd8",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "unicredit",
+    "name": "UniCredit",
+    "kind": "bank",
+    "countries": [
+      "IT",
+      "DE",
+      "AT"
+    ],
+    "sources": [
+      "https://www.unicreditgroup.eu/"
+    ],
+    "website": "https://www.unicreditgroup.eu",
+    "logo": "catalog_unicredit",
+    "logoSource": "https://www.unicreditgroup.eu/etc/designs/unicreditgroupn/favicon/favicon-16x16.png",
+    "logoSha256": "9b98f41f0ec5559765904b06a3bc41d5f94f94a66990a907567b7833de250726",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "erste",
+    "name": "Erste Bank",
+    "kind": "bank",
+    "countries": [
+      "AT",
+      "CZ",
+      "SK",
+      "HR",
+      "HU",
+      "RO",
+      "RS"
+    ],
+    "sources": [
+      "https://www.erstegroup.com/"
+    ],
+    "website": "https://www.erstegroup.com",
+    "logo": "catalog_erste",
+    "logoSource": "https://cdn.erstegroup.com/content/dam/common/brand/icons/others/favicon.ico",
+    "logoSha256": "48a7ccd2dc555f58167bd638816887e1a4d48e5fa23fb48c99327c9d5467241a",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "raiffeisen",
+    "name": "Raiffeisen Bank",
+    "kind": "bank",
+    "countries": [
+      "AT",
+      "CZ",
+      "SK",
+      "HU",
+      "RO",
+      "RS",
+      "BA",
+      "AL"
+    ],
+    "sources": [
+      "https://www.rbinternational.com/"
+    ],
+    "website": "https://www.rbinternational.com",
+    "logo": "catalog_raiffeisen",
+    "logoSource": "https://www.rbinternational.com/favicon.ico",
+    "logoSha256": "a7bea6978211bb7edc9e51c7b84dd2abc656ae8d833003f6e2f7bf15b8e6a4a9",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nordea",
+    "name": "Nordea",
+    "kind": "bank",
+    "countries": [
+      "FI",
+      "SE",
+      "DK",
+      "NO"
+    ],
+    "sources": [
+      "https://www.nordea.com/"
+    ],
+    "website": "https://www.nordea.com",
+    "logo": "catalog_nordea",
+    "logoSource": "https://www.nordea.com/themes/custom/nordea_theme/favicon.ico",
+    "logoSha256": "32b92b5299ff59d28de089025eb21da8c717029920ccbe539504e0c59afcda6f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "swedbank",
+    "name": "Swedbank",
+    "kind": "bank",
+    "countries": [
+      "SE",
+      "EE",
+      "LV",
+      "LT"
+    ],
+    "sources": [
+      "https://www.swedbank.com/"
+    ],
+    "website": "https://www.swedbank.com",
+    "logo": "catalog_swedbank",
+    "logoSource": "https://www.swedbank.com/content/dam/assets/favicon-32x32.png",
+    "logoSha256": "ff59f9a8634c6ae8853345723947ba70c3555f4f9e03fb25c45a1cfd759ef3cf",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "seb",
+    "name": "SEB",
+    "kind": "bank",
+    "countries": [
+      "SE",
+      "EE",
+      "LV",
+      "LT"
+    ],
+    "sources": [
+      "https://sebgroup.com/"
+    ],
+    "website": "https://sebgroup.com",
+    "logo": "catalog_seb",
+    "logoSource": "https://sebgroup.com/favicon-16x16.png",
+    "logoSha256": "4e1bfbc5b47461ca92a943e6e221dba70ba23470d26f6146f03a783bdceff83f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "danske",
+    "name": "Danske Bank",
+    "kind": "bank",
+    "countries": [
+      "DK",
+      "FI",
+      "SE",
+      "NO"
+    ],
+    "sources": [
+      "https://danskebank.com/"
+    ],
+    "website": "https://danskebank.com",
+    "logo": "catalog_danske",
+    "logoSource": "https://danskebank.com/~/media/Danske%20Bank/favicons/Apple/apple-touch-icon-57x57.png",
+    "logoSha256": "46cb959737a03c0018f60f2ad2e80697b2dda373a0ade80ba8e743c3fce34898",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "dnb",
+    "name": "DNB",
+    "kind": "bank",
+    "countries": [
+      "NO"
+    ],
+    "sources": [
+      "https://www.dnb.no/"
+    ],
+    "website": "https://www.dnb.no",
+    "logo": "catalog_dnb",
+    "logoSource": "https://www.dnb.no/webframe/static/dnb/favicon.png",
+    "logoSha256": "d2a5b31ad10a415d476b9fdecfabf8f3b8ebb02aedee48d452a8c7fa9857d142",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "pko",
+    "name": "PKO Bank Polski",
+    "kind": "bank",
+    "countries": [
+      "PL"
+    ],
+    "sources": [
+      "https://www.pkobp.pl/"
+    ],
+    "website": "https://www.pkobp.pl",
+    "logo": "catalog_pko",
+    "logoSource": "https://www.pkobp.pl/static/redesign/_front/_img/_layout/favicon_new.png",
+    "logoSha256": "14f1d3104c5ee600a35f7cc172cbf568a2a382f6fd36f9453dbfabb239a4a641",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "otp",
+    "name": "OTP Bank",
+    "kind": "bank",
+    "countries": [
+      "HU",
+      "BG",
+      "HR",
+      "RS",
+      "AL",
+      "ME",
+      "SI",
+      "MD",
+      "UA"
+    ],
+    "sources": [
+      "https://www.otpbank.hu/"
+    ],
+    "website": "https://www.otpbank.hu",
+    "logo": "catalog_otp",
+    "logoSource": "https://www.otpbank.hu/favicon.ico",
+    "logoSha256": "4fa2254077abe2e2a26a916b4cb4c9c19f7c6755aac8d1e7457d13b08566e4b3",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bt-ro",
+    "name": "Banca Transilvania",
+    "kind": "bank",
+    "countries": [
+      "RO"
+    ],
+    "sources": [
+      "https://www.bancatransilvania.ro/"
+    ],
+    "website": "https://www.bancatransilvania.ro",
+    "logo": "catalog_bt-ro",
+    "logoSource": "https://www.bancatransilvania.ro/favicon.ico",
+    "logoSha256": "6c196e9ac626d10b577aa21a699aafece71be38b2080cc2787415b6814363533",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "privatbank",
+    "name": "PrivatBank",
+    "kind": "bank",
+    "countries": [
+      "UA"
+    ],
+    "sources": [
+      "https://privatbank.ua/"
+    ],
+    "website": "https://privatbank.ua",
+    "logo": "catalog_privatbank",
+    "logoSource": "https://privatbank.ua/sites/pb/img/favicon/favicon.ico",
+    "logoSha256": "fcfda5c9db078069a3344776317147a78374deafea8f18b19f21b7d953d12d36",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "monobank",
+    "name": "monobank",
+    "kind": "bank",
+    "countries": [
+      "UA"
+    ],
+    "sources": [
+      "https://monobank.ua/"
+    ],
+    "website": "https://monobank.ua",
+    "logo": "catalog_monobank",
+    "logoSource": "https://monobank.ua/assets/icon-CZao4z2I.png",
+    "logoSha256": "c9c1725053b8fb58850b764fa048567e8850dee717e766d3e6ac0e49e388122f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "isbank",
+    "name": "İşbank",
+    "kind": "bank",
+    "countries": [
+      "TR"
+    ],
+    "sources": [
+      "https://www.isbank.com.tr/"
+    ],
+    "website": "https://www.isbank.com.tr",
+    "logo": "catalog_isbank",
+    "logoSource": "https://gorsel.isbank.com.tr/sttk/StaticFiles/Isbank/images/icons/isbank-apple-touch-icon-57x57.jpg",
+    "logoSha256": "3f7270746f1cbf5a06a3756aba717dfe52899f5509caf1412e3bbe04036c765b",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "garanti",
+    "name": "Garanti BBVA",
+    "kind": "bank",
+    "countries": [
+      "TR"
+    ],
+    "sources": [
+      "https://www.garantibbva.com.tr/"
+    ],
+    "website": "https://www.garantibbva.com.tr",
+    "logo": "catalog_garanti",
+    "logoSource": "https://www.garantibbva.com.tr/favicon.ico",
+    "logoSha256": "3c68e7b0c6bfdf760b959459069b4f9baeda8350f4a1c29c09966ff9776aa691",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ziraat",
+    "name": "Ziraat Bankası",
+    "kind": "bank",
+    "countries": [
+      "TR"
+    ],
+    "sources": [
+      "https://www.ziraatbank.com.tr/"
+    ],
+    "website": "https://www.ziraatbank.com.tr",
+    "logo": "catalog_ziraat",
+    "logoSource": "https://www.ziraatbank.com.tr/SiteAssets/images/favicon.ico",
+    "logoSha256": "2a7590c1722d26c2b9411f919ff384ba7c5bfa1d1cd9b630b0bd048d7a1e93b9",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nbg",
+    "name": "National Bank of Greece",
+    "kind": "bank",
+    "countries": [
+      "GR"
+    ],
+    "sources": [
+      "https://www.nbg.gr/"
+    ],
+    "website": "https://www.nbg.gr",
+    "logo": "catalog_nbg",
+    "logoSource": "https://www.nbg.gr/dist/nbgportal/browser/assets/images/favicon.ico",
+    "logoSha256": "6e22d8d27154a1c23b6e9d42e667572660101b1157b741088b9ca731bbc46a1e",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "eurobank",
+    "name": "Eurobank",
+    "kind": "bank",
+    "countries": [
+      "GR",
+      "CY",
+      "BG"
+    ],
+    "sources": [
+      "https://www.eurobank.gr/"
+    ],
+    "website": "https://www.eurobank.gr",
+    "logo": "catalog_eurobank",
+    "logoSource": "https://www.eurobank.gr/favicon.ico",
+    "logoSha256": "524174a89f652dc3fb4466314aee14ba7dab2b1413c2b9067d4aa29fd07ebc69",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "snb",
+    "name": "Saudi National Bank",
+    "kind": "bank",
+    "countries": [
+      "SA"
+    ],
+    "sources": [
+      "https://www.alahli.com/"
+    ],
+    "website": "https://www.alahli.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "alrajhi",
+    "name": "Al Rajhi Bank",
+    "kind": "bank",
+    "countries": [
+      "SA"
+    ],
+    "sources": [
+      "https://www.alrajhibank.com.sa/"
+    ],
+    "website": "https://www.alrajhibank.com.sa",
+    "logo": "catalog_alrajhi",
+    "logoSource": "https://www.alrajhibank.com.sa/favicon-32x32.ico",
+    "logoSha256": "e90a3f5a3c2905245d0832a91167908b4f963e0f727833f9483e2160f97921d9",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "emirates-nbd",
+    "name": "Emirates NBD",
+    "kind": "bank",
+    "countries": [
+      "AE"
+    ],
+    "sources": [
+      "https://www.emiratesnbd.com/"
+    ],
+    "website": "https://www.emiratesnbd.com",
+    "logo": "catalog_emirates-nbd",
+    "logoSource": "https://www.emiratesnbd.com/-/media/enbd/images/logos/favicon.png",
+    "logoSha256": "d83658b7549d4bb1d8603223547a9ea17be95f25a97762195cafd46c6d78bf66",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "fab",
+    "name": "First Abu Dhabi Bank",
+    "kind": "bank",
+    "countries": [
+      "AE"
+    ],
+    "sources": [
+      "https://www.bankfab.com/"
+    ],
+    "website": "https://www.bankfab.com",
+    "logo": "catalog_fab",
+    "logoSource": "https://www.bankfab.com/-/media/fab-uds/common-images/icons/favicon.png",
+    "logoSha256": "a5bee03afa4117c0a0cdab3f60c1126dae473ebaf134688ae87c5da7ae751e30",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "qnb",
+    "name": "QNB",
+    "kind": "bank",
+    "countries": [
+      "QA"
+    ],
+    "sources": [
+      "https://www.qnb.com/"
+    ],
+    "website": "https://www.qnb.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nbk",
+    "name": "National Bank of Kuwait",
+    "kind": "bank",
+    "countries": [
+      "KW"
+    ],
+    "sources": [
+      "https://www.nbk.com/"
+    ],
+    "website": "https://www.nbk.com",
+    "logo": "catalog_nbk",
+    "logoSource": "https://www.nbk.com/.resources/nbk-theme/images/favicon.png",
+    "logoSha256": "b662490d4a6287b7cd7db69be864010aa99affaab5ced7ffb4a546db9eb8f2d0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-muscat",
+    "name": "Bank Muscat",
+    "kind": "bank",
+    "countries": [
+      "OM"
+    ],
+    "sources": [
+      "https://www.bankmuscat.com/"
+    ],
+    "website": "https://www.bankmuscat.com",
+    "logo": "catalog_bank-muscat",
+    "logoSource": "https://www.bankmuscat.om/_catalogs/masterpage/images/favicon.ico",
+    "logoSha256": "e57431a8714392b68dafb76794228ae35c86daa4d867580b8e4e711ac44095d0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-hapoalim",
+    "name": "Bank Hapoalim",
+    "kind": "bank",
+    "countries": [
+      "IL"
+    ],
+    "sources": [
+      "https://www.bankhapoalim.co.il/"
+    ],
+    "website": "https://www.bankhapoalim.co.il",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "leumi",
+    "name": "Bank Leumi",
+    "kind": "bank",
+    "countries": [
+      "IL"
+    ],
+    "sources": [
+      "https://www.leumi.co.il/"
+    ],
+    "website": "https://www.leumi.co.il",
+    "logo": "catalog_leumi",
+    "logoSource": "https://www.leumi.co.il/themes/custom/leumi/favicon.png",
+    "logoSha256": "40e543ab9c7780a06a740feecebe5583723ab31d3971263074c22b2ec6b4e72f",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "arab-bank",
+    "name": "Arab Bank",
+    "kind": "bank",
+    "countries": [
+      "JO",
+      "PS"
+    ],
+    "sources": [
+      "https://www.arabbank.com/"
+    ],
+    "website": "https://www.arabbank.com",
+    "logo": "catalog_arab-bank",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.arabbank.com/Mvc/Content/images/apple-touch-icon.png",
+    "logoSha256": "6ed4ac4207dafd351d2d16214008f0b9a934e38f770d9063abc8cc4ee37e6d46"
+  },
+  {
+    "id": "itau",
+    "name": "Itaú",
+    "kind": "bank",
+    "countries": [
+      "BR",
+      "AR",
+      "CL",
+      "PY",
+      "UY"
+    ],
+    "sources": [
+      "https://www.itau.com.br/"
+    ],
+    "website": "https://www.itau.com.br",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nubank",
+    "name": "Nubank",
+    "kind": "bank",
+    "countries": [
+      "BR",
+      "MX",
+      "CO"
+    ],
+    "sources": [
+      "https://international.nubank.com.br/"
+    ],
+    "website": "https://international.nubank.com.br",
+    "logo": "catalog_nubank",
+    "logoSource": "https://nu.com/favicon.ico",
+    "logoSha256": "0da33c6a2e1a7b599664a4300abbbb049ce43983dfdce6120076b7fda9790dcc",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bradesco",
+    "name": "Bradesco",
+    "kind": "bank",
+    "countries": [
+      "BR"
+    ],
+    "sources": [
+      "https://banco.bradesco/"
+    ],
+    "website": "https://banco.bradesco",
+    "logo": "catalog_bradesco",
+    "logoSource": "https://banco.bradesco/favicon.ico",
+    "logoSha256": "2611815ffbd14f951f5ff3647ab6f0622f9961c80e3e0b403ef9fcf8c86ed88e",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banco-brasil",
+    "name": "Banco do Brasil",
+    "kind": "bank",
+    "countries": [
+      "BR"
+    ],
+    "sources": [
+      "https://www.bb.com.br/"
+    ],
+    "website": "https://www.bb.com.br",
+    "logo": "catalog_banco-brasil",
+    "logoSource": "https://www.bb.com.br/favicon.ico",
+    "logoSha256": "59ea17897bda11974e8289288577003b676a8fa2bfa862d58cd39050df7114ac",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "caixa-br",
+    "name": "Caixa Econômica Federal",
+    "kind": "bank",
+    "countries": [
+      "BR"
+    ],
+    "sources": [
+      "https://www.caixa.gov.br/"
+    ],
+    "website": "https://www.caixa.gov.br",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "mercado-pago",
+    "name": "Mercado Pago",
+    "kind": "wallet",
+    "countries": [
+      "AR",
+      "BR",
+      "CL",
+      "CO",
+      "MX",
+      "PE",
+      "UY"
+    ],
+    "sources": [
+      "https://www.mercadopago.com/"
+    ],
+    "website": "https://www.mercadopago.com",
+    "logo": "catalog_mercado-pago",
+    "logoSource": "https://www.mercadopago.com/favicon.ico",
+    "logoSha256": "b3a64dfc3b428e1241b066daa5a21a2580bdff811b0bbee583ab28c38ea4f6d5",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nequi",
+    "name": "Nequi",
+    "kind": "wallet",
+    "countries": [
+      "CO"
+    ],
+    "sources": [
+      "https://www.nequi.com.co/"
+    ],
+    "website": "https://www.nequi.com.co",
+    "logo": "catalog_nequi",
+    "logoSource": "https://cdn.prod.website-files.com/6317a229ebf7723658463b4b/652fd8b75306a15707b8a415_32x32%20N.png",
+    "logoSha256": "802c24981229c44f7a16e487175ec0fa1abacf68e5ca06ebb7019d653a1cbbc0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "daviplata",
+    "name": "DaviPlata",
+    "kind": "wallet",
+    "countries": [
+      "CO"
+    ],
+    "sources": [
+      "https://www.daviplata.com/"
+    ],
+    "website": "https://www.daviplata.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "yape",
+    "name": "Yape",
+    "kind": "wallet",
+    "countries": [
+      "PE"
+    ],
+    "sources": [
+      "https://www.yape.com.pe/"
+    ],
+    "website": "https://www.yape.com.pe",
+    "logo": "catalog_yape",
+    "logoSource": "https://www.yape.com.pe/favicon.ico",
+    "logoSha256": "cd16dfa97f1d8cd2ff6fd96038bf47dbcf2863a1e0c8f36d972210cadada16b0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bancolombia",
+    "name": "Bancolombia",
+    "kind": "bank",
+    "countries": [
+      "CO"
+    ],
+    "sources": [
+      "https://www.bancolombia.com/"
+    ],
+    "website": "https://www.bancolombia.com",
+    "logo": "catalog_bancolombia",
+    "logoSource": "https://www.bancolombia.com/favicon.ico",
+    "logoSha256": "03507184f2d68c4b592cfed8aeed4b581086ac1e9c2513b43eb655886a3d105e",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bcp-pe",
+    "name": "Banco de Crédito del Perú",
+    "kind": "bank",
+    "countries": [
+      "PE"
+    ],
+    "sources": [
+      "https://www.viabcp.com/"
+    ],
+    "website": "https://www.viabcp.com",
+    "logo": "catalog_bcp-pe",
+    "logoSource": "https://www.viabcp.com/ViaBCPThemeLight/images/favicon.ico",
+    "logoSha256": "2e6a2ef960a887c62997948d0ee95db05dcb94590928df9600bc943c3c453ed6",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bancoestado",
+    "name": "BancoEstado",
+    "kind": "bank",
+    "countries": [
+      "CL"
+    ],
+    "sources": [
+      "https://www.bancoestado.cl/"
+    ],
+    "website": "https://www.bancoestado.cl",
+    "logo": "catalog_bancoestado",
+    "logoSource": "https://www.bancoestado.cl/favicon.ico",
+    "logoSha256": "3a016b05d38ca789b18d6c85f1660ce512aebcf9f12e7f92a89b2870c8f2e286",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banorte",
+    "name": "Banorte",
+    "kind": "bank",
+    "countries": [
+      "MX"
+    ],
+    "sources": [
+      "https://www.banorte.com/"
+    ],
+    "website": "https://www.banorte.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banco-nacion",
+    "name": "Banco Nación",
+    "kind": "bank",
+    "countries": [
+      "AR"
+    ],
+    "sources": [
+      "https://www.bna.com.ar/"
+    ],
+    "website": "https://www.bna.com.ar",
+    "logo": "catalog_banco-nacion",
+    "logoSource": "https://www.bna.com.ar/Images/ico/apple-touch-icon-144.png",
+    "logoSha256": "ef3c9d72ac9b08585da56042af7c97ac5be374d0f052d37b801934571520d286",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banco-guayaquil",
+    "name": "Banco Guayaquil",
+    "kind": "bank",
+    "countries": [
+      "EC"
+    ],
+    "sources": [
+      "https://www.bancoguayaquil.com/"
+    ],
+    "website": "https://www.bancoguayaquil.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "pichincha",
+    "name": "Banco Pichincha",
+    "kind": "bank",
+    "countries": [
+      "EC"
+    ],
+    "sources": [
+      "https://www.pichincha.com/"
+    ],
+    "website": "https://www.pichincha.com",
+    "logo": "catalog_pichincha",
+    "logoSource": "https://www.pichincha.com/themes/custom/pichincha_theme/favicon.ico",
+    "logoSha256": "be66804cf3f6b8722423670b5ad7704260b625bfb1b6a0ea9a320cba9c2b52ac",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banco-general",
+    "name": "Banco General",
+    "kind": "bank",
+    "countries": [
+      "PA"
+    ],
+    "sources": [
+      "https://www.bgeneral.com/"
+    ],
+    "website": "https://www.bgeneral.com",
+    "logo": "catalog_banco-general",
+    "logoSource": "https://www.bgeneral.com/wp-content/uploads/2023/06/faviconbg.png",
+    "logoSha256": "c0552b91526e80b959d1e9fcc9b2d712840723d278446edf1cdbf3b6912b1274",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bac",
+    "name": "BAC",
+    "kind": "bank",
+    "countries": [
+      "CR",
+      "GT",
+      "HN",
+      "NI",
+      "PA",
+      "SV"
+    ],
+    "sources": [
+      "https://www.baccredomatic.com/"
+    ],
+    "website": "https://www.baccredomatic.com",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banreservas",
+    "name": "Banreservas",
+    "kind": "bank",
+    "countries": [
+      "DO"
+    ],
+    "sources": [
+      "https://www.banreservas.com/"
+    ],
+    "website": "https://www.banreservas.com",
+    "logo": "catalog_banreservas",
+    "logoSource": "https://www.banreservas.com/favicon.ico",
+    "logoSha256": "9b577031beed6dba9a445038c7a6b57ba74056d8a1789ed30e909d8db4df67b4",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banrural",
+    "name": "Banrural",
+    "kind": "bank",
+    "countries": [
+      "GT"
+    ],
+    "sources": [
+      "https://www.banrural.com.gt/"
+    ],
+    "website": "https://www.banrural.com.gt",
+    "logo": "catalog_banrural",
+    "logoSource": "https://www.banrural.com.gt/hubfs/favicon-1.ico",
+    "logoSha256": "aeb375fd9466915aac76f181672b0fcb3e88d9fa16b9766ae2d52c057ecdcab4",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "commonwealth",
+    "name": "Commonwealth Bank",
+    "kind": "bank",
+    "countries": [
+      "AU"
+    ],
+    "sources": [
+      "https://www.commbank.com.au/"
+    ],
+    "website": "https://www.commbank.com.au",
+    "logo": "catalog_commonwealth",
+    "logoSource": "https://www.commbank.com.au/etc/designs/commbank/favicon.ico",
+    "logoSha256": "1e197869a42003dc5f74e8aa0d022841fd126cf6a410b514b0766b22e033ccd9",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "anz",
+    "name": "ANZ",
+    "kind": "bank",
+    "countries": [
+      "AU",
+      "NZ",
+      "FJ",
+      "PG",
+      "WS",
+      "TO",
+      "VU",
+      "SB",
+      "CK"
+    ],
+    "sources": [
+      "https://www.anz.com/"
+    ],
+    "website": "https://www.anz.com",
+    "logo": "catalog_anz",
+    "logoSource": "https://www.anz.com.au/apps/settings/wcm/designs/commons/images/appicons/apple-touch-icon-57x57.png",
+    "logoSha256": "9046ba4058ce047aa280ba78dcbb5a1f9c10fdb026e7ad3b09e2141bbc0642b0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "westpac",
+    "name": "Westpac",
+    "kind": "bank",
+    "countries": [
+      "AU",
+      "NZ",
+      "FJ",
+      "PG"
+    ],
+    "sources": [
+      "https://www.westpac.com.au/"
+    ],
+    "website": "https://www.westpac.com.au",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "nab",
+    "name": "NAB",
+    "kind": "bank",
+    "countries": [
+      "AU"
+    ],
+    "sources": [
+      "https://www.nab.com.au/"
+    ],
+    "website": "https://www.nab.com.au",
+    "logo": "catalog_nab",
+    "logoSource": "https://www.nab.com.au/etc.clientlibs/nab/clientlibs/clientlib-site/resources/images/nab-app-icon-60.png",
+    "logoSha256": "caed27df3a1bbc45168cc6a0263071f397a2e8fba0f179490f37561ba81780f5",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "asb",
+    "name": "ASB",
+    "kind": "bank",
+    "countries": [
+      "NZ"
+    ],
+    "sources": [
+      "https://www.asb.co.nz/"
+    ],
+    "website": "https://www.asb.co.nz",
+    "logo": "catalog_asb",
+    "logoSource": "https://www.asb.co.nz/favicon.ico",
+    "logoSha256": "fd7f7bc8778fd1b0cfa30239c9154a1221ebc6a73a5525682e6fed5a51c5a2e0",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bsp",
+    "name": "BSP",
+    "kind": "bank",
+    "countries": [
+      "PG",
+      "FJ",
+      "SB",
+      "TO",
+      "WS",
+      "VU",
+      "CK"
+    ],
+    "sources": [
+      "https://www.bsp.com.pg/"
+    ],
+    "website": "https://www.bsp.com.pg",
+    "logo": "catalog_bsp",
+    "logoSource": "https://www.bsp.com.pg/favicon.ico",
+    "logoSha256": "13d43e926c76f7a0aca96bbca264ed1524dbb167bc5fc8695a14fd1ce8ab4a05",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kaspikz",
+    "name": "Kaspi.kz",
+    "kind": "bank",
+    "countries": [
+      "KZ"
+    ],
+    "sources": [
+      "https://kaspi.kz/"
+    ],
+    "website": "https://kaspi.kz",
+    "logo": "catalog_kaspikz",
+    "logoSource": "https://kaspi.kz/favicon/icon-32x32.png",
+    "logoSha256": "84fa26c043e6dd6dc2f32419fce4e0ed8d6ebd3d9b14f9ac980cc74a663b68c4",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "halyk",
+    "name": "Halyk Bank",
+    "kind": "bank",
+    "countries": [
+      "KZ"
+    ],
+    "sources": [
+      "https://halykbank.kz/"
+    ],
+    "website": "https://halykbank.kz",
+    "logo": "catalog_halyk",
+    "logoSource": "https://halykbank.kz/themes/halyk/assets/favicon/favicon.ico",
+    "logoSha256": "57303d615bfd2223737635ef29ed9b9b51f4919803003669d64e13999102e3ed",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "tbc",
+    "name": "TBC Bank",
+    "kind": "bank",
+    "countries": [
+      "GE",
+      "UZ"
+    ],
+    "sources": [
+      "https://www.tbcbank.ge/"
+    ],
+    "website": "https://www.tbcbank.ge",
+    "logo": "catalog_tbc",
+    "logoSource": "https://tbcbank.ge/assets/tbc-ge/favicon.png",
+    "logoSha256": "e6f4bcebf28f7b3917b2d435d144d5b5e7afa7080b9d651b3b712ceb2a902f8a",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-georgia",
+    "name": "Bank of Georgia",
+    "kind": "bank",
+    "countries": [
+      "GE"
+    ],
+    "sources": [
+      "https://bankofgeorgia.ge/"
+    ],
+    "website": "https://bankofgeorgia.ge",
+    "logo": "catalog_bank-georgia",
+    "logoSource": "https://bankofgeorgia.ge/assets/manifest/favicon.png",
+    "logoSha256": "1b56a46bea47b0e94ab85fd03c849b9a81b69316dc9366355926bd70a0311b67",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ameriabank",
+    "name": "Ameriabank",
+    "kind": "bank",
+    "countries": [
+      "AM"
+    ],
+    "sources": [
+      "https://ameriabank.am/"
+    ],
+    "website": "https://ameriabank.am",
+    "logo": "catalog_ameriabank",
+    "logoSource": "https://ameriabank.am/favicon.ico",
+    "logoSha256": "f07712c984802fa79d92227cda0514e16334ff1ee59e403a725978e53cf31a11",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "acba",
+    "name": "ACBA Bank",
+    "kind": "bank",
+    "countries": [
+      "AM"
+    ],
+    "sources": [
+      "https://www.acba.am/"
+    ],
+    "website": "https://www.acba.am",
+    "logo": "catalog_acba",
+    "logoSource": "https://acba.am/favicon.ico",
+    "logoSha256": "7550ec9d3645759c3ad7a823f77f4640dc8ee8039b1a19502cdd308d07d50df9",
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "andbank",
+    "name": "Andbank",
+    "kind": "bank",
+    "countries": [
+      "AD"
+    ],
+    "sources": [
+      "https://www.andbank.com/"
+    ],
+    "website": "https://www.andbank.com/",
+    "logo": "catalog_andbank",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.andbank.com/wp-content/themes/andbank/assets/images/favicon.ico",
+    "logoSha256": "90c366e50f3bddf4815fac42ac6826b6ddfa42e6299bdae672e012d94f5bb99c"
+  },
+  {
+    "id": "bkt",
+    "name": "BKT",
+    "kind": "bank",
+    "countries": [
+      "AL"
+    ],
+    "sources": [
+      "https://www.bkt.com.al/"
+    ],
+    "website": "https://www.bkt.com.al/",
+    "logo": "catalog_bkt",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bkt.com.al/assets/img/favicon.png",
+    "logoSha256": "784819ccadfe41a5534c95b5eb79607e1522a7078977e50c60fba829b30fee91"
+  },
+  {
+    "id": "procredit",
+    "name": "ProCredit Bank",
+    "kind": "bank",
+    "countries": [
+      "BA",
+      "MK",
+      "MD"
+    ],
+    "sources": [
+      "https://www.procredit-holding.com/"
+    ],
+    "website": "https://www.procredit-holding.com/",
+    "logo": "catalog_procredit",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.procredit-holding.com/wp-content/uploads/2017/03/cropped-favicon-32x32.png",
+    "logoSha256": "9a51ad95af4601430ee29042faa9c8230d67b90a4f27c47a97550c714d8f12f4"
+  },
+  {
+    "id": "komercijalna-mk",
+    "name": "Komercijalna Banka",
+    "kind": "bank",
+    "countries": [
+      "MK"
+    ],
+    "sources": [
+      "https://www.kb.com.mk/"
+    ],
+    "website": "https://www.kb.com.mk/",
+    "logo": "catalog_komercijalna-mk",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.kb.mk/images/favicon/apple-icon-57x57.png",
+    "logoSha256": "6a07c084e91d745908bbdf7382b9153bb7503ea028b0d35d3623336c471d6093"
+  },
+  {
+    "id": "lovcen",
+    "name": "Lovćen banka",
+    "kind": "bank",
+    "countries": [
+      "ME"
+    ],
+    "sources": [
+      "https://www.lovcenbanka.me/"
+    ],
+    "website": "https://www.lovcenbanka.me/",
+    "logo": "catalog_lovcen",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.lovcenbanka.me/assets/img/favicons/apple-touch-icon.png",
+    "logoSha256": "a6e0f14474edf0b1bfa68e075edd35b38992e667f1a0dcfab0127120e91d48d6"
+  },
+  {
+    "id": "landsbankinn",
+    "name": "Landsbankinn",
+    "kind": "bank",
+    "countries": [
+      "IS"
+    ],
+    "sources": [
+      "https://www.landsbankinn.is/"
+    ],
+    "website": "https://www.landsbankinn.is/",
+    "logo": "catalog_landsbankinn",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.landsbankinn.is/favicon/apple-touch-icon.png",
+    "logoSha256": "fc0cc0d487ea286fdd09ba509eaa45111c207e8f8f6ec80927d9b6f1ee4402d0"
+  },
+  {
+    "id": "bank-of-valletta",
+    "name": "Bank of Valletta",
+    "kind": "bank",
+    "countries": [
+      "MT"
+    ],
+    "sources": [
+      "https://www.bov.com/"
+    ],
+    "website": "https://www.bov.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-of-cyprus",
+    "name": "Bank of Cyprus",
+    "kind": "bank",
+    "countries": [
+      "CY"
+    ],
+    "sources": [
+      "https://www.bankofcyprus.com/"
+    ],
+    "website": "https://www.bankofcyprus.com/",
+    "logo": "catalog_bank-of-cyprus",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bankofcyprus.com/favicon.ico",
+    "logoSha256": "bc00854126f5b8d139f424b34cf684c9404964d88160b7d0ce8c9bcb871d381b"
+  },
+  {
+    "id": "lhv",
+    "name": "LHV",
+    "kind": "bank",
+    "countries": [
+      "EE"
+    ],
+    "sources": [
+      "https://www.lhv.ee/"
+    ],
+    "website": "https://www.lhv.ee/",
+    "logo": "catalog_lhv",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.lhv.ee/favicon.ico",
+    "logoSha256": "0b1487d3ca7c9c74d1cf3fd1ea28e8497d88de3d8a5266032b6c1150f6de9b28"
+  },
+  {
+    "id": "sber",
+    "name": "SberBank",
+    "kind": "bank",
+    "countries": [
+      "RU"
+    ],
+    "sources": [
+      "https://www.sberbank.ru/"
+    ],
+    "website": "https://www.sberbank.ru/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "tbank",
+    "name": "T-Bank",
+    "kind": "bank",
+    "countries": [
+      "RU"
+    ],
+    "sources": [
+      "https://www.tbank.ru/"
+    ],
+    "website": "https://www.tbank.ru/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "belarusbank",
+    "name": "Belarusbank",
+    "kind": "bank",
+    "countries": [
+      "BY"
+    ],
+    "sources": [
+      "https://belarusbank.by/"
+    ],
+    "website": "https://belarusbank.by/",
+    "logo": "catalog_belarusbank",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://belarusbank.by/upload/favicon.png",
+    "logoSha256": "57187c4407399770de3b842e76ed221b678b123bb51d894b1dea18db3a3d3552"
+  },
+  {
+    "id": "abb",
+    "name": "ABB",
+    "kind": "bank",
+    "countries": [
+      "AZ"
+    ],
+    "sources": [
+      "https://abb-bank.az/"
+    ],
+    "website": "https://abb-bank.az/",
+    "logo": "catalog_abb",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://abb-bank.az/favicon/favicon.ico",
+    "logoSha256": "48cc630a1985ac9c48a1d29e7e019175288f58b1d837fbe585cb38da5861e699"
+  },
+  {
+    "id": "optima",
+    "name": "Optima Bank",
+    "kind": "bank",
+    "countries": [
+      "KG"
+    ],
+    "sources": [
+      "https://www.optimabank.kg/"
+    ],
+    "website": "https://www.optimabank.kg/",
+    "logo": "catalog_optima",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://optimabank.kg/favicon.ico",
+    "logoSha256": "1958eb5dc806daa10c1cd660beaf7e39f239cead0f06c0d7eada9b2e06078931"
+  },
+  {
+    "id": "eskhata",
+    "name": "Bank Eskhata",
+    "kind": "bank",
+    "countries": [
+      "TJ"
+    ],
+    "sources": [
+      "https://eskhata.com/"
+    ],
+    "website": "https://eskhata.com/",
+    "logo": "catalog_eskhata",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://eskhata.com/img/favicon/apple-icon-57x57.png",
+    "logoSha256": "e698f4fb2d3e278d6bcb56dd1e633efaf16ff32487cfe0a8daec6fe613f79130"
+  },
+  {
+    "id": "nbu",
+    "name": "National Bank of Uzbekistan",
+    "kind": "bank",
+    "countries": [
+      "UZ"
+    ],
+    "sources": [
+      "https://nbu.uz/"
+    ],
+    "website": "https://nbu.uz/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "khanbank",
+    "name": "Khan Bank",
+    "kind": "bank",
+    "countries": [
+      "MN"
+    ],
+    "sources": [
+      "https://www.khanbank.com/"
+    ],
+    "website": "https://www.khanbank.com/",
+    "logo": "catalog_khanbank",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.khanbank.com/favicon.ico",
+    "logoSha256": "1ba2ce541b9614a5597e032017cccecbf36767a018121442f2e58028915a8536"
+  },
+  {
+    "id": "golomt",
+    "name": "Golomt Bank",
+    "kind": "bank",
+    "countries": [
+      "MN"
+    ],
+    "sources": [
+      "https://www.golomtbank.com/"
+    ],
+    "website": "https://www.golomtbank.com/",
+    "logo": "catalog_golomt",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.golomtbank.com/favicon.ico",
+    "logoSha256": "0d1968c1d67416883ca67ec4ad1e9387c70e4f9566ccd1a2cdb994d2199bf961"
+  },
+  {
+    "id": "baiduri",
+    "name": "Baiduri Bank",
+    "kind": "bank",
+    "countries": [
+      "BN"
+    ],
+    "sources": [
+      "https://www.baiduri.com.bn/"
+    ],
+    "website": "https://www.baiduri.com.bn/",
+    "logo": "catalog_baiduri",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.baiduri.com.bn/clients/Baiduri_Bank_02_DB46FAE5-2CE9-4217-B0E0-B472FC448BAF/contentMS/img/favicon.ico",
+    "logoSha256": "aaae0551db1c09cba6df147a68c936be06236f897c1fe672d4665a230b0af894"
+  },
+  {
+    "id": "bcel",
+    "name": "BCEL",
+    "kind": "bank",
+    "countries": [
+      "LA"
+    ],
+    "sources": [
+      "https://www.bcel.com.la/"
+    ],
+    "website": "https://www.bcel.com.la/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "kompanion",
+    "name": "Kompanion Bank",
+    "kind": "bank",
+    "countries": [
+      "KG"
+    ],
+    "sources": [
+      "https://www.kompanion.kg/"
+    ],
+    "website": "https://www.kompanion.kg/",
+    "logo": "catalog_kompanion",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.kompanion.kg/logo/favicon.png",
+    "logoSha256": "85cdb10d75e2a6e930f04d5f75b06887eafb132251ec38e21a8bf3e3e5ea839c"
+  },
+  {
+    "id": "bank-bhutan",
+    "name": "Bank of Bhutan",
+    "kind": "bank",
+    "countries": [
+      "BT"
+    ],
+    "sources": [
+      "https://www.bob.bt/"
+    ],
+    "website": "https://www.bob.bt/",
+    "logo": "catalog_bank-bhutan",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bob.bt/wp-content/uploads/2021/09/favicon.png",
+    "logoSha256": "68db40487d277ef7f547e6611ae6ab4ad5ce4ef83870bdd924bcb54d766d16ff"
+  },
+  {
+    "id": "boc-lk",
+    "name": "Bank of Ceylon",
+    "kind": "bank",
+    "countries": [
+      "LK"
+    ],
+    "sources": [
+      "https://www.boc.lk/"
+    ],
+    "website": "https://www.boc.lk/",
+    "logo": "catalog_boc-lk",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.boc.lk/assets/images/favicons/apple-icon-57x57.png",
+    "logoSha256": "ddadc9d4b42876b405e87fc760ceb0128c474d044a47cd1c3858747662f750fb"
+  },
+  {
+    "id": "bank-dhofar",
+    "name": "BankDhofar",
+    "kind": "bank",
+    "countries": [
+      "OM"
+    ],
+    "sources": [
+      "https://www.bankdhofar.com/"
+    ],
+    "website": "https://www.bankdhofar.com/",
+    "logo": "catalog_bank-dhofar",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bankdhofar.com/media/wvffurdm/fav-icon.png?width=32&height=32",
+    "logoSha256": "5cf37ba036a29d42210596895585d1ff1683451eed9d545f35cd7bfb1e38bdd6"
+  },
+  {
+    "id": "nbb",
+    "name": "National Bank of Bahrain",
+    "kind": "bank",
+    "countries": [
+      "BH"
+    ],
+    "sources": [
+      "https://www.nbbonline.com/"
+    ],
+    "website": "https://www.nbbonline.com/",
+    "logo": "catalog_nbb",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://nbbonline.com/wp-content/uploads/2024/07/cropped-nbbfavicon-32x32.png",
+    "logoSha256": "e425e59f4176dafaa918a8e7cf8e072668c18595d0c6c274ee8399b4ff060f2d"
+  },
+  {
+    "id": "blom",
+    "name": "BLOM Bank",
+    "kind": "bank",
+    "countries": [
+      "LB"
+    ],
+    "sources": [
+      "https://www.blombank.com/"
+    ],
+    "website": "https://www.blombank.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-palestine",
+    "name": "Bank of Palestine",
+    "kind": "bank",
+    "countries": [
+      "PS"
+    ],
+    "sources": [
+      "https://www.bankofpalestine.com/"
+    ],
+    "website": "https://www.bankofpalestine.com/",
+    "logo": "catalog_bank-palestine",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bankofpalestine.com/favicon.ico",
+    "logoSha256": "99830c219223f0b98c1c54262af1041adb98c9c513b207eb1191a60919cd1736"
+  },
+  {
+    "id": "qiib",
+    "name": "Qatar International Islamic Bank",
+    "kind": "bank",
+    "countries": [
+      "QA"
+    ],
+    "sources": [
+      "https://www.qiib.com.qa/"
+    ],
+    "website": "https://www.qiib.com.qa/",
+    "logo": "catalog_qiib",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.qiib.com.qa/favicon.ico",
+    "logoSha256": "d67cb41a5205e3ab4fcfceaefdc99dc2a7169bf48b70e0d69fe6213db4c5538c"
+  },
+  {
+    "id": "national-bank-iraq",
+    "name": "National Bank of Iraq",
+    "kind": "bank",
+    "countries": [
+      "IQ"
+    ],
+    "sources": [
+      "https://www.nbi.iq/"
+    ],
+    "website": "https://www.nbi.iq/",
+    "logo": "catalog_national-bank-iraq",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.nbi.iq/-/media/images/icons/capital-favicon-n.ashx",
+    "logoSha256": "f1972b1505cfbc7ae3c7eb5c93a88d4852d081566951e29b4ddbff4f20e6f3aa"
+  },
+  {
+    "id": "bank-khartoum",
+    "name": "Bank of Khartoum",
+    "kind": "bank",
+    "countries": [
+      "SD"
+    ],
+    "sources": [
+      "https://bankofkhartoum.com/"
+    ],
+    "website": "https://bankofkhartoum.com/",
+    "logo": "catalog_bank-khartoum",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://bankofkhartoum.com/voopsewo/2018/11/favicon.png",
+    "logoSha256": "8a3e9de27b6214e415d9cb01a398df6bfdccd6b0c6a1bbf0b1b4e2fd15f5d459"
+  },
+  {
+    "id": "cbe",
+    "name": "Commercial Bank of Ethiopia",
+    "kind": "bank",
+    "countries": [
+      "ET"
+    ],
+    "sources": [
+      "https://www.combanketh.et/"
+    ],
+    "website": "https://www.combanketh.et/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-kigali",
+    "name": "Bank of Kigali",
+    "kind": "bank",
+    "countries": [
+      "RW"
+    ],
+    "sources": [
+      "https://bk.rw/"
+    ],
+    "website": "https://bk.rw/",
+    "logo": "catalog_bank-kigali",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://bk.rw/favicon.ico",
+    "logoSha256": "ef62df1b1fb4ad542dfde8683197a8806e872de5b2bce4a48bf437f7ab396f5f"
+  },
+  {
+    "id": "bancobu",
+    "name": "BANCOBU",
+    "kind": "bank",
+    "countries": [
+      "BI"
+    ],
+    "sources": [
+      "https://www.bancobu.com/"
+    ],
+    "website": "https://www.bancobu.com/",
+    "logo": "catalog_bancobu",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bancobu.com/templates/repairplus/images/favicon.ico",
+    "logoSha256": "72e67a93d0814df764145ec4857659dff4a3aef43f816dadcf43d7e541c60ed2"
+  },
+  {
+    "id": "bnb-burundi",
+    "name": "BNDE",
+    "kind": "bank",
+    "countries": [
+      "BI"
+    ],
+    "sources": [
+      "https://www.bnde.bi/"
+    ],
+    "website": "https://www.bnde.bi/",
+    "logo": "catalog_bnb-burundi",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bnde.bi/wp-content/uploads/2025/11/logo-site-icone-150x150.jpg",
+    "logoSha256": "9656a40b04f8d0055ee23e954945901af65338f709db0f46a172ff4bff820d10"
+  },
+  {
+    "id": "bank-windhoek",
+    "name": "Bank Windhoek",
+    "kind": "bank",
+    "countries": [
+      "NA"
+    ],
+    "sources": [
+      "https://www.bankwindhoek.com.na/"
+    ],
+    "website": "https://www.bankwindhoek.com.na/",
+    "logo": "catalog_bank-windhoek",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bankwindhoek.com.na/_catalogs/masterpage/BWHK/images/favicon.ico",
+    "logoSha256": "7f97c3b0d29c80073e03e33892f28726d5b51bc2ef684c31818253db10a1827d"
+  },
+  {
+    "id": "bai",
+    "name": "Banco BAI",
+    "kind": "bank",
+    "countries": [
+      "AO"
+    ],
+    "sources": [
+      "https://www.bancobai.ao/"
+    ],
+    "website": "https://www.bancobai.ao/",
+    "logo": "catalog_bai",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bancobai.ao/favicon.ico",
+    "logoSha256": "120879d0e9dcc965cf70130bd46d6901b3376c4521db91f5118382b24d62b205"
+  },
+  {
+    "id": "bfa",
+    "name": "BFA",
+    "kind": "bank",
+    "countries": [
+      "AO"
+    ],
+    "sources": [
+      "https://www.bfa.ao/"
+    ],
+    "website": "https://www.bfa.ao/",
+    "logo": "catalog_bfa",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bfa.ao/images/favicons/favicon.ico",
+    "logoSha256": "3dc369838c7c882fa556116c03bb92b86df05c0c0b87cd83d2dde0b9284213e5"
+  },
+  {
+    "id": "bca-cv",
+    "name": "Banco Comercial do Atlântico",
+    "kind": "bank",
+    "countries": [
+      "CV"
+    ],
+    "sources": [
+      "https://www.bca.cv/"
+    ],
+    "website": "https://www.bca.cv/",
+    "logo": "catalog_bca-cv",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bca.cv/apple-touch-icon.png",
+    "logoSha256": "deda00dbabda68a86b3fde67240341bb6d65c3b4db5cf32cbc024f301ef49bb5"
+  },
+  {
+    "id": "bnu",
+    "name": "BNU",
+    "kind": "bank",
+    "countries": [
+      "MO"
+    ],
+    "sources": [
+      "https://www.bnu.com.mo/"
+    ],
+    "website": "https://www.bnu.com.mo/",
+    "logo": "catalog_bnu",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bnu.com.mo/favicon.ico",
+    "logoSha256": "25d423fad22b11892bc19c6f39f92b972979e44d102c30af71662ec649b4539e"
+  },
+  {
+    "id": "bca-st",
+    "name": "Banco Internacional de São Tomé e Príncipe",
+    "kind": "bank",
+    "countries": [
+      "ST"
+    ],
+    "sources": [
+      "https://www.bistp.st/"
+    ],
+    "website": "https://www.bistp.st/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bni-mg",
+    "name": "BNI Madagascar",
+    "kind": "bank",
+    "countries": [
+      "MG"
+    ],
+    "sources": [
+      "https://www.bni.mg/"
+    ],
+    "website": "https://www.bni.mg/",
+    "logo": "catalog_bni-mg",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bni.mg/sites/default/files/favicon.png",
+    "logoSha256": "0311bc2a5f6602669760129b5e04cd8662c31b5237e84108fb0764ec429e8ace"
+  },
+  {
+    "id": "bfc",
+    "name": "Banque Fédérale de Commerce",
+    "kind": "bank",
+    "countries": [
+      "KM"
+    ],
+    "sources": [
+      "https://www.bfc.co.km/"
+    ],
+    "website": "https://www.bfc.co.km/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "boa-dj",
+    "name": "Bank of Africa Mer Rouge",
+    "kind": "bank",
+    "countries": [
+      "DJ"
+    ],
+    "sources": [
+      "https://www.boamerrouge.com/"
+    ],
+    "website": "https://www.boamerrouge.com/",
+    "logo": "catalog_boa-dj",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.boamerrouge.com/wp-content/uploads/2019/11/cropped-favicon-32x32.png",
+    "logoSha256": "a1447a803687c43c56a25fe39b9e45782de9bd65ce86de7eca85419b3a9b382a"
+  },
+  {
+    "id": "cbm-mr",
+    "name": "Banque Mauritanienne pour le Commerce International",
+    "kind": "bank",
+    "countries": [
+      "MR"
+    ],
+    "sources": [
+      "https://www.bmci.mr/"
+    ],
+    "website": "https://www.bmci.mr/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "trustbank-gm",
+    "name": "Trust Bank",
+    "kind": "bank",
+    "countries": [
+      "GM"
+    ],
+    "sources": [
+      "https://www.trustbank.gm/"
+    ],
+    "website": "https://www.trustbank.gm/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "vista",
+    "name": "Vista Bank",
+    "kind": "bank",
+    "countries": [
+      "GN",
+      "BF",
+      "SL"
+    ],
+    "sources": [
+      "https://www.vista.bank/"
+    ],
+    "website": "https://www.vista.bank/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bsic",
+    "name": "BSIC",
+    "kind": "bank",
+    "countries": [
+      "BJ",
+      "BF",
+      "CF",
+      "TD",
+      "CI",
+      "GM",
+      "GN",
+      "LY",
+      "ML",
+      "NE",
+      "SN",
+      "SD",
+      "TG"
+    ],
+    "sources": [
+      "https://www.bsicbank.com/"
+    ],
+    "website": "https://www.bsicbank.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "sparkasse-li",
+    "name": "Liechtensteinische Landesbank",
+    "kind": "bank",
+    "countries": [
+      "LI"
+    ],
+    "sources": [
+      "https://www.llb.li/"
+    ],
+    "website": "https://www.llb.li/",
+    "logo": "catalog_sparkasse-li",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://llb.li/assets/llb/images/favicons/apple-touch-icon-180x180.png?v=7d30d5ec8ce740ae79c79e97940ccdc9",
+    "logoSha256": "a3ad17206caef7ff90df7daf6bdb9735e271d5ba977f7d9208f5fa2d119e025d"
+  },
+  {
+    "id": "mc-bank",
+    "name": "Monaco Banking Corporation",
+    "kind": "bank",
+    "countries": [
+      "MC"
+    ],
+    "sources": [
+      "https://www.monacobanking.com/"
+    ],
+    "website": "https://www.monacobanking.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "san-marino-bank",
+    "name": "Banca di San Marino",
+    "kind": "bank",
+    "countries": [
+      "SM"
+    ],
+    "sources": [
+      "https://www.bsm.sm/"
+    ],
+    "website": "https://www.bsm.sm/",
+    "logo": "catalog_san-marino-bank",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bsm.sm/wp-content/uploads/2025/08/cropped-favicon-bsm-32x32.png",
+    "logoSha256": "a6c7018b79fbebd1e8a2c18f87d5c59f5d3da95f3d61c4312de2c028598444eb"
+  },
+  {
+    "id": "banco-bisa",
+    "name": "Banco BISA",
+    "kind": "bank",
+    "countries": [
+      "BO"
+    ],
+    "sources": [
+      "https://www.bisa.com/"
+    ],
+    "website": "https://www.bisa.com/",
+    "logo": "catalog_banco-bisa",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bisa.com/assets/icon/favicon.ico",
+    "logoSha256": "b524a2aa49b8e52495fb681808871d9a60321537480751ad0d47b576abb58e6e"
+  },
+  {
+    "id": "bnb-bo",
+    "name": "Banco Nacional de Bolivia",
+    "kind": "bank",
+    "countries": [
+      "BO"
+    ],
+    "sources": [
+      "https://www.bnb.com.bo/"
+    ],
+    "website": "https://www.bnb.com.bo/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banco-continental",
+    "name": "Banco Continental",
+    "kind": "bank",
+    "countries": [
+      "PY"
+    ],
+    "sources": [
+      "https://www.bancontinental.com.py/"
+    ],
+    "website": "https://www.bancontinental.com.py/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "brou",
+    "name": "BROU",
+    "kind": "bank",
+    "countries": [
+      "UY"
+    ],
+    "sources": [
+      "https://www.brou.com.uy/"
+    ],
+    "website": "https://www.brou.com.uy/",
+    "logo": "catalog_brou",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.brou.com.uy/o/brouarea-theme/images/favicon.ico",
+    "logoSha256": "c3ba32c2e9a3a88dd53f303909248d73b2f40140eef0ac9b1df55f3643c84c59"
+  },
+  {
+    "id": "banesco",
+    "name": "Banesco",
+    "kind": "bank",
+    "countries": [
+      "VE"
+    ],
+    "sources": [
+      "https://www.banesco.com/"
+    ],
+    "website": "https://www.banesco.com/",
+    "logo": "catalog_banesco",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://banescoprod-2026.s3.amazonaws.com/wp-content/uploads/2024/06/cropped-favicon-banesco-00-54x54.png",
+    "logoSha256": "a15107c6a386f276ec57800b31d5da601903a5de29ce35726e29b4d6a3a22f3c"
+  },
+  {
+    "id": "mercantil",
+    "name": "Mercantil Banco",
+    "kind": "bank",
+    "countries": [
+      "VE"
+    ],
+    "sources": [
+      "https://www.mercantilbanco.com/"
+    ],
+    "website": "https://www.mercantilbanco.com/",
+    "logo": "catalog_mercantil",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.mercantilbanco.com/favicon.ico",
+    "logoSha256": "1f330f05d7de0b9c1ba3933390c9d82eb81288d2108ce04599d469ffcfba2bdd"
+  },
+  {
+    "id": "banpro",
+    "name": "Banpro",
+    "kind": "bank",
+    "countries": [
+      "NI"
+    ],
+    "sources": [
+      "https://www.banprogrupopromerica.com.ni/"
+    ],
+    "website": "https://www.banprogrupopromerica.com.ni/",
+    "logo": "catalog_banpro",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.banprogrupopromerica.com.ni/assets/img/favicon.png",
+    "logoSha256": "067739488d6fee3bc610ce4839d9b2f8c33340b6852770ef5281a0dc0b3bb34c"
+  },
+  {
+    "id": "banco-agricola",
+    "name": "Banco Agrícola",
+    "kind": "bank",
+    "countries": [
+      "SV"
+    ],
+    "sources": [
+      "https://www.bancoagricola.com/"
+    ],
+    "website": "https://www.bancoagricola.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "banco-atlantida",
+    "name": "Banco Atlántida",
+    "kind": "bank",
+    "countries": [
+      "HN"
+    ],
+    "sources": [
+      "https://www.bancatlan.hn/"
+    ],
+    "website": "https://www.bancatlan.hn/",
+    "logo": "catalog_banco-atlantida",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://cdn.prod.website-files.com/6928d334b7a7a6941baf0636/69a1ac2af3cbf0bfbfe27ec9_logo.png",
+    "logoSha256": "23ca0a6a98c8dca346164752a2fcefd1c1dc30e4b8dd96e36daf9283f667624b"
+  },
+  {
+    "id": "banco-nacional-cr",
+    "name": "Banco Nacional",
+    "kind": "bank",
+    "countries": [
+      "CR"
+    ],
+    "sources": [
+      "https://www.bncr.fi.cr/"
+    ],
+    "website": "https://www.bncr.fi.cr/",
+    "logo": "catalog_banco-nacional-cr",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://48395929.fs1.hubspotusercontent-na1.net/hubfs/48395929/logoBNCR.png",
+    "logoSha256": "f217e39f36ae88f9c1d1125edd118d2ddee21d01ace738dfaac6c45925b7fbc5"
+  },
+  {
+    "id": "banco-popular-do",
+    "name": "Banco Popular Dominicano",
+    "kind": "bank",
+    "countries": [
+      "DO"
+    ],
+    "sources": [
+      "https://www.popularenlinea.com/"
+    ],
+    "website": "https://www.popularenlinea.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "sogebank",
+    "name": "Sogebank",
+    "kind": "bank",
+    "countries": [
+      "HT"
+    ],
+    "sources": [
+      "https://www.sogebank.com/"
+    ],
+    "website": "https://www.sogebank.com/",
+    "logo": "catalog_sogebank",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.sogebank.com/wp-content/uploads/2021/12/fav.png",
+    "logoSha256": "405b34ab07e262d78eee5da21519116b2ec3b4e0372122f3c5473b907e12770b"
+  },
+  {
+    "id": "bnc-ht",
+    "name": "Banque Nationale de Crédit",
+    "kind": "bank",
+    "countries": [
+      "HT"
+    ],
+    "sources": [
+      "https://www.bnconline.com/"
+    ],
+    "website": "https://www.bnconline.com/",
+    "logo": "catalog_bnc-ht",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bnconline.com/bnc/wp-content/uploads/2021/03/cropped-logo_petit2-32x32.png",
+    "logoSha256": "c022bdcdb60857922fc6de508454c742a0c45f36ca0f6b33418d1844576b8a55"
+  },
+  {
+    "id": "republic-bank",
+    "name": "Republic Bank",
+    "kind": "bank",
+    "countries": [
+      "TT",
+      "GY",
+      "BB",
+      "GD",
+      "LC",
+      "VC",
+      "KN",
+      "SX",
+      "SR"
+    ],
+    "sources": [
+      "https://republicfinancialholdings.com/"
+    ],
+    "website": "https://republicfinancialholdings.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ncb-jm",
+    "name": "National Commercial Bank",
+    "kind": "bank",
+    "countries": [
+      "JM"
+    ],
+    "sources": [
+      "https://www.jncb.com/"
+    ],
+    "website": "https://www.jncb.com/",
+    "logo": "catalog_ncb-jm",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.jncb.com/wp-content/uploads/sites/2/2026/06/cropped-favicon.webp?w=32",
+    "logoSha256": "90871c71781e77f115d2f4e9cc9f2e790856fab69ab4588e9062ab46b57ff201"
+  },
+  {
+    "id": "belize-bank",
+    "name": "The Belize Bank",
+    "kind": "bank",
+    "countries": [
+      "BZ"
+    ],
+    "sources": [
+      "https://www.belizebank.com/"
+    ],
+    "website": "https://www.belizebank.com/",
+    "logo": "catalog_belize-bank",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://static.wixstatic.com/media/c0de4d_cb59fbad81cc4a3c93fa6dd49715e406%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/c0de4d_cb59fbad81cc4a3c93fa6dd49715e406%7Emv2.png",
+    "logoSha256": "ef137da13abc6899be81cf278d2d3489fc99defbace867e2fbe1fc1293101820"
+  },
+  {
+    "id": "butterfield",
+    "name": "Butterfield",
+    "kind": "bank",
+    "countries": [
+      "BM",
+      "KY",
+      "GG",
+      "JE"
+    ],
+    "sources": [
+      "https://www.butterfieldgroup.com/"
+    ],
+    "website": "https://www.butterfieldgroup.com/",
+    "logo": "catalog_butterfield",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.butterfieldgroup.com/sites/butterfield-corp/files/default_images/butterfield-favicon.jpg",
+    "logoSha256": "ef2f1fc62fe5744b65ec73a744e14b9f8ac4b293e8f762c95de6b5e09ed9ab78"
+  },
+  {
+    "id": "bank-guam",
+    "name": "Bank of Guam",
+    "kind": "bank",
+    "countries": [
+      "GU",
+      "MP",
+      "FM",
+      "MH",
+      "PW"
+    ],
+    "sources": [
+      "https://www.bankofguam.com/"
+    ],
+    "website": "https://www.bankofguam.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-hawaii",
+    "name": "Bank of Hawaii",
+    "kind": "bank",
+    "countries": [
+      "US",
+      "GU",
+      "AS"
+    ],
+    "sources": [
+      "https://www.boh.com/"
+    ],
+    "website": "https://www.boh.com/",
+    "logo": "catalog_bank-hawaii",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.boh.com/Static/assets/favicon/favicon.ico",
+    "logoSha256": "de2f50020a82500fa055e2c61a820964a79411dd09b1022f335e6fa96b870db7"
+  },
+  {
+    "id": "bank-kiribati",
+    "name": "ANZ Bank Kiribati",
+    "kind": "bank",
+    "countries": [
+      "KI"
+    ],
+    "sources": [
+      "https://www.anz.com/kiribati/en/personal/"
+    ],
+    "website": "https://www.anz.com/kiribati/en/personal/",
+    "logo": "catalog_bank-kiribati",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.anz.com/apps/settings/wcm/designs/commons/images/appicons/apple-touch-icon-57x57.png",
+    "logoSha256": "9046ba4058ce047aa280ba78dcbb5a1f9c10fdb026e7ad3b09e2141bbc0642b0"
+  },
+  {
+    "id": "bank-tuvalu",
+    "name": "National Bank of Tuvalu",
+    "kind": "bank",
+    "countries": [
+      "TV"
+    ],
+    "sources": [
+      "https://www.nbt.tv/"
+    ],
+    "website": "https://www.nbt.tv/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-tonga",
+    "name": "MBf Bank",
+    "kind": "bank",
+    "countries": [
+      "TO"
+    ],
+    "sources": [
+      "https://www.mbftonga.com/"
+    ],
+    "website": "https://www.mbftonga.com/",
+    "logo": null,
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-tahiti",
+    "name": "Banque de Tahiti",
+    "kind": "bank",
+    "countries": [
+      "PF"
+    ],
+    "sources": [
+      "https://www.banque-tahiti.pf/"
+    ],
+    "website": "https://www.banque-tahiti.pf/",
+    "logo": "catalog_bank-tahiti",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.banque-tahiti.pf/sites/default/files/favicons/favicon-96x96.png?tob6xq",
+    "logoSha256": "e95d78a76ff5372809dbdfe166f2607d1d983f918cb23372d94dc92ba99038d3"
+  },
+  {
+    "id": "bci-nc",
+    "name": "BCI",
+    "kind": "bank",
+    "countries": [
+      "NC"
+    ],
+    "sources": [
+      "https://www.bci.nc/"
+    ],
+    "website": "https://www.bci.nc/",
+    "logo": "catalog_bci-nc",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://www.bci.nc/templates/bci/favicon.ico",
+    "logoSha256": "1a7ceaa4b02bcdcc61b7139909d9781e2563beceea388ff9da4d15426ca365d6"
+  },
+  {
+    "id": "bank-cook",
+    "name": "Bank of the Cook Islands",
+    "kind": "bank",
+    "countries": [
+      "CK"
+    ],
+    "sources": [
+      "https://www.bci.co.ck/"
+    ],
+    "website": "https://www.bci.co.ck/",
+    "logo": "catalog_bank-cook",
+    "cataloguedAt": "2026-11-26",
+    "logoSource": "https://bci.co.ck/Client_Theme/imgs/favicon/apple-icon-57x57.png",
+    "logoSha256": "e46ce186fd40155b6e6d1ced634be77fc2d9eef414b9b796f8818c12951c0324"
+  },
+  {
+    "id": "paypal",
+    "name": "PayPal",
+    "kind": "wallet",
+    "countries": [
+      "AD",
+      "AE",
+      "AR",
+      "AT",
+      "AU",
+      "BE",
+      "BG",
+      "BH",
+      "BM",
+      "BR",
+      "BS",
+      "BW",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "CR",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "DO",
+      "EC",
+      "EE",
+      "ES",
+      "FI",
+      "FO",
+      "FR",
+      "GB",
+      "GE",
+      "GI",
+      "GL",
+      "GR",
+      "GT",
+      "HK",
+      "HN",
+      "HR",
+      "HU",
+      "ID",
+      "IE",
+      "IL",
+      "IN",
+      "IS",
+      "IT",
+      "JM",
+      "JO",
+      "JP",
+      "KE",
+      "KW",
+      "KY",
+      "KZ",
+      "LI",
+      "LS",
+      "LT",
+      "LU",
+      "LV",
+      "MA",
+      "MC",
+      "MD",
+      "MT",
+      "MU",
+      "MX",
+      "MY",
+      "MZ",
+      "NI",
+      "NL",
+      "NO",
+      "NZ",
+      "OM",
+      "PA",
+      "PE",
+      "PH",
+      "PL",
+      "PT",
+      "QA",
+      "RE",
+      "RO",
+      "RS",
+      "SA",
+      "SE",
+      "SG",
+      "SI",
+      "SK",
+      "SM",
+      "SN",
+      "SV",
+      "US",
+      "UY",
+      "VE",
+      "VN",
+      "ZA"
+    ],
+    "sources": [
+      "https://developer.paypal.com/payouts/supported-features"
+    ],
+    "website": "https://www.paypal.com/",
+    "logo": "catalog_paypal",
+    "cataloguedAt": "2026-11-26",
+    "notes": "Manual tracking of an existing account. Product features and residency restrictions vary by market.",
+    "logoSource": "https://www.paypalobjects.com/webstatic/icon/pp258.png",
+    "logoSha256": "b8cac855478a5ab08c25e17f5d2fdcab6d27a30a3a3917a9e3aed77ed696c6e4"
+  },
+  {
+    "id": "wise",
+    "name": "Wise",
+    "kind": "wallet",
+    "countries": [
+      "AD",
+      "AR",
+      "AT",
+      "AU",
+      "BE",
+      "BG",
+      "BH",
+      "BL",
+      "BR",
+      "BV",
+      "CA",
+      "CH",
+      "CL",
+      "CN",
+      "CO",
+      "CR",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GE",
+      "GF",
+      "GG",
+      "GI",
+      "GP",
+      "GR",
+      "GU",
+      "HR",
+      "HU",
+      "IE",
+      "IL",
+      "IM",
+      "IN",
+      "IS",
+      "IT",
+      "JE",
+      "JP",
+      "KR",
+      "KW",
+      "KY",
+      "LI",
+      "LT",
+      "LU",
+      "LV",
+      "MC",
+      "MF",
+      "MK",
+      "MO",
+      "MQ",
+      "MT",
+      "MY",
+      "NL",
+      "NO",
+      "NZ",
+      "PE",
+      "PH",
+      "PL",
+      "PM",
+      "PT",
+      "QA",
+      "RE",
+      "RO",
+      "SA",
+      "SE",
+      "SG",
+      "SI",
+      "SK",
+      "SX",
+      "TH",
+      "TW",
+      "US",
+      "UY",
+      "YT",
+      "ZA"
+    ],
+    "sources": [
+      "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise"
+    ],
+    "website": "https://wise.com/",
+    "logo": "catalog_wise",
+    "cataloguedAt": "2026-11-26",
+    "notes": "Manual tracking of an existing account. Product features and residency restrictions vary by market.",
+    "logoSource": "https://wise.com/public-resources/assets/icons/wise-personal/favicon.png",
+    "logoSha256": "e14449cc6b7ea48b58b0148f889f3864418c812107b8e89a626e5b2db6c0dae3"
+  },
+  {
+    "id": "acb-caribbean",
+    "name": "ACB Caribbean",
+    "kind": "bank",
+    "countries": [
+      "AG",
+      "GD"
+    ],
+    "website": "https://www.acbonline.com/",
+    "sources": [
+      "https://www.acbonline.com/",
+      "https://ag.acbonline.com/acb-caribbean/contact-us/"
+    ],
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "ncba-anguilla",
+    "name": "National Commercial Bank of Anguilla",
+    "kind": "bank",
+    "countries": [
+      "AI"
+    ],
+    "website": "https://web.ncbal.com/",
+    "sources": [
+      "https://web.ncbal.com/about-us/"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_ncba-anguilla",
+    "logoSource": "https://web.ncbal.com/wp-content/uploads/2023/11/NCBA_LOGO_NOBDR-150x150.png",
+    "logoSha256": "fff81e9ad0a87f28a5cfee4d107685350eaea9a829029eab63bc511525432386"
+  },
+  {
+    "id": "aruba-bank",
+    "name": "Aruba Bank",
+    "kind": "bank",
+    "countries": [
+      "AW"
+    ],
+    "website": "https://www.arubabank.com/",
+    "sources": [
+      "https://www.arubabank.com/en/About-Us/About-Us/About-Aruba-Bank"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_aruba-bank",
+    "logoSource": "https://www.arubabank.com/-/media/Project/Aruba-Bank/Aruba-Bank/Fav-AB.png",
+    "logoSha256": "71adc1994d3157a77bc3eb6d66d9bd49aecfb43741a956a526bca2f395abe0e1"
+  },
+  {
+    "id": "alandsbanken",
+    "name": "Ålandsbanken",
+    "kind": "bank",
+    "countries": [
+      "AX",
+      "FI",
+      "SE"
+    ],
+    "website": "https://www.alandsbanken.com/",
+    "sources": [
+      "https://www.alandsbanken.com/uploads/pdf/Alandsbanken-Base-Prospectus-26-September-2024.pdf"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_alandsbanken",
+    "logoSource": "https://www.alandsbanken.com/assets/webicons/favicon.ico",
+    "logoSha256": "b7ce41f62304ff3be5dcee7c78a7ba8340b49ed041c1d5ab48e001bfe1e4dc45"
+  },
+  {
+    "id": "banco-di-caribe",
+    "name": "Banco di Caribe",
+    "kind": "bank",
+    "countries": [
+      "BQ",
+      "CW",
+      "SX"
+    ],
+    "website": "https://www.bancodicaribe.com/",
+    "sources": [
+      "https://bdc-curacao.spin-cdn.com/media/2024/20240426_240109_bdc_termsconditions_onlinebanking_a4_eng_v1.pdf"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_banco-di-caribe",
+    "logoSource": "https://www.bancodicaribe.com/assets/frontend/bdc/images/favicon.ico",
+    "logoSha256": "816e71da0e91abf3a49cc16216406a64ac819ab5297cb64c2d3149f9673f9300"
+  },
+  {
+    "id": "bank-montserrat",
+    "name": "Bank of Montserrat",
+    "kind": "bank",
+    "countries": [
+      "MS"
+    ],
+    "website": "https://bankofmontserrat.ms/",
+    "sources": [
+      "https://bankofmontserrat.ms/"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_bank-montserrat",
+    "logoSource": "https://bankofmontserrat.ms/wp-content/uploads/2023/08/cropped-cropped-BOM-logo-2-32x32.png",
+    "logoSha256": "64fa940546a5a3360fab8fce975ceecb6d01fbde17ce001a39a219dc3dc7fa1f"
+  },
+  {
+    "id": "bank-st-helena",
+    "name": "Bank of St Helena",
+    "kind": "bank",
+    "countries": [
+      "SH"
+    ],
+    "website": "https://www.sainthelenabank.com/",
+    "sources": [
+      "https://www.sainthelenabank.com/about-us/opening-hours/"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_bank-st-helena",
+    "logoSource": "https://www.sainthelenabank.com/wp-content/uploads/cropped-Square-Colour-32x32.png",
+    "logoSha256": "96559f7b8a251d69e72e6bdb36e9eb8b1543c520b9f643f6405baf4c98850290"
+  },
+  {
+    "id": "banco-popular-pr",
+    "name": "Banco Popular de Puerto Rico",
+    "kind": "bank",
+    "countries": [
+      "PR",
+      "VI"
+    ],
+    "website": "https://www.popular.com/",
+    "sources": [
+      "https://resourcecenter.popular.com/en/help/services/branches-and-service-hours/branch-and-atm-service-hours-and-addresses/",
+      "https://www.popular.vi/contact-us/"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_banco-popular-pr",
+    "logoSource": "https://www.popular.com/assets/images/favicon.png",
+    "logoSha256": "e7c60ff65902df9d694601e04ec8a4bb560507dbd81c45d139b08cc51a653b87"
+  },
+  {
+    "id": "bnctl",
+    "name": "Banco Nacional de Comércio de Timor-Leste",
+    "kind": "bank",
+    "countries": [
+      "TL"
+    ],
+    "website": "https://bnctl.tl/",
+    "sources": [
+      "https://bnctl.tl/"
+    ],
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "halkbank-tm",
+    "name": "Halkbank Turkmenistan",
+    "kind": "bank",
+    "countries": [
+      "TM"
+    ],
+    "website": "https://halkbank.gov.tm/",
+    "sources": [
+      "https://halkbank.gov.tm/en/branches"
+    ],
+    "cataloguedAt": "2026-11-26",
+    "logo": "catalog_halkbank-tm",
+    "logoSource": "https://halkbank.gov.tm/img/favicon-32x32.png",
+    "logoSha256": "56723aedddd8b0a69ead62681feac93588d9d6de6556d77bfb10a73e6b3e56a5"
+  },
+  {
+    "id": "tadhamon-bank",
+    "name": "Tadhamon Bank",
+    "kind": "bank",
+    "countries": [
+      "YE"
+    ],
+    "website": "https://www.tadhamonbank.com/",
+    "sources": [
+      "https://www.tadhamonbank.com/en/",
+      "https://centralbank.gov.ye/Home/Detail/1260-13120/Commercial%20Banks"
+    ],
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bank-melli",
+    "name": "Bank Melli Iran",
+    "kind": "bank",
+    "countries": [
+      "IR"
+    ],
+    "website": "https://www.bmi.ir/",
+    "sources": [
+      "https://www.bankmelli.de/en/bmi-international/"
+    ],
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "bwf",
+    "name": "Banque de Wallis-et-Futuna",
+    "kind": "bank",
+    "countries": [
+      "WF"
+    ],
+    "website": "https://www.wallis-et-futuna.gouv.fr/Actualites/Presentation-de-Wallis-et-Futuna/Vie-pratique",
+    "sources": [
+      "https://www.wallis-et-futuna.gouv.fr/Actualites/Presentation-de-Wallis-et-Futuna/Vie-pratique"
+    ],
+    "cataloguedAt": "2026-11-26"
+  },
+  {
+    "id": "crypto",
+    "name": "Crypto (USDT/USDC)",
+    "kind": "crypto",
+    "global": true,
+    "assetCodes": [
+      "USDT",
+      "USDC"
+    ],
+    "countries": [],
+    "website": "https://tether.to/en/projects/usdt/",
+    "sources": [
+      "https://tether.to/en/projects/usdt/",
+      "https://www.circle.com/usdc"
+    ],
+    "cataloguedAt": "2026-11-28"
+  }
+]

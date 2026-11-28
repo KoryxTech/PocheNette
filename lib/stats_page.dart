@@ -12,8 +12,10 @@ class StatsPage extends StatelessWidget {
     required this.operations,
     required this.money,
     required this.categories,
+    this.conversionAvailable = true,
   });
 
+  final bool conversionAvailable;
   final List<RowData> operations;
   final String Function(int) money;
   final List<String> categories;
@@ -21,6 +23,19 @@ class StatsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    if (!conversionAvailable) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.t('Statistiques'))),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            l10n.t(
+              'Renseigne les taux manquants dans les réglages pour afficher les statistiques.',
+            ),
+          ),
+        ),
+      );
+    }
     final now = DateTime.now();
     final monthStart = DateTime(now.year, now.month);
     final monthOps = operations
@@ -37,7 +52,11 @@ class StatsPage extends StatelessWidget {
       } else if (delta < 0) {
         expense += -delta;
         final label = op['label'] as String? ?? 'Autre';
-        byCategory.update(label, (value) => value - delta, ifAbsent: () => -delta);
+        byCategory.update(
+          label,
+          (value) => value - delta,
+          ifAbsent: () => -delta,
+        );
       }
     }
     final maxCategory = byCategory.values.fold<int>(
@@ -53,9 +72,10 @@ class StatsPage extends StatelessWidget {
           SummaryPanel(
             label: l10n.t('Ce mois-ci'),
             amount: money(income - expense),
-            footer: l10n.isEnglish
-                ? 'In ${money(income)} · Out ${money(expense)}'
-                : 'Entrées ${money(income)} · Sorties ${money(expense)}',
+            footer: l10n.format('Entrées {income} · Sorties {expense}', {
+              'income': money(income),
+              'expense': money(expense),
+            }),
           ),
           Text(
             l10n.t('Répartition des dépenses'),
@@ -81,8 +101,7 @@ class StatsPage extends StatelessWidget {
                       children: [
                         IconPlate(
                           categoryIcon(entry.key),
-                          color:
-                              categoryColors[index % categoryColors.length],
+                          color: categoryColors[index % categoryColors.length],
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -101,9 +120,7 @@ class StatsPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     PocheProgress(
-                      value: maxCategory == 0
-                          ? 0
-                          : entry.value / maxCategory,
+                      value: maxCategory == 0 ? 0 : entry.value / maxCategory,
                       color: categoryColors[index % categoryColors.length],
                     ),
                   ],
@@ -122,7 +139,11 @@ class StatsPage extends StatelessWidget {
             children: [
               for (final category in categories)
                 Chip(
-                  avatar: Icon(categoryIcon(category), size: 16, color: emerald),
+                  avatar: Icon(
+                    categoryIcon(category),
+                    size: 16,
+                    color: emerald,
+                  ),
                   label: Text(l10n.t(category)),
                 ),
             ],

@@ -1,3 +1,4 @@
+import '../../../l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -6,10 +7,7 @@ import '../data/transfer_host.dart';
 import '../domain/transfer_bundle.dart';
 
 class TransferExportPage extends StatefulWidget {
-  const TransferExportPage({
-    super.key,
-    required this.buildBundle,
-  });
+  const TransferExportPage({super.key, required this.buildBundle});
 
   final Future<TransferBundle> Function() buildBundle;
 
@@ -69,24 +67,28 @@ class _TransferExportPageState extends State<TransferExportPage> {
     final offer = _offer;
     return Scaffold(
       backgroundColor: canvas,
-      appBar: AppBar(title: const Text('Envoyer les données')),
+      appBar: AppBar(title: Text(context.l10n.t('Envoyer les données'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
-          const Text(
-            'Sur le nouveau téléphone, ouvre PocheNette → Réglages → '
-            'Recevoir un transfert, puis scanne ce QR.',
+          Text(
+            context.l10n.t(
+              'Sur le nouveau téléphone, ouvre PocheNette → Réglages → '
+              'Recevoir un transfert, puis scanne ce QR.',
+            ),
             style: TextStyle(color: muted, height: 1.4),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Les deux appareils doivent être sur le même Wi‑Fi '
-            '(ou hotspot). Android ↔ iOS supporté.',
+          Text(
+            context.l10n.t(
+              'Les deux appareils doivent être sur le même Wi‑Fi '
+              '(ou hotspot). Android ↔ iOS supporté.',
+            ),
             style: TextStyle(color: muted, height: 1.4, fontSize: 13),
           ),
           const SizedBox(height: 24),
           if (_busy)
-            const Center(
+            Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
                 child: CircularProgressIndicator(),
@@ -97,7 +99,10 @@ class _TransferExportPageState extends State<TransferExportPage> {
             const SizedBox(height: 12),
             Text(_error!, style: const TextStyle(color: rose, height: 1.4)),
             const SizedBox(height: 16),
-            FilledButton(onPressed: _start, child: const Text('Réessayer')),
+            FilledButton(
+              onPressed: _start,
+              child: Text(context.l10n.t('Réessayer')),
+            ),
           ] else if (offer != null) ...[
             Center(
               child: Container(
@@ -130,14 +135,17 @@ class _TransferExportPageState extends State<TransferExportPage> {
                   color: _done ? mint : emerald,
                 ),
                 title: Text(
-                  _done ? 'Transfert terminé' : 'En attente du scan…',
+                  context.l10n.t(
+                    _done ? 'Transfert terminé' : 'En attente du scan…',
+                  ),
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 subtitle: Text(
                   _done
-                      ? 'Tu peux fermer cet écran. Garde l’ancien téléphone '
-                          'allumé jusqu’à confirmation sur le nouveau.'
-                      : 'Session locale · ${offer.host}:${offer.port}',
+                      ? context.l10n.t(
+                          'Tu peux fermer cet écran. Garde l’ancien téléphone allumé jusqu’à confirmation sur le nouveau.',
+                        )
+                      : '${context.l10n.t('Session locale')} · ${offer.host}:${offer.port}',
                 ),
               ),
             ),
@@ -146,7 +154,7 @@ class _TransferExportPageState extends State<TransferExportPage> {
                 padding: const EdgeInsets.only(top: 12),
                 child: FilledButton(
                   onPressed: () => Navigator.pop(context, true),
-                  child: const Text('Terminer'),
+                  child: Text(context.l10n.t('Terminer')),
                 ),
               ),
           ],

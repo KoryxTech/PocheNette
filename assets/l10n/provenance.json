@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-11-26",
+  "status": "Initial machine translations with reviewed core financial terminology; full native-speaker review pending.",
+  "models": [
+    {
+      "language": "es",
+      "sourceLanguage": "en",
+      "engine": "Argos Translate / CTranslate2",
+      "model": "https://argos-net.com/v1/translate-en_es-1_0.argosmodel",
+      "sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4"
+    },
+    {
+      "language": "pt",
+      "sourceLanguage": "en",
+      "engine": "Argos Translate / CTranslate2",
+      "model": "https://argos-net.com/v1/translate-en_pt-1_9.argosmodel",
+      "sha256": "0c5350a2fa5b923de1346edc0d42e08e38bab2e33cede3a0b9a48eb4281ad8a9"
+    },
+    {
+      "language": "ar",
+      "sourceLanguage": "en",
+      "engine": "Argos Translate / CTranslate2",
+      "model": "https://argos-net.com/v1/translate-en_ar-1_0.argosmodel",
+      "sha256": "e2a6e84337f7ebbb55f9dc61dcba3a861c0d786ae5a46fa198fd8d6473f5c775"
+    },
+    {
+      "language": "sw",
+      "sourceLanguage": "en",
+      "engine": "Argos Translate / CTranslate2",
+      "model": "https://argos-net.com/v1/translate-en_sw-1_11.argosmodel",
+      "sha256": "994bf9e19f00dd1566ad59e95879a7ea24de19f7b4fc89ab0dcce860580353f2"
+    }
+  ]
+}

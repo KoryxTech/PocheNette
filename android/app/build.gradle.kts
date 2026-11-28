@@ -1,4 +1,6 @@
 import java.util.Properties
+import java.security.KeyStore
+import java.security.MessageDigest
 
 plugins {
     id("com.android.application")
@@ -54,6 +56,8 @@ android {
 }
 
 dependencies {
+    implementation("androidx.work:work-runtime-ktx:2.11.2")
+    implementation("com.google.android.gms:play-services-auth:21.6.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
@@ -66,3 +70,20 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Refuse a release signed with the debug key or an unrelated upload certificate.
+val verifyPochenetteReleaseKey by tasks.registering {
+    doLast {
+        check(releaseSigningFile.isFile) { "Missing android/key.properties for the PocheNette release." }
+        val file = rootProject.file(releaseSigning.getProperty("storeFile"))
+        val store = KeyStore.getInstance(file, releaseSigning.getProperty("storePassword").toCharArray())
+        val certificate = store.getCertificate(releaseSigning.getProperty("keyAlias"))
+            ?: error("PocheNette upload certificate not found.")
+        val fingerprint = MessageDigest.getInstance("SHA-1").digest(certificate.encoded)
+            .joinToString(":") { "%02X".format(it.toInt() and 255) }
+        check(fingerprint == "6C:A3:F7:2C:F0:55:E8:6F:0F:2F:FC:33:44:A2:7D:94:DE:C9:C8:DC") {
+            "Wrong PocheNette upload certificate: $fingerprint"
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyPochenetteReleaseKey) }

@@ -12,6 +12,10 @@
 	<array>
 		<string>fr</string>
 		<string>en</string>
+		<string>es</string>
+		<string>pt</string>
+		<string>ar</string>
+		<string>sw</string>
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>PocheNette uses Face ID to unlock the app.</string>
@@ -24,6 +28,15 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.865283005426-sjdiiin48g3bp3rjdnitplig653g519b</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -81,6 +94,14 @@
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>processing</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>net.koryx.pochenette.backup</string>
 	</array>
 </dict>
 </plist>

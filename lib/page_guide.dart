@@ -33,7 +33,7 @@ List<({String title, List<(String, String)> steps})> pageGuides(L10n l10n) => [
       (
         l10n.t('Ajoute un portefeuille'),
         l10n.t(
-          'Choisis le type de portefeuille. Pour un compte bancaire, sélectionne ta banque, puis saisis le solde actuel en FCFA.',
+          'Choisis le type de portefeuille et ton établissement, puis saisis le solde dans la devise de ton budget.',
         ),
       ),
       (
@@ -45,7 +45,7 @@ List<({String title, List<(String, String)> steps})> pageGuides(L10n l10n) => [
       (
         l10n.t('Actualise avec les reçus'),
         l10n.t(
-          'Active la lecture des SMS dans Réglages pour mettre à jour tes soldes Mobile Money à partir des nouveaux reçus reconnus.',
+          'Au Cameroun, en XAF sur Android, active les reçus Orange Money et MTN MoMo dans Réglages. Pour les autres services, saisis tes opérations.',
         ),
       ),
     ],
@@ -108,7 +108,7 @@ List<({String title, List<(String, String)> steps})> pageGuides(L10n l10n) => [
       (
         l10n.t('Autorise les SMS'),
         l10n.t(
-          'Active la lecture et accepte la demande Android. PocheNette lit les nouveaux reçus des portefeuilles Mobile Money déjà créés.',
+          'La lecture des reçus Orange Money et MTN MoMo est disponible au Cameroun, en XAF sur Android. Elle se configure dans Réglages.',
         ),
       ),
       (

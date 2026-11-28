@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pochenette/main.dart';
+import 'package:pochenette/features/region/world_catalog.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() async => WorldCatalog.instance.load());
   testWidgets('Les cinq onglets ouvrent chacun leur guide', (tester) async {
     const channel = MethodChannel('pochenette/local');
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(

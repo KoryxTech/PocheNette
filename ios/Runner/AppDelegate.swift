@@ -4,18 +4,22 @@ import UIKit
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private let stateDefaults = UserDefaults.standard
-  private let secureDefaults = UserDefaults(suiteName: "pochenette_secure") ?? .standard
+  private let vault = SecureVault()
+  private let backupBridge = BackupBridge()
 
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    BackupFiles.shared.registerBackgroundTask()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
+    let backupChannel = FlutterMethodChannel(name: "pochenette/backup", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    backupChannel.setMethodCallHandler { [backupBridge] call, result in backupBridge.handle(call, result: result) }
     let channel = FlutterMethodChannel(
       name: "pochenette/local",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
@@ -27,6 +31,8 @@ import UIKit
         return
       }
       switch call.method {
+      case "appInfo":
+        result(["version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "", "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""])
       case "load":
         result(self.stateDefaults.string(forKey: "state"))
       case "save":
@@ -37,26 +43,11 @@ import UIKit
         self.stateDefaults.set(payload, forKey: "state")
         result(nil)
       case "secureGet":
-        guard let key = call.arguments as? String else {
-          result(FlutterError(code: "SECURE", message: "Missing key", details: nil))
-          return
-        }
-        result(self.secureDefaults.string(forKey: key))
+        guard let key = call.arguments as? String else { result(FlutterError(code: "SECURE", message: "Missing key", details: nil)); return }
+        do { result(try self.vault.read(key)) } catch { result(FlutterError(code: "SECURE", message: "Secure storage unavailable", details: nil)) }
       case "secureSet":
-        guard
-          let args = call.arguments as? [String: Any?],
-          let key = args["key"] as? String,
-          !key.isEmpty
-        else {
-          result(FlutterError(code: "SECURE", message: "Missing key", details: nil))
-          return
-        }
-        if let value = args["value"] as? String {
-          self.secureDefaults.set(value, forKey: key)
-        } else {
-          self.secureDefaults.removeObject(forKey: key)
-        }
-        result(true)
+        guard let args = call.arguments as? [String: Any], let key = args["key"] as? String else { result(FlutterError(code: "SECURE", message: "Missing key", details: nil)); return }
+        do { try self.vault.write(key, args["value"] as? String); result(nil) } catch { result(FlutterError(code: "SECURE", message: "Secure storage unavailable", details: nil)) }
       case "dialUssd":
         guard let code = call.arguments as? String else {
           result(FlutterError(code: "DIAL", message: "Missing code", details: nil))

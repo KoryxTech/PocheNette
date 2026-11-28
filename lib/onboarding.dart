@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'design.dart';
 import 'l10n/l10n.dart';
 
-List<({IconData icon, String title, String body})> onboardingPages(L10n l10n) => [
+List<({IconData icon, String title, String body})> onboardingPages(
+  L10n l10n,
+) => [
   (
     icon: Icons.account_balance_wallet_outlined,
     title: l10n.t('Tes poches, en un coup d’œil'),
     body: l10n.t(
-      'Centralise Orange Money, MTN MoMo, Wave, espèces et banques. Suis ton solde total en FCFA sans quitter ton téléphone.',
+      'Retrouve tes espèces, comptes bancaires et services de paiement dans un budget adapté à ton pays.',
     ),
   ),
   (

@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
 import 'alerts.dart';
 import 'calendar_page.dart';
@@ -18,7 +20,13 @@ import 'security.dart';
 import 'stats_page.dart';
 import 'features/about/presentation/about_page.dart';
 import 'features/debts/domain/debt_constants.dart';
-import 'features/demo/demo_seed.dart';
+import 'features/region/world_catalog.dart';
+import 'features/currency/exchange_rates.dart';
+import 'features/currency/crypto_wallets.dart';
+import 'features/backup/personal_backup.dart';
+import 'features/backup/backup_page.dart';
+import 'features/backup/backup_codec.dart';
+import 'features/region/region_setup.dart';
 import 'features/splash/presentation/splash_view.dart';
 import 'core/config/brand_constants.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -28,6 +36,16 @@ import 'features/transfer/presentation/transfer_import_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString(
+      'assets/catalog/licenses/unicode.txt',
+    );
+    yield LicenseEntryWithLineBreaks(['Unicode CLDR'], text);
+    yield const LicenseEntryWithLineBreaks(
+      ['PocheNette financial catalog'],
+      'Provider names and logos identify third-party services and remain the property of their respective owners. Official source URLs and downloaded icon origins are recorded in assets/catalog/providers.json. Country and currency data derives from Unicode CLDR.',
+    );
+  });
   runApp(const PocheNette());
 }
 
@@ -77,14 +95,6 @@ class PocheNetteState extends State<PocheNette> {
   );
 }
 
-String money(int value) {
-  final grouped = value.abs().toString().replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'),
-    (_) => ' ',
-  );
-  return '${value < 0 ? '−' : ''}$grouped FCFA';
-}
-
 int asInt(dynamic value) {
   if (value is int) return value;
   if (value is num) return value.toInt();
@@ -101,15 +111,8 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   static const channel = MethodChannel('pochenette/local');
-  static const providers = [
-    'Orange Money',
-    'MTN MoMo',
-    'Wave',
-    'Espèces',
-    'Banque',
-  ];
-
   late final AppLock lock = AppLock(channel);
+  late final PersonalBackup personalBackup = PersonalBackup(lock);
   int tab = 0;
   bool ready = false;
   bool showSplash = true;
@@ -126,6 +129,66 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   bool thresholdEnabled = false;
   bool alertsEnabled = true;
   String? localeCode;
+  String countryCode = 'CM';
+  String currencyCode = 'XAF';
+  bool regionConfigured = false;
+  final world = WorldCatalog.instance;
+
+  CurrencyProfile get currency => world.currency(currencyCode);
+  String get numberLocale =>
+      localeCode ?? Localizations.localeOf(context).languageCode;
+  ExchangeRates rates = ExchangeRates('XAF');
+  bool loadingRates = false;
+  Timer? backupHealthTimer;
+  String rowCurrency(RowData row) =>
+      row['currencyCode'] as String? ?? currencyCode;
+  String walletCurrency(String name) =>
+      rowCurrency(wallets.firstWhere((wallet) => walletName(wallet) == name));
+  int baseValue(int value, String code) =>
+      rates.convert(value, code, currencyCode) ?? 0;
+  int baseDelta(RowData op) {
+    final recorded = op['reportingDelta'];
+    if (recorded is int && op['reportingCurrencyCode'] == currencyCode) {
+      return recorded;
+    }
+    return baseValue(asInt(op['delta']), rowCurrency(op));
+  }
+
+  Set<String> get missingCurrencies =>
+      {...wallets, ...operations, ...charges, ...debts, ...goals}
+          .map(rowCurrency)
+          .where((code) => rates.between(code, currencyCode) == null)
+          .toSet();
+  String money(int amount, {String? code}) {
+    if (code == null && missingCurrencies.isNotEmpty) return '— $currencyCode';
+    return world.currency(code ?? currencyCode).format(amount, numberLocale);
+  }
+
+  List<RowData> reportingOperations() =>
+      operations.map((op) => {...op, 'delta': baseDelta(op)}).toList();
+  bool get hasFinancialData =>
+      wallets.isNotEmpty ||
+      operations.isNotEmpty ||
+      charges.isNotEmpty ||
+      debts.isNotEmpty ||
+      goals.isNotEmpty;
+  bool get hasCryptoData => [
+    ...wallets,
+    ...operations,
+    ...charges,
+    ...debts,
+    ...goals,
+  ].any((row) => world.currency(rowCurrency(row)).isCrypto);
+
+  bool get smsSupported => countryCode == 'CM';
+  List<String> get providers => [
+    ...world
+        .providersFor(countryCode, banks: false)
+        .map((provider) => provider.name),
+    'Espèces',
+    'Banque',
+    'Autre portefeuille',
+  ];
   int since = 0;
   int thresholdAmount = 10000;
   List<RowData> wallets = [];
@@ -141,6 +204,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    personalBackup.health.addListener(onBackupHealthChanged);
     channel.setMethodCallHandler((call) async {
       if (call.method == 'inboxChanged') await sync();
     });
@@ -155,11 +219,17 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     if (remaining > Duration.zero) {
       await Future<void>.delayed(remaining);
     }
-    if (mounted) setState(() => showSplash = false);
+    if (mounted) {
+      setState(() => showSplash = false);
+      unawaited(refreshCryptoIfNeeded());
+    }
   }
 
   @override
   void dispose() {
+    backupHealthTimer?.cancel();
+    personalBackup.health.removeListener(onBackupHealthChanged);
+    personalBackup.dispose();
     WidgetsBinding.instance.removeObserver(this);
     channel.setMethodCallHandler(null);
     super.dispose();
@@ -167,19 +237,57 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused &&
-        lockEnabled &&
-        !suppressAutoLock) {
+    if (state == AppLifecycleState.paused && lockEnabled && !suppressAutoLock) {
       setState(() => unlocked = false);
     }
-    if (state == AppLifecycleState.resumed) sync();
+    if (state == AppLifecycleState.resumed) {
+      sync();
+      unawaited(refreshCryptoIfNeeded());
+      unawaited(
+        personalBackup.status().catchError((Object _) => <String, dynamic>{}),
+      );
+      unawaited(personalBackup.retryPending().catchError((Object _) {}));
+    } else if (state == AppLifecycleState.paused) {
+      backupHealthTimer?.cancel();
+      backupHealthTimer = null;
+    }
+  }
+
+  void onBackupHealthChanged() {
+    if (!mounted) return;
+    setState(() {});
+    final polling =
+        personalBackup.health.value['automatic'] == true &&
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.paused;
+    if (polling && backupHealthTimer == null) {
+      backupHealthTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+        unawaited(
+          personalBackup.status().catchError((Object _) => <String, dynamic>{}),
+        );
+      });
+    } else if (!polling) {
+      backupHealthTimer?.cancel();
+      backupHealthTimer = null;
+    }
   }
 
   Future<void> load() async {
     try {
+      if (world.countries.isEmpty) await world.load();
       final raw = await channel.invokeMethod<String>('load');
       if (!mounted) return;
       if (raw != null) restore(jsonDecode(raw) as RowData);
+      if (raw == null) {
+        final deviceCountry =
+            WidgetsBinding.instance.platformDispatcher.locale.countryCode;
+        if (deviceCountry != null &&
+            world.countries.any((country) => country.code == deviceCountry)) {
+          countryCode = deviceCountry;
+          currencyCode =
+              world.country(countryCode).currencies.firstOrNull ?? 'USD';
+          thresholdAmount = 10000 * currency.scale;
+        }
+      }
       lockEnabled = await lock.lockEnabled;
       biometricEnabled = await lock.biometricEnabled;
       final pinHash = await lock.pinHash;
@@ -196,41 +304,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         ready = true;
         unlocked = !lockEnabled;
       });
+      unawaited(personalBackup.stage(snapshot()).catchError((Object _) {}));
       await setupNotifications();
       await sync();
       await refreshAlerts();
-    } on PlatformException {
+    } catch (_) {
       if (mounted) setState(() => loadFailed = true);
     }
-  }
-
-  Future<void> loadDemoData({bool confirm = true}) async {
-    if (confirm) {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(tr('Charger le jeu de démo')),
-          content: Text(
-            tr(
-              'Cela remplace portefeuilles, opérations, charges, dettes et épargne par un exemple complet.',
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(tr('Annuler')),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(tr('Charger')),
-            ),
-          ],
-        ),
-      );
-      if (ok != true || !mounted) return;
-    }
-    await change(() => restore(buildDemoSeed()));
-    message(tr('Jeu de démo chargé.'));
   }
 
   List<RowData> rows(dynamic source) => (source as List)
@@ -254,6 +334,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     'thresholdAmount': thresholdAmount,
     'alertsEnabled': alertsEnabled,
     'localeCode': localeCode,
+    'countryCode': countryCode,
+    'currencyCode': currencyCode,
+    'regionConfigured': regionConfigured,
+    'schemaVersion': hasCryptoData ? 4 : 3,
+    'exchangeRates': rates.toJson(),
   };
 
   void restore(RowData data) {
@@ -281,6 +366,36 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     thresholdAmount = asInt(data['thresholdAmount'] ?? 10000);
     alertsEnabled = data['alertsEnabled'] as bool? ?? true;
     localeCode = data['localeCode'] as String?;
+    countryCode = data['countryCode'] as String? ?? 'CM';
+    currencyCode = data['currencyCode'] as String? ?? 'XAF';
+    regionConfigured = data['regionConfigured'] as bool? ?? onboardingDone;
+    rates = ExchangeRates.fromJson(
+      data['exchangeRates'] == null
+          ? null
+          : Map<String, dynamic>.from(data['exchangeRates'] as Map),
+      currencyCode,
+    );
+    for (final row in [...charges, ...debts, ...goals]) {
+      row['currencyCode'] ??= currencyCode;
+    }
+    for (final op in operations) {
+      op['delta'] ??= 0;
+      final wallet = wallets
+          .where((wallet) => wallet['id'] == op['wallet'])
+          .firstOrNull;
+      op['currencyCode'] ??= wallet?['currencyCode'] ?? currencyCode;
+    }
+    for (final wallet in wallets) {
+      wallet['countryCode'] ??= countryCode;
+      wallet['currencyCode'] ??= currencyCode;
+      wallet['providerId'] ??= world
+          .providerNamed(
+            walletName(wallet),
+            countryCode: wallet['countryCode'] as String,
+          )
+          ?.id;
+    }
+    normalizeCryptoWallets(wallets, charges);
   }
 
   RowData normalizeGoal(RowData goal) {
@@ -293,6 +408,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 (payment) => <String, dynamic>{
                   'amount': asInt(payment['amount']),
                   'at': asInt(payment['at']),
+                  if (payment['walletAmount'] != null)
+                    'walletAmount': asInt(payment['walletAmount']),
+                  if (payment['currencyCode'] is String)
+                    'currencyCode': payment['currencyCode'],
                   if (payment['wallet'] is String) 'wallet': payment['wallet'],
                   if (payment['walletName'] is String)
                     'walletName': payment['walletName'],
@@ -322,7 +441,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     restore(bundle.state);
     onboardingDone = true;
     final pinHash = bundle.secure['pinHash'];
-    final lockOn = bundle.secure['lockEnabled'] == '1' &&
+    final lockOn =
+        bundle.secure['lockEnabled'] == '1' &&
         pinHash != null &&
         pinHash.isNotEmpty;
     if (lockOn) {
@@ -344,6 +464,71 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       PocheNette.of(context)?.setLocale(Locale(localeCode!));
     }
     await refreshAlerts();
+  }
+
+  Future<void> openPersonalBackup() async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BackupPage(
+          backup: personalBackup,
+          snapshot: snapshot,
+          restore: restorePersonalBackup,
+        ),
+      ),
+    );
+  }
+
+  Future<void> restorePersonalBackup(RowData incoming) async {
+    if (saving) throw StateError('Une modification est en cours.');
+    BackupCodec.validate(incoming);
+    final codes = world.currencies.map((item) => item.code).toSet();
+    final countries = world.countries.map((item) => item.code).toSet();
+    if (!codes.contains(incoming['currencyCode'] ?? 'XAF') ||
+        !countries.contains(incoming['countryCode'] ?? 'CM')) {
+      throw const FormatException('Pays ou devise non pris en charge');
+    }
+    for (final key in ['wallets', 'operations', 'charges', 'debts', 'goals']) {
+      for (final row in incoming[key] as List? ?? const []) {
+        if (row['currencyCode'] != null &&
+            !world.supportedCurrencies.any(
+              (item) => item.code == row['currencyCode'],
+            )) {
+          throw const FormatException('Devise non prise en charge');
+        }
+      }
+    }
+    ExchangeRates.fromJson(
+      incoming['exchangeRates'] == null
+          ? null
+          : Map<String, dynamic>.from(incoming['exchangeRates'] as Map),
+      incoming['currencyCode'] as String? ?? 'XAF',
+    );
+
+    final previous = jsonDecode(jsonEncode(snapshot())) as RowData;
+    setState(() => saving = true);
+    try {
+      restore(incoming);
+      onboardingDone = true;
+      regionConfigured = true;
+      await channel.invokeMethod<void>('save', jsonEncode(snapshot()));
+      if (mounted) {
+        PocheNette.of(
+          context,
+        )?.setLocale(localeCode == null ? null : Locale(localeCode!));
+        setState(() {});
+      }
+      try {
+        await personalBackup.stage(snapshot());
+      } catch (_) {
+        /* Local data is already committed. */
+      }
+    } catch (_) {
+      restore(previous);
+      rethrow;
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
   }
 
   Future<void> openTransferExport() async {
@@ -373,7 +558,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   Future<void> refreshAlerts() async {
     if (!alertsEnabled || !ready) return;
     if (thresholdEnabled && total < thresholdAmount) {
-      await notifyThreshold(thresholdAmount, l10n: l10n);
+      await notifyThreshold(thresholdAmount, l10n: l10n, formatMoney: money);
     }
     final today = DateTime.now();
     for (final charge in charges) {
@@ -385,6 +570,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           charge['name'] as String,
           charge['amount'] as int,
           l10n: l10n,
+          formatMoney: (amount) => money(amount, code: rowCurrency(charge)),
         );
       }
     }
@@ -399,6 +585,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           amount: debtAmount(debt),
           isReceivable: isCreance(debt),
           l10n: l10n,
+          formatMoney: (amount) => money(amount, code: rowCurrency(debt)),
         );
       }
     }
@@ -413,6 +600,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     });
     try {
       await channel.invokeMethod<void>('save', jsonEncode(snapshot()));
+      unawaited(personalBackup.stage(snapshot()).catchError((Object _) {}));
     } on PlatformException {
       if (mounted) {
         setState(() => restore(jsonDecode(previous) as RowData));
@@ -428,15 +616,192 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }
 
   L10n get l10n => L10n.of(context);
-  String tr(String source) => l10n.t(source);
+  String tr(String source) => l10n.t(source).replaceAll('FCFA', currency.label);
   bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
   void message(String text) {
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr(text))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(tr(text))));
     }
+  }
+
+  Future<void> configureRegion(
+    String country,
+    String code,
+    String language,
+  ) async {
+    if (saving) return;
+    final previous = snapshot();
+    setState(() => saving = true);
+    try {
+      countryCode = country;
+      currencyCode = code;
+      rates = ExchangeRates(code);
+      localeCode = language;
+      thresholdAmount = 10000 * currency.scale;
+      regionConfigured = true;
+      await channel.invokeMethod<void>('save', jsonEncode(snapshot()));
+      if (!mounted) return;
+      PocheNette.of(context)?.setLocale(Locale(language));
+    } catch (_) {
+      restore(previous);
+      rethrow;
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  Future<void> changeCountry() async {
+    final selected = await chooseCountry(context, countryCode);
+    if (selected == null || !mounted) return;
+    await change(() {
+      countryCode = selected.code;
+      if (!hasFinancialData) {
+        currencyCode = selected.currencies.firstOrNull ?? 'USD';
+        rates = ExchangeRates(currencyCode);
+        thresholdAmount = 10000 * currency.scale;
+      }
+      if (!smsSupported) enabled = false;
+    });
+  }
+
+  Future<bool> ensureRate(String code) async {
+    if (rates.between(code, currencyCode) != null) return true;
+    await refreshRates(includeCrypto: world.currency(code).isCrypto);
+    if (!mounted) return false;
+    if (rates.between(code, currencyCode) != null) return true;
+    return editRate(code);
+  }
+
+  Future<void> refreshCryptoIfNeeded() async {
+    if (!ready || !hasCryptoData) return;
+    final tokens = [
+      ...wallets,
+      ...operations,
+    ].map(rowCurrency).where((code) => world.currency(code).isCrypto).toSet();
+    final stale = tokens.any((code) {
+      if (rates.sources[code] == 'manual') return false;
+      final date = DateTime.tryParse(rates.dates[code] ?? '');
+      return date == null ||
+          DateTime.now().toUtc().difference(date) > const Duration(minutes: 15);
+    });
+    if (stale) await refreshRates(includeCrypto: true);
+  }
+
+  Future<void> refreshRates({bool includeCrypto = false}) async {
+    if (loadingRates || saving) return;
+    setState(() => loadingRates = true);
+    try {
+      final next = ExchangeRates.fromJson(rates.toJson(), currencyCode);
+      var updated = false;
+      var failed = false;
+      try {
+        await next.refresh();
+        updated = true;
+      } catch (_) {
+        failed = true;
+      }
+      if (includeCrypto || hasCryptoData) {
+        try {
+          await next.refreshCrypto();
+          updated = true;
+        } catch (_) {
+          failed = true;
+        }
+      }
+      if (mounted && updated) await change(() => rates = next);
+      if (mounted && failed) {
+        message('Les taux enregistrés restent disponibles hors connexion.');
+      }
+    } finally {
+      if (mounted) setState(() => loadingRates = false);
+    }
+  }
+
+  Future<bool> editRate(String code) async {
+    if (code == rates.anchor) return true;
+    final crypto = world.currency(code).isCrypto;
+    final values = await form('Taux de change', [
+      field(
+        crypto ? '1 $code = $currencyCode' : '1 ${rates.anchor} = $code',
+        initial: crypto
+            ? rates.between(code, currencyCode)?.decimal
+            : rates.rates[code]?.decimal,
+      ),
+    ]);
+    if (values == null || !mounted) return false;
+    try {
+      final next = ExchangeRates.fromJson(rates.toJson(), currencyCode);
+      if (crypto) {
+        next.setManualRelative(code, currencyCode, values.first);
+      } else {
+        next.setManual(code, values.first);
+      }
+      await change(() => rates = next);
+      return rates.between(code, currencyCode) != null;
+    } on FormatException {
+      message('Taux de change invalide');
+      return false;
+    }
+  }
+
+  Future<void> showRates() async {
+    final selected = await form('Taux de change', [
+      field(
+        'Devise',
+        choices: world.supportedCurrencies
+            .map((currency) => currency.code)
+            .toList(),
+        initial: currencyCode,
+      ),
+    ]);
+    if (selected != null && mounted) await editRate(selected.first);
+  }
+
+  Future<void> changeCurrency() async {
+    final values = await form('Devise principale', [
+      field(
+        'Devise',
+        choices: world.currencies.map((currency) => currency.code).toList(),
+        initial: currencyCode,
+      ),
+    ]);
+    if (values == null || !mounted) return;
+    final next = values.first;
+    if (!await ensureRate(next) || !mounted) return;
+    final threshold = rates.convert(thresholdAmount, currencyCode, next)!;
+    await change(() {
+      currencyCode = next;
+      thresholdAmount = threshold;
+    });
+  }
+
+  Future<void> chooseAppLanguage() async {
+    final current = localeCode ?? Localizations.localeOf(context).languageCode;
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(tr('Langue de l’application')),
+        children: [
+          for (final locale in L10n.supported)
+            ListTile(
+              dense: true,
+              leading: Text(
+                l10n.languageFlag(locale.languageCode),
+                style: const TextStyle(fontSize: 24),
+              ),
+              title: Text(l10n.languageName(locale.languageCode)),
+              trailing: current == locale.languageCode
+                  ? const Icon(Icons.check_rounded, color: emerald)
+                  : null,
+              onTap: () => Navigator.pop(context, locale.languageCode),
+            ),
+        ],
+      ),
+    );
+    if (selected != null && mounted) await setAppLocale(selected);
   }
 
   Future<void> setAppLocale(String? code) async {
@@ -446,7 +811,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }
 
   Future<void> sync({bool manual = false}) async {
-    if (!ready || !enabled || !mounted) return;
+    if (!ready || !enabled || !mounted || !smsSupported) return;
     if (syncing || saving) {
       rescan = true;
       return;
@@ -478,7 +843,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         );
         if (receipt == null) continue;
         final index = wallets.indexWhere(
-          (wallet) => wallet['provider'] == receipt.provider,
+          (wallet) =>
+              wallet['provider'] == receipt.provider &&
+              (wallet['countryCode'] ?? 'CM') == 'CM' &&
+              (wallet['currencyCode'] ?? 'XAF') == 'XAF',
         );
         if (index < 0) continue;
         final wallet = wallets[index];
@@ -509,7 +877,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             operations.add({
               'wallet': wallet['id'],
               'label': 'Reçu ${receipt.provider}',
-              'delta': receipt.delta,
+              'delta': receipt.delta ?? 0,
+              'currencyCode': 'XAF',
+              'reportingDelta': baseValue(receipt.delta ?? 0, 'XAF'),
+              'reportingCurrencyCode': currencyCode,
               'at': at,
               'sms': true,
               'balance': receipt.balance,
@@ -531,6 +902,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }
 
   Future<void> toggleSms() async {
+    if (!smsSupported && !enabled) {
+      message('La lecture des reçus est disponible pour le Cameroun en XAF.');
+      return;
+    }
     if (enabled && await channel.invokeMethod<bool>('permission') == true) {
       await change(() => enabled = false);
       return;
@@ -541,7 +916,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       builder: (context) => AlertDialog(
         title: Text(tr('Mise à jour par SMS')),
         content: Text(
-          tr('PocheNette demande l’accès à la boîte SMS pour reconnaître les reçus Orange Money et MTN MoMo, enregistrer les opérations reconnues et actualiser les soldes. Le traitement et les données restent sur ce téléphone. Tu peux désactiver la lecture à tout moment.'),
+          tr(
+            'PocheNette demande l’accès à la boîte SMS pour reconnaître les reçus Orange Money et MTN MoMo, enregistrer les opérations reconnues et actualiser les soldes. Le traitement et les données restent sur ce téléphone. Tu peux désactiver la lecture à tout moment.',
+          ),
         ),
         actions: [
           TextButton(
@@ -583,14 +960,19 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     for (final goal in goals) {
       for (final payment in goal['payments'] as List) {
         if (payment['wallet'] == wallet['id']) {
-          total -= asInt(payment['amount']);
+          total -= asInt(payment['walletAmount'] ?? payment['amount']);
         }
       }
     }
     return total;
   }
 
-  int get total => wallets.fold(0, (sum, wallet) => sum + balance(wallet));
+  int get total => wallets.fold(
+    0,
+    (sum, wallet) => sum + baseValue(balance(wallet), rowCurrency(wallet)),
+  );
+  String get portfolioTotalLabel =>
+      '${wallets.any((row) => world.currency(rowCurrency(row)).isCrypto) ? '≈ ' : ''}${money(total)}';
   int get upcoming {
     final now = DateTime.now();
     final nextMonth = DateTime(now.year, now.month + 1);
@@ -598,18 +980,28 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         .where((charge) {
           return DateTime.parse(charge['date'] as String).isBefore(nextMonth);
         })
-        .fold(0, (sum, charge) => sum + (charge['amount'] as int));
+        .fold(
+          0,
+          (sum, charge) =>
+              sum + baseValue(charge['amount'] as int, rowCurrency(charge)),
+        );
   }
 
-  int get openDebtsAmount => openDebtsTotal(debts);
-  int get openReceivablesAmount => openReceivablesTotal(debts);
+  int get openDebtsAmount => debts
+      .where((debt) => isOpenDebt(debt) && isDette(debt))
+      .fold(
+        0,
+        (sum, debt) => sum + baseValue(debtAmount(debt), rowCurrency(debt)),
+      );
+  int get openReceivablesAmount => debts
+      .where((debt) => isOpenDebt(debt) && isCreance(debt))
+      .fold(
+        0,
+        (sum, debt) => sum + baseValue(debtAmount(debt), rowCurrency(debt)),
+      );
 
   /// Liquidités moins charges du mois et dettes encore dues.
-  int get realAvailable => availableBalance(
-    walletTotal: total,
-    upcomingCharges: upcoming,
-    debts: debts,
-  );
+  int get realAvailable => total - upcoming - openDebtsAmount;
 
   Future<void> resolveCharge(RowData charge) async {
     final action = await showDialog<String>(
@@ -669,6 +1061,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     fields, {
     String? subtitle,
     String confirmLabel = 'Enregistrer',
+    String? moneyCurrency,
+    String Function(List<String>)? currencyForValues,
   }) async {
     final values = fields.map((field) => field.initial).toList();
     final key = GlobalKey<FormState>();
@@ -677,193 +1071,223 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (context) {
-        final sheetL10n = L10n.of(context);
-        String sheetTr(String source) => sheetL10n.t(source);
-        final inset = MediaQuery.viewInsetsOf(context).bottom;
-        final safeBottom = MediaQuery.paddingOf(context).bottom;
-        return Padding(
-          padding: EdgeInsets.only(bottom: inset),
-          child: Container(
-            margin: EdgeInsets.fromLTRB(12, 0, 12, 12 + safeBottom.clamp(0, 24)),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(32),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x220f172a),
-                  blurRadius: 28,
-                  offset: Offset(0, 12),
-                ),
-              ],
-            ),
-            child: Form(
-              key: key,
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(22, 14, 22, 18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 42,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: border,
-                          borderRadius: BorderRadius.circular(99),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setSheetState) {
+          final formCurrency = world.currency(
+            currencyForValues?.call(values) ?? moneyCurrency ?? currencyCode,
+          );
+          final sheetL10n = L10n.of(context);
+          String sheetTr(String source) =>
+              sheetL10n.t(source).replaceAll('FCFA', formCurrency.label);
+          final inset = MediaQuery.viewInsetsOf(context).bottom;
+          final safeBottom = MediaQuery.paddingOf(context).bottom;
+          return Padding(
+            padding: EdgeInsets.only(bottom: inset),
+            child: Container(
+              margin: EdgeInsets.fromLTRB(
+                12,
+                0,
+                12,
+                12 + safeBottom.clamp(0, 24),
+              ),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(32),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x220f172a),
+                    blurRadius: 28,
+                    offset: Offset(0, 12),
+                  ),
+                ],
+              ),
+              child: Form(
+                key: key,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(22, 14, 22, 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 42,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: border,
+                            borderRadius: BorderRadius.circular(99),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 18),
-                    Container(
-                      width: 52,
-                      height: 52,
-                      decoration: BoxDecoration(
-                        color: mintWash,
-                        borderRadius: BorderRadius.circular(16),
+                      const SizedBox(height: 18),
+                      Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: mintWash,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: const Icon(Icons.edit_rounded, color: emerald),
                       ),
-                      child: const Icon(
-                        Icons.edit_rounded,
-                        color: emerald,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      sheetTr(title),
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    if (subtitle != null) ...[
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 14),
                       Text(
-                        sheetTr(subtitle),
-                        style: const TextStyle(color: muted, height: 1.35),
+                        sheetTr(title),
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          sheetTr(subtitle),
+                          style: const TextStyle(color: muted, height: 1.35),
+                        ),
+                      ],
+                      const SizedBox(height: 18),
+                      for (var i = 0; i < fields.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: fields[i].choices != null
+                              ? DropdownButtonFormField<String>(
+                                  initialValue:
+                                      fields[i].choices!.contains(values[i])
+                                      ? values[i]
+                                      : fields[i].choices!.first,
+                                  isExpanded: true,
+                                  decoration: InputDecoration(
+                                    labelText: sheetTr(fields[i].label),
+                                    filled: true,
+                                    fillColor: canvas,
+                                    prefixIcon: Icon(
+                                      _fieldIcon(fields[i].label),
+                                    ),
+                                  ),
+                                  selectedItemBuilder: (context) => fields[i]
+                                      .choices!
+                                      .map(
+                                        (value) => Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: _choiceLabel(
+                                            fields[i].label,
+                                            value,
+                                            translate: sheetTr,
+                                          ),
+                                        ),
+                                      )
+                                      .toList(),
+                                  items: fields[i].choices!
+                                      .map(
+                                        (value) => DropdownMenuItem(
+                                          value: value,
+                                          child: _choiceLabel(
+                                            fields[i].label,
+                                            value,
+                                            translate: sheetTr,
+                                          ),
+                                        ),
+                                      )
+                                      .toList(),
+                                  onChanged: (value) {
+                                    if (value != null) {
+                                      setSheetState(() => values[i] = value);
+                                    }
+                                  },
+                                )
+                              : TextFormField(
+                                  initialValue: values[i],
+                                  decoration: InputDecoration(
+                                    labelText: sheetTr(fields[i].label),
+                                    filled: true,
+                                    fillColor: canvas,
+                                    prefixIcon: Icon(
+                                      fields[i].number
+                                          ? Icons.payments_outlined
+                                          : _fieldIcon(fields[i].label),
+                                    ),
+                                  ),
+                                  keyboardType: fields[i].number
+                                      ? TextInputType.numberWithOptions(
+                                          signed: true,
+                                          decimal:
+                                              fields[i].label.contains(
+                                                'FCFA',
+                                              ) &&
+                                              formCurrency.digits > 0,
+                                        )
+                                      : TextInputType.text,
+                                  textInputAction: i == fields.length - 1
+                                      ? TextInputAction.done
+                                      : TextInputAction.next,
+                                  onChanged: (value) =>
+                                      values[i] = value.trim(),
+                                  validator: (value) {
+                                    if (values[i].isEmpty) {
+                                      return fields[i].optional
+                                          ? null
+                                          : sheetTr('Champ requis');
+                                    }
+                                    if (fields[i].number) {
+                                      final monetary = fields[i].label.contains(
+                                        'FCFA',
+                                      );
+                                      final parsed = monetary
+                                          ? formCurrency.parse(
+                                              values[i],
+                                              numberLocale,
+                                            )
+                                          : int.tryParse(
+                                              values[i].replaceAll(
+                                                RegExp(r'\s'),
+                                                '',
+                                              ),
+                                            );
+                                      if (parsed == null) {
+                                        return sheetTr(
+                                          monetary
+                                              ? 'Montant invalide pour cette devise'
+                                              : 'Montant entier requis',
+                                        );
+                                      }
+                                    }
+                                    return null;
+                                  },
+                                ),
+                        ),
+                      const SizedBox(height: 6),
+                      SizedBox(
+                        height: 54,
+                        child: FilledButton(
+                          onPressed: () {
+                            if (key.currentState!.validate()) {
+                              for (var i = 0; i < fields.length; i++) {
+                                if (fields[i].number) {
+                                  values[i] = fields[i].label.contains('FCFA')
+                                      ? formCurrency
+                                            .parse(values[i], numberLocale)!
+                                            .toString()
+                                      : values[i].replaceAll(RegExp(r'\s'), '');
+                                }
+                              }
+                              Navigator.pop(context, values);
+                            }
+                          },
+                          child: Text(sheetTr(confirmLabel)),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text(sheetTr('Annuler')),
                       ),
                     ],
-                    const SizedBox(height: 18),
-                    for (var i = 0; i < fields.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
-                        child: fields[i].choices != null
-                            ? DropdownButtonFormField<String>(
-                                initialValue:
-                                    fields[i].choices!.contains(values[i])
-                                    ? values[i]
-                                    : fields[i].choices!.first,
-                                isExpanded: true,
-                                decoration: InputDecoration(
-                                  labelText: sheetTr(fields[i].label),
-                                  filled: true,
-                                  fillColor: canvas,
-                                  prefixIcon: Icon(
-                                    _fieldIcon(fields[i].label),
-                                  ),
-                                ),
-                                selectedItemBuilder: (context) => fields[i]
-                                    .choices!
-                                    .map(
-                                      (value) => Align(
-                                        alignment: Alignment.centerLeft,
-                                        child: _choiceLabel(
-                                          fields[i].label,
-                                          value,
-                                          translate: sheetTr,
-                                        ),
-                                      ),
-                                    )
-                                    .toList(),
-                                items: fields[i].choices!
-                                    .map(
-                                      (value) => DropdownMenuItem(
-                                        value: value,
-                                        child: _choiceLabel(
-                                          fields[i].label,
-                                          value,
-                                          translate: sheetTr,
-                                        ),
-                                      ),
-                                    )
-                                    .toList(),
-                                onChanged: (value) {
-                                  if (value != null) values[i] = value;
-                                },
-                              )
-                            : TextFormField(
-                                initialValue: values[i],
-                                decoration: InputDecoration(
-                                  labelText: sheetTr(fields[i].label),
-                                  filled: true,
-                                  fillColor: canvas,
-                                  prefixIcon: Icon(
-                                    fields[i].number
-                                        ? Icons.payments_outlined
-                                        : _fieldIcon(fields[i].label),
-                                  ),
-                                ),
-                                keyboardType: fields[i].number
-                                    ? const TextInputType.numberWithOptions(
-                                        signed: true,
-                                      )
-                                    : TextInputType.text,
-                                textInputAction: i == fields.length - 1
-                                    ? TextInputAction.done
-                                    : TextInputAction.next,
-                                onChanged: (value) => values[i] = value.trim(),
-                                validator: (value) {
-                                  if (values[i].isEmpty) {
-                                    return fields[i].optional
-                                        ? null
-                                        : sheetTr('Champ requis');
-                                  }
-                                  if (fields[i].number &&
-                                      int.tryParse(
-                                            values[i].replaceAll(
-                                              RegExp(r'\s'),
-                                              '',
-                                            ),
-                                          ) ==
-                                          null) {
-                                    return sheetTr('Montant entier requis');
-                                  }
-                                  return null;
-                                },
-                              ),
-                      ),
-                    const SizedBox(height: 6),
-                    SizedBox(
-                      height: 54,
-                      child: FilledButton(
-                        onPressed: () {
-                          if (key.currentState!.validate()) {
-                            for (var i = 0; i < fields.length; i++) {
-                              if (fields[i].number) {
-                                values[i] = values[i].replaceAll(
-                                  RegExp(r'\s'),
-                                  '',
-                                );
-                              }
-                            }
-                            Navigator.pop(context, values);
-                          }
-                        },
-                        child: Text(sheetTr(confirmLabel)),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: Text(sheetTr('Annuler')),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
@@ -880,10 +1304,15 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     String? initial,
     bool number = false,
     bool optional = false,
+    String? moneyCurrency,
   }) => (
     label: label,
     choices: choices,
-    initial: initial ?? choices?.first ?? '',
+    initial: number && label.contains('FCFA') && initial != null
+        ? world
+              .currency(moneyCurrency ?? currencyCode)
+              .input(int.parse(initial.replaceAll(' ', '')), numberLocale)
+        : initial ?? choices?.first ?? '',
     number: number,
     optional: optional,
   );
@@ -984,9 +1413,53 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     );
   }
 
+  String cryptoEstimate(RowData wallet) {
+    final value = rates.convert(
+      balance(wallet),
+      rowCurrency(wallet),
+      currencyCode,
+    );
+    return value == null
+        ? tr('Taux de change manquant')
+        : '≈ ${money(value, code: currencyCode)}';
+  }
+
+  String cryptoRateInfo(String code) {
+    final source = rates.sources[code];
+    if (source == null) return tr('Taux de change manquant');
+    final date = DateTime.tryParse(rates.dates[code] ?? '');
+    final usdDate = DateTime.tryParse(rates.dates['USD'] ?? '');
+    final cryptoDate = date == null
+        ? ''
+        : DateFormat.yMd(numberLocale).add_Hm().format(date.toLocal());
+    final rate = rates.between(code, currencyCode);
+    final rateLabel = rate == null
+        ? null
+        : '1 $code ≈ ${NumberFormat('0.######', numberLocale).format(rate.numerator.toDouble() / rate.denominator.toDouble())} ${currency.label}';
+    return [
+      ?rateLabel,
+      source == 'manual' ? tr('Taux manuel') : 'CoinGecko',
+      cryptoDate,
+      if (source != 'manual' && rates.anchor != 'USD' && usdDate != null)
+        'USD/$currencyCode · ${DateFormat.yMd(numberLocale).format(usdDate.toLocal())}',
+    ].where((part) => part.isNotEmpty).join(' · ');
+  }
+
+  String walletBalanceText(RowData wallet) {
+    final native = money(balance(wallet), code: rowCurrency(wallet));
+    return world.currency(rowCurrency(wallet)).isCrypto
+        ? '$native\n${cryptoEstimate(wallet)}'
+        : native;
+  }
+
   String walletName(RowData wallet) {
     final name = (wallet['bank'] ?? wallet['provider']) as String;
-    return name == 'Banque Atlantique' ? 'AFG Bank Cameroun' : name;
+    return switch (name) {
+      'Banque Atlantique' when (wallet['countryCode'] ?? 'CM') == 'CM' =>
+        'AFG Bank Cameroun',
+      'Commercial Bank of Cameroon' => 'Commercial Bank Cameroun',
+      _ => name,
+    };
   }
 
   bool isCashWallet(RowData wallet) {
@@ -1067,6 +1540,26 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     return label;
   }
 
+  String localizedOperationLabel(RowData op) {
+    final label = displayOperationLabel(op);
+    for (final prefix in [
+      'Retrait vers ',
+      'Retrait de ',
+      'Dépôt vers ',
+      'Dépôt de ',
+      'Transfert vers ',
+      'Transfert de ',
+      'Reçu ',
+    ]) {
+      if (label.startsWith(prefix)) {
+        return l10n.format('$prefix{name}', {
+          'name': tr(label.substring(prefix.length)),
+        });
+      }
+    }
+    return tr(label);
+  }
+
   String operationKind(RowData op) {
     final stored = op['type'] as String?;
     if (stored == 'Retrait' || stored == 'Dépôt' || stored == 'Transfert') {
@@ -1107,7 +1600,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 36),
             children: [
               section('Choisir une banque'),
-              for (final name in bankNames)
+              for (final name
+                  in world
+                      .providersFor(countryCode, banks: true)
+                      .map((bank) => bank.name))
                 tile(
                   name,
                   existing.contains(name)
@@ -1117,7 +1613,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                       : name == 'AFG Bank Cameroun'
                       ? 'Anciennement Banque Atlantique Cameroun'
                       : 'Compte bancaire',
-                  leading: providerMark(name, bank: true),
+                  leading: providerMark(
+                    name,
+                    bank: true,
+                    countryCode: countryCode,
+                  ),
                   onTap: existing.contains(name)
                       ? null
                       : () => Navigator.pop(context, name),
@@ -1140,6 +1640,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         .where(
           (name) =>
               name == 'Banque' ||
+              name == 'Autre portefeuille' ||
               !wallets.any((wallet) => wallet['provider'] == name),
         )
         .toList();
@@ -1157,12 +1658,16 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
               tile(
                 name,
                 switch (name) {
-                  'Orange Money' || 'MTN MoMo' => 'Mobile Money · Reçus SMS',
-                  'Wave' => 'Mobile Money · Saisie manuelle',
+                  'Orange Money' ||
+                  'MTN MoMo' when smsSupported => 'Mobile Money · Reçus SMS',
+                  FinancialProvider.cryptoName =>
+                    'Portefeuille crypto · Saisie manuelle',
+                  'Banque' => 'Choisir ta banque · Saisie manuelle',
+                  'Autre portefeuille' => 'Saisir le nom du service',
                   'Espèces' => 'Argent liquide',
-                  _ => 'Choisir ta banque · Saisie manuelle',
+                  _ => 'Saisie manuelle',
                 },
-                leading: providerMark(name),
+                leading: providerMark(name, countryCode: countryCode),
                 onTap: () => Navigator.pop(context, name),
               ),
           ],
@@ -1172,12 +1677,32 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     if (provider == null || !mounted) return;
     final bank = provider == 'Banque' ? await chooseBank() : null;
     if (!mounted || (provider == 'Banque' && bank == null)) return;
-    final custom = bank == '';
-    final values = await form(custom ? 'Autre banque' : bank ?? provider, [
-      if (custom) field('Nom de la banque'),
+    final custom = bank == '' || provider == 'Autre portefeuille';
+    var title = bank ?? provider;
+    if (custom) {
+      title = provider == 'Banque' ? 'Autre banque' : 'Autre portefeuille';
+    }
+    final cryptoCodes =
+        world.providerNamed(provider)?.assetCodes ?? const <String>[];
+    final walletCurrencies = world.walletCurrenciesFor(countryCode);
+    final defaultCurrency = walletCurrencies.contains(currencyCode)
+        ? currencyCode
+        : walletCurrencies.first;
+    final values = await form(title, [
+      if (custom)
+        field(
+          provider == 'Banque' ? 'Nom de la banque' : 'Nom du portefeuille',
+        ),
+      field(
+        'Devise',
+        choices: cryptoCodes.isEmpty ? walletCurrencies : cryptoCodes,
+        initial: cryptoCodes.isEmpty ? defaultCurrency : cryptoCodes.first,
+      ),
       field('Solde initial en FCFA', initial: '0', number: true),
-    ]);
+    ], currencyForValues: (values) => values[custom ? 1 : 0]);
     if (values == null || !mounted) return;
+    final selectedCurrency = values[custom ? 1 : 0];
+    if (!await ensureRate(selectedCurrency) || !mounted) return;
     final name = custom ? values.first : bank;
     final displayName = name ?? provider;
     if (wallets.any(
@@ -1196,6 +1721,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       () => wallets.add({
         'id': id(),
         'provider': provider,
+        'providerId': world
+            .providerNamed(displayName, countryCode: countryCode)
+            ?.id,
+        'countryCode': countryCode,
+        'currencyCode': selectedCurrency,
         'bank': ?name,
         'balance': int.parse(values.last),
         'created': now,
@@ -1219,14 +1749,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         'Nouveau transfert',
         [
           field('Depuis', choices: names),
-          field(
-            'Vers',
-            choices: names.length > 1 ? names.sublist(1) : names,
-          ),
+          field('Vers', choices: names.length > 1 ? names.sublist(1) : names),
           field('Montant en FCFA', number: true),
           field('Détails', optional: true),
+          field('Frais en FCFA', number: true, initial: '0'),
         ],
         subtitle: 'Déplace de l’argent entre tes poches.',
+        currencyForValues: (values) => walletCurrency(values[0]),
       );
       if (values == null || !mounted) return;
       if (values[0] == values[1]) {
@@ -1234,14 +1763,44 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         return;
       }
       final amount = int.parse(values[2]);
+      final fee = int.parse(values[4]);
+      if (fee < 0) {
+        message('Les frais doivent être positifs ou nuls.');
+        return;
+      }
       if (amount <= 0) {
         message('Entre un montant supérieur à zéro.');
         return;
       }
       final from = wallets.firstWhere((w) => walletName(w) == values[0]);
       final to = wallets.firstWhere((w) => walletName(w) == values[1]);
+      var received = amount;
+      if (rowCurrency(from) != rowCurrency(to)) {
+        final estimated = rates.convert(
+          amount,
+          rowCurrency(from),
+          rowCurrency(to),
+        );
+        final converted = await form('Montant reçu', [
+          field(
+            'Montant en FCFA',
+            number: true,
+            initial: estimated?.toString(),
+            moneyCurrency: rowCurrency(to),
+          ),
+        ], moneyCurrency: rowCurrency(to));
+        if (converted == null || !mounted) return;
+        received = int.parse(converted.first);
+        if (received <= 0) {
+          message('Entre un montant supérieur à zéro.');
+          return;
+        }
+      }
       final now = DateTime.now().millisecondsSinceEpoch;
       final note = values[3];
+      final transferId = id();
+      final rateDate =
+          rates.dates[rowCurrency(to)] ?? rates.dates[rowCurrency(from)];
       final labels = transferLabels(from: from, to: to);
       await change(() {
         operations.add({
@@ -1249,19 +1808,48 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           'label': labels.fromLabel,
           'type': labels.type,
           'delta': -amount,
+          'currencyCode': rowCurrency(from),
+          'reportingDelta': -baseValue(amount, rowCurrency(from)),
+          'reportingCurrencyCode': currencyCode,
+          'receivedAmount': received,
+          'receivedCurrencyCode': rowCurrency(to),
           'at': now,
           'transfer': true,
+          'transferId': transferId,
+          'rateDate': rateDate,
           'note': note,
         });
         operations.add({
           'wallet': to['id'],
           'label': labels.toLabel,
           'type': labels.type,
-          'delta': amount,
+          'delta': received,
+          'currencyCode': rowCurrency(to),
+          'reportingDelta': baseValue(received, rowCurrency(to)),
+          'reportingCurrencyCode': currencyCode,
+          'sentAmount': amount,
+          'sentCurrencyCode': rowCurrency(from),
           'at': now,
           'transfer': true,
+          'transferId': transferId,
+          'rateDate': rateDate,
           'note': note,
         });
+        if (fee > 0) {
+          operations.add({
+            'wallet': from['id'],
+            'label': 'Frais de transfert',
+            'type': 'Dépense',
+            'category': 'Frais',
+            'delta': -fee,
+            'currencyCode': rowCurrency(from),
+            'reportingDelta': -baseValue(fee, rowCurrency(from)),
+            'reportingCurrencyCode': currencyCode,
+            'at': now,
+            'transferId': transferId,
+            'note': note,
+          });
+        }
       });
       return;
     }
@@ -1285,6 +1873,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           ? 'Salaire, tontine, business…'
           : 'Marché, transport, factures…',
       confirmLabel: isIncome ? 'Ajouter le revenu' : 'Ajouter la dépense',
+      currencyForValues: (values) => walletCurrency(values[0]),
     );
     if (values == null || !mounted) return;
     final amount = int.parse(values[1]);
@@ -1305,6 +1894,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         'label': values[2],
         'type': isIncome ? 'Revenu' : 'Dépense',
         'delta': isIncome ? amount : -amount,
+        'currencyCode': rowCurrency(from),
+        'reportingDelta': baseValue(
+          isIncome ? amount : -amount,
+          rowCurrency(from),
+        ),
+        'reportingCurrencyCode': currencyCode,
         'at': now,
         'transfer': false,
         'note': values[3],
@@ -1338,6 +1933,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           'Montant en FCFA',
           number: true,
           initial: charge?['amount']?.toString(),
+          moneyCurrency: charge == null ? currencyCode : rowCurrency(charge),
         ),
         field(
           'Fréquence',
@@ -1352,10 +1948,17 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
               : charge?['wallet'] as String?,
         ),
         field('Détails', optional: true, initial: charge?['note'] as String?),
+        field(
+          'Devise',
+          choices: world.currencies.map((currency) => currency.code).toList(),
+          initial: charge == null ? currencyCode : rowCurrency(charge),
+        ),
       ],
+      currencyForValues: (values) => values[5],
       subtitle: 'Loyer, ENEO, Camwater, tontine…',
     );
     if (values == null || !mounted) return;
+    if (!await ensureRate(values[5]) || !mounted) return;
     final amount = int.parse(values[1]);
     if (amount <= 0) {
       message('Entre un montant supérieur à zéro.');
@@ -1375,6 +1978,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             ? values[4]
             : values[0],
         'amount': amount,
+        'currencyCode': values[5],
         'frequency': values[2],
         'wallet': values[3],
         'date': date.toIso8601String(),
@@ -1408,26 +2012,26 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           choices: const ['Dette (je dois)', 'Créance (on me doit)'],
           initial: kindInitial,
         ),
-        field(
-          'Personne',
-          initial: debt?['person'] as String?,
-        ),
+        field('Personne', initial: debt?['person'] as String?),
         field(
           'Montant en FCFA',
           number: true,
           initial: debt?['amount']?.toString(),
+          moneyCurrency: debt == null ? currencyCode : rowCurrency(debt),
         ),
         field(
           'Rappel à l’échéance',
           choices: const ['Oui', 'Non'],
           initial: debt == null || debt['reminder'] != false ? 'Oui' : 'Non',
         ),
+        field('Détails', optional: true, initial: debt?['note'] as String?),
         field(
-          'Détails',
-          optional: true,
-          initial: debt?['note'] as String?,
+          'Devise',
+          choices: world.currencies.map((currency) => currency.code).toList(),
+          initial: debt == null ? currencyCode : rowCurrency(debt),
         ),
       ],
+      currencyForValues: (values) => values[5],
       subtitle: 'Qui te doit, ou à qui tu dois — avec date d’échéance.',
     );
     if (values == null || !mounted) return;
@@ -1436,6 +2040,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       message('Indique le nom de la personne.');
       return;
     }
+    if (!await ensureRate(values[5]) || !mounted) return;
     final amount = int.parse(values[2]);
     if (amount <= 0) {
       message('Entre un montant supérieur à zéro.');
@@ -1443,9 +2048,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     }
     final date = await showDatePicker(
       context: context,
-      initialDate: currentDate.isBefore(DateTime(2000))
-          ? now
-          : currentDate,
+      initialDate: currentDate.isBefore(DateTime(2000)) ? now : currentDate,
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
       helpText: 'Choisir la date d’échéance',
@@ -1460,6 +2063,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         'kind': kind,
         'person': person,
         'amount': amount,
+        'currencyCode': values[5],
         'date': date.toIso8601String(),
         'reminder': values[3] == 'Oui',
         'note': values[4],
@@ -1489,24 +2093,20 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       context: context,
       builder: (context) => SimpleDialog(
         title: Text(
-          receivable
-              ? tr('Encaisser la créance')
-              : tr('Rembourser la dette'),
+          receivable ? tr('Encaisser la créance') : tr('Rembourser la dette'),
         ),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
             child: Text(
-              '${debt['person']} · ${money(debtAmount(debt))}',
+              '${debt['person']} · ${money(debtAmount(debt), code: rowCurrency(debt))}',
               style: const TextStyle(color: muted),
             ),
           ),
           SimpleDialogOption(
             onPressed: () => Navigator.pop(context, 'settle'),
             child: Text(
-              receivable
-                  ? tr('Marquer comme perçu')
-                  : tr('Marquer comme payé'),
+              receivable ? tr('Marquer comme perçu') : tr('Marquer comme payé'),
             ),
           ),
           SimpleDialogOption(
@@ -1532,19 +2132,14 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     final names = wallets.map(walletName).toList();
     final values = await form(
-      receivable
-          ? 'Portefeuille de réception'
-          : 'Portefeuille de paiement',
-      [
-        field(
-          'Portefeuille',
-          choices: names,
-        ),
-      ],
+      receivable ? 'Portefeuille de réception' : 'Portefeuille de paiement',
+      [field('Portefeuille', choices: names)],
       subtitle: receivable
           ? 'Les fonds seront ajoutés à ce portefeuille.'
           : 'Le montant sera débité de ce portefeuille.',
-      confirmLabel: receivable ? 'Valider l’encaissement' : 'Valider le paiement',
+      confirmLabel: receivable
+          ? 'Valider l’encaissement'
+          : 'Valider le paiement',
     );
     if (values == null) return;
     final index = wallets.indexWhere(
@@ -1552,7 +2147,19 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     );
     if (index < 0) return;
     final wallet = wallets[index];
-    final amount = debtAmount(debt);
+    final amount = rates.convert(
+      debtAmount(debt),
+      rowCurrency(debt),
+      rowCurrency(wallet),
+    );
+    if (amount == null) {
+      await ensureRate(rowCurrency(wallet));
+      return;
+    }
+    if (amount <= 0) {
+      message('Montant trop faible pour cette devise.');
+      return;
+    }
     if (!receivable && balance(wallet) < amount) {
       message('Le solde disponible de ce portefeuille est insuffisant.');
       return;
@@ -1570,6 +2177,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         'label': label,
         'type': receivable ? 'Revenu' : 'Dépense',
         'delta': receivable ? amount : -amount,
+        'currencyCode': rowCurrency(wallet),
+        'reportingDelta': baseValue(
+          receivable ? amount : -amount,
+          rowCurrency(wallet),
+        ),
+        'reportingCurrencyCode': currencyCode,
         'at': now,
         'transfer': false,
         'note': operationNote,
@@ -1595,8 +2208,14 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final values = await form('Nouvel objectif', [
       field('Projet'),
       field('Cible en FCFA', number: true),
-    ]);
+      field(
+        'Devise',
+        choices: world.currencies.map((currency) => currency.code).toList(),
+        initial: currencyCode,
+      ),
+    ], currencyForValues: (values) => values[2]);
     if (values == null) return;
+    if (!await ensureRate(values[2]) || !mounted) return;
     final amount = int.parse(values[1]);
     if (amount <= 0) {
       message('Entre un objectif supérieur à zéro.');
@@ -1606,6 +2225,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       () => goals.add({
         'name': values[0],
         'amount': amount,
+        'currencyCode': values[2],
         'payments': <RowData>[],
       }),
     );
@@ -1619,12 +2239,15 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     int amount,
     int at, {
     bool automatic = false,
+    int? walletAmount,
   }) {
     (goal['payments'] as List).add({
       'amount': amount,
       'at': at,
       'wallet': wallet['id'],
       'walletName': walletName(wallet),
+      'walletAmount': walletAmount ?? amount,
+      'currencyCode': rowCurrency(goal),
       if (automatic) 'automatic': true,
     });
   }
@@ -1641,12 +2264,29 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           remaining <= 0) {
         continue;
       }
-      final amount = (income * percent ~/ 100)
-          .clamp(0, remaining)
-          .clamp(0, available);
-      if (amount == 0) continue;
-      recordContribution(goal, wallet, amount, at, automatic: true);
-      available -= amount;
+      final debitLimit = (income * percent ~/ 100).clamp(0, available);
+      final possibleCredit = rates.convert(
+        debitLimit,
+        rowCurrency(wallet),
+        rowCurrency(goal),
+      );
+      if (possibleCredit == null) continue;
+      final credit = possibleCredit.clamp(0, remaining);
+      final debit =
+          rates
+              .convert(credit, rowCurrency(goal), rowCurrency(wallet))
+              ?.clamp(0, debitLimit) ??
+          0;
+      if (credit == 0 || debit == 0) continue;
+      recordContribution(
+        goal,
+        wallet,
+        credit,
+        at,
+        automatic: true,
+        walletAmount: debit,
+      );
+      available -= debit;
     }
   }
 
@@ -1705,7 +2345,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final values = await form('Ajouter un versement', [
       field('Portefeuille source', choices: sources.keys.toList()),
       field('Montant en FCFA', number: true),
-    ]);
+    ], moneyCurrency: rowCurrency(goal));
     if (values == null || !mounted || !goals.contains(goal)) return;
     final amount = int.parse(values[1]);
     if (amount <= 0) {
@@ -1721,7 +2361,16 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     );
     if (index < 0) return;
     final wallet = wallets[index];
-    if (amount > balance(wallet)) {
+    final debit = rates.convert(amount, rowCurrency(goal), rowCurrency(wallet));
+    if (debit == null) {
+      await ensureRate(rowCurrency(wallet));
+      return;
+    }
+    if (debit <= 0) {
+      message('Montant trop faible pour cette devise.');
+      return;
+    }
+    if (debit > balance(wallet)) {
       message('Le solde disponible de ce portefeuille est insuffisant.');
       return;
     }
@@ -1731,6 +2380,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         wallet,
         amount,
         DateTime.now().millisecondsSinceEpoch,
+        walletAmount: debit,
       ),
     );
   }
@@ -1739,9 +2389,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Supprimer ${walletName(wallet)} ?'),
+        title: Text(
+          l10n.format('Supprimer {name} ?', {'name': tr(walletName(wallet))}),
+        ),
         content: Text(
-          tr('Le portefeuille et ses opérations liées seront retirés de PocheNette.'),
+          tr(
+            'Le portefeuille et ses opérations liées seront retirés de PocheNette.',
+          ),
         ),
         actions: [
           TextButton(
@@ -1768,7 +2422,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Supprimer ${goal['name']} ?'),
+        title: Text(
+          l10n.format('Supprimer {name} ?', {'name': goal['name'] as String}),
+        ),
         content: Text(
           tr(
             'Supprimer cet objectif libère les montants réservés dans les portefeuilles sources.',
@@ -1860,8 +2516,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     message('Biométrie désactivée.');
   }
 
-  String dateText(DateTime value) =>
-      '${value.day}/${value.month}/${value.year}';
+  String dateText(DateTime value) => DateFormat.yMd(numberLocale).format(value);
 
   Widget tile(
     String title,
@@ -1872,7 +2527,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }) => Card(
     child: ListTile(
       title: Text(tr(title), maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(tr(subtitle), maxLines: 3, overflow: TextOverflow.ellipsis),
+      subtitle: Text(
+        tr(subtitle),
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+      ),
       trailing:
           trailing ?? (onTap == null ? null : const Icon(Icons.chevron_right)),
       leading: leading,
@@ -1916,10 +2575,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final settledWallet = debt['settledWalletName'] as String?;
     final settledAt = debt['settledAt'];
     final detail = open
-        ? '${money(debtAmount(debt))} · ${dateText(due)}'
-        : '${money(debtAmount(debt))}'
-            '${settledWallet != null ? ' · $settledWallet' : ''}'
-            '${settledAt is int ? ' · ${dateText(DateTime.fromMillisecondsSinceEpoch(settledAt))}' : ''}';
+        ? '${money(debtAmount(debt), code: rowCurrency(debt))} · ${dateText(due)}'
+        : '${money(debtAmount(debt), code: rowCurrency(debt))}'
+              '${settledWallet != null ? ' · $settledWallet' : ''}'
+              '${settledAt is int ? ' · ${dateText(DateTime.fromMillisecondsSinceEpoch(settledAt))}' : ''}';
     final actionColor = receivable ? emerald : rose;
     return Card(
       child: InkWell(
@@ -2021,7 +2680,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         ),
       for (final op in sorted.take(wallet == null ? 8 : sorted.length))
         tile(
-          displayOperationLabel(op),
+          localizedOperationLabel(op),
           dateText(DateTime.fromMillisecondsSinceEpoch(asInt(op['at']))),
           leading: IconPlate(
             operationIcon(op),
@@ -2035,7 +2694,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
               child: Text(
                 op['delta'] == null
                     ? tr('Solde actualisé')
-                    : money(asInt(op['delta'])),
+                    : money(asInt(op['delta']), code: rowCurrency(op)),
                 maxLines: 1,
                 textAlign: TextAlign.right,
                 style: numberStyle.copyWith(
@@ -2098,12 +2757,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }) {
     final entries = periodOperations();
     final income = entries.fold<int>(0, (sum, op) {
-      final delta = asInt(op['delta']);
+      final delta = baseDelta(op);
       return sum + (op['transfer'] != true && delta > 0 ? delta : 0);
     });
     final expenses = <String, int>{};
     for (final op in entries) {
-      final delta = asInt(op['delta']);
+      final delta = baseDelta(op);
       if (op['transfer'] == true || delta >= 0) continue;
       final category = op['label'] as String;
       expenses.update(
@@ -2128,7 +2787,21 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final legendAutresKeys = legendOverflow
         ? sortedExpenses.skip(maxLegendChips - 1).map((e) => e.key).toSet()
         : <String>{};
+    final backupIssue = PersonalBackup.issue(personalBackup.health.value);
     final balanceOverview = <Widget>[
+      if (backupIssue != null)
+        tile(
+          'Vérifier la sauvegarde',
+          backupIssue,
+          leading: const IconPlate(Icons.cloud_off_outlined, color: rose),
+          onTap: openPersonalBackup,
+        ),
+      if (missingCurrencies.isNotEmpty)
+        tile(
+          'Taux de change manquant',
+          missingCurrencies.join(', '),
+          onTap: showRates,
+        ),
       Wrap(
         alignment: WrapAlignment.center,
         spacing: 5,
@@ -2167,7 +2840,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       const SizedBox(height: 14),
       Center(
         child: BalanceRing(
-          values: expenses.values.toList(),
+          values: missingCurrencies.isEmpty
+              ? expenses.values.toList()
+              : const [],
           diameter: wide ? 270 : 206,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -2196,7 +2871,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 ),
                 FittedBox(
                   child: Text(
-                    money(total),
+                    portfolioTotalLabel,
                     style: numberStyle.copyWith(fontSize: 21),
                   ),
                 ),
@@ -2241,14 +2916,14 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 avatar: Icon(
                   categoryIcon('Autre dépense'),
                   size: 14,
-                  color: categoryColors[
-                      legendVisible.length % categoryColors.length],
+                  color:
+                      categoryColors[legendVisible.length %
+                          categoryColors.length],
                 ),
                 label: Text(tr('Autres'), style: const TextStyle(fontSize: 11)),
                 selected: selectedCategory == autresLegendKey,
                 onSelected: (active) => setState(
-                  () => selectedCategory =
-                      active ? autresLegendKey : null,
+                  () => selectedCategory = active ? autresLegendKey : null,
                 ),
               ),
           ],
@@ -2258,9 +2933,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       SummaryPanel(
         label: tr('Solde réellement disponible'),
         amount: money(remaining),
-        footer: l10n.isEnglish
-            ? '${money(upcoming)} bills · ${money(debtsDue)} debts owed'
-            : '${money(upcoming)} charges · ${money(debtsDue)} dettes dues',
+        footer: l10n.format('{bills} charges · {debts} dettes dues', {
+          'bills': money(upcoming),
+          'debts': money(debtsDue),
+        }),
       ),
       if (remaining < 0)
         tile(
@@ -2315,8 +2991,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         selectedCategory == null
             ? 'Dernières opérations'
             : selectedCategory == autresLegendKey
-                ? 'Autres'
-                : shortCategoryLabel(selectedCategory!),
+            ? 'Autres'
+            : shortCategoryLabel(selectedCategory!),
       ),
       ...history(
         entries: entries.where((op) {
@@ -2343,10 +3019,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           return (balance, overviewContent.activity, null, null);
         }
         return (
-          [
-            ...balance.take(actionIndex),
-            ...balance.skip(actionIndex + 1),
-          ],
+          [...balance.take(actionIndex), ...balance.skip(actionIndex + 1)],
           overviewContent.activity,
           balance[actionIndex],
           null,
@@ -2511,7 +3184,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
               ),
               const SizedBox(height: 18),
               Text(
-                op['delta'] == null ? sheetTr('Solde actualisé') : money(delta),
+                op['delta'] == null
+                    ? sheetTr('Solde actualisé')
+                    : money(delta, code: rowCurrency(op)),
                 style: numberStyle.copyWith(
                   fontSize: 28,
                   color: delta < 0 ? rose : emerald,
@@ -2527,10 +3202,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 '${dateText(at)} · ${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}',
               ),
               if (op['sms'] == true)
-                _detailRow(
-                  sheetTr('Source'),
-                  sheetTr('Reçu SMS Mobile Money'),
-                ),
+                _detailRow(sheetTr('Source'), sheetTr('Reçu SMS Mobile Money')),
               if (note.isNotEmpty) _detailRow(sheetTr('Détails'), note),
               const SizedBox(height: 12),
               FilledButton(
@@ -2566,9 +3238,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   List<Widget> savingsPage() {
     final target = goals.fold<int>(
       0,
-      (sum, goal) => sum + asInt(goal['amount']),
+      (sum, goal) => sum + baseValue(asInt(goal['amount']), rowCurrency(goal)),
     );
-    final saved = goals.fold<int>(0, (sum, goal) => sum + goalSaved(goal));
+    final saved = goals.fold<int>(
+      0,
+      (sum, goal) => sum + baseValue(goalSaved(goal), rowCurrency(goal)),
+    );
     return [
       if (goals.isNotEmpty)
         SummaryPanel(
@@ -2647,11 +3322,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        money(saved),
+                        money(saved, code: rowCurrency(goal)),
                         style: numberStyle.copyWith(fontSize: 18, color: navy),
                       ),
                       Text(
-                        '${tr('Cible')} · ${money(target)}',
+                        '${tr('Cible')} · ${money(target, code: rowCurrency(goal))}',
                         style: detailStyle,
                       ),
                     ],
@@ -2662,7 +3337,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                   Text(
                     complete
                         ? tr('Objectif atteint')
-                        : '${money(remaining)} ${tr('à épargner')}',
+                        : '${money(remaining, code: rowCurrency(goal))} ${tr('à épargner')}',
                     style: complete
                         ? detailStyle.copyWith(
                             color: navy,
@@ -2697,7 +3372,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                     color: navyMid,
                     size: 20,
                   ),
-                  title: Text(money(asInt(payment['amount']))),
+                  title: Text(
+                    money(asInt(payment['amount']), code: rowCurrency(goal)),
+                  ),
                   subtitle: Text(
                     [
                       dateText(
@@ -2765,11 +3442,18 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         return [
           SummaryPanel(
             label: tr('Solde de tes portefeuilles'),
-            amount: money(total),
-            footer: l10n.isEnglish
-              ? '${wallets.length} wallet(s) · FCFA'
-              : '${wallets.length} portefeuille(s) · FCFA',
+            amount: portfolioTotalLabel,
+            footer: l10n.format('{count} portefeuille(s) · {currency}', {
+              'count': wallets.length,
+              'currency': currencyCode,
+            }),
           ),
+          if (missingCurrencies.isNotEmpty)
+            tile(
+              'Taux de change manquant',
+              missingCurrencies.join(', '),
+              onTap: showRates,
+            ),
           section('Mes portefeuilles'),
           if (wallets.isEmpty)
             tile(
@@ -2780,10 +3464,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           for (final wallet in wallets)
             tile(
               walletName(wallet),
-              money(balance(wallet)),
+              walletBalanceText(wallet),
               leading: providerMark(
                 walletName(wallet),
                 bank: wallet['provider'] == 'Banque',
+                countryCode: wallet['countryCode'] as String?,
               ),
               onTap: () => showModalBottomSheet<void>(
                 context: context,
@@ -2801,9 +3486,37 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                       const SizedBox(height: 12),
                       SummaryPanel(
                         label: 'Solde du portefeuille',
-                        amount: money(balance(wallet)),
-                        footer: walletName(wallet),
+                        amount: money(
+                          balance(wallet),
+                          code: rowCurrency(wallet),
+                        ),
+                        footer: world.currency(rowCurrency(wallet)).isCrypto
+                            ? cryptoEstimate(wallet)
+                            : walletName(wallet),
                       ),
+                      if (world.currency(rowCurrency(wallet)).isCrypto) ...[
+                        tile(
+                          'Taux de change',
+                          cryptoRateInfo(rowCurrency(wallet)),
+                          leading: const IconPlate(Icons.currency_exchange),
+                          onTap: saving
+                              ? null
+                              : () async {
+                                  Navigator.pop(context);
+                                  await editRate(rowCurrency(wallet));
+                                },
+                          trailing: IconButton(
+                            tooltip: tr('Actualiser les taux'),
+                            icon: const Icon(Icons.refresh),
+                            onPressed: loadingRates
+                                ? null
+                                : () async {
+                                    Navigator.pop(context);
+                                    await refreshRates(includeCrypto: true);
+                                  },
+                          ),
+                        ),
+                      ],
                       section('Historique'),
                       ...history(wallet: wallet['id'] as String),
                       const SizedBox(height: 8),
@@ -2841,9 +3554,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           SummaryPanel(
             label: tr('Solde réellement disponible'),
             amount: money(realAvailable),
-            footer: l10n.isEnglish
-                ? 'Wallets ${money(total)} · bills ${money(upcoming)} · debts ${money(openDebtsAmount)}'
-                : 'Poches ${money(total)} · charges ${money(upcoming)} · dettes ${money(openDebtsAmount)}',
+            footer: l10n
+                .format('Poches {wallets} · charges {bills} · dettes {debts}', {
+                  'wallets': portfolioTotalLabel,
+                  'bills': money(upcoming),
+                  'debts': money(openDebtsAmount),
+                }),
           ),
           if (openReceivablesAmount > 0)
             tile(
@@ -2858,15 +3574,23 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 context,
                 MaterialPageRoute<void>(
                   builder: (_) => ChargesCalendarPage(
-                    charges: charges,
+                    charges: charges
+                        .map(
+                          (charge) => {
+                            ...charge,
+                            'amount': baseValue(
+                              asInt(charge['amount']),
+                              rowCurrency(charge),
+                            ),
+                          },
+                        )
+                        .toList(),
                     money: money,
                   ),
                 ),
               ),
               child: Text(
-                l10n.isEnglish
-                    ? 'Calendar · ${l10n.month(now.month)}'
-                    : 'Calendrier · ${l10n.month(now.month)}',
+                '${tr('Calendrier')} · ${l10n.month(now.month)}',
                 style: const TextStyle(fontSize: 12),
               ),
             ),
@@ -2880,7 +3604,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           for (final charge in charges)
             tile(
               charge['name'] as String,
-              '${money(charge['amount'] as int)} · ${dateText(DateTime.parse(charge['date'] as String))}\n${tr(charge['frequency'] as String)} · ${charge['wallet']}',
+              '${money(charge['amount'] as int, code: rowCurrency(charge))} · ${dateText(DateTime.parse(charge['date'] as String))}\n${tr(charge['frequency'] as String)} · ${charge['wallet']}',
               leading: IconPlate(categoryIcon(charge['name'] as String?)),
               onTap: () => editCharge(charge),
               trailing: IconButton(
@@ -2945,11 +3669,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                             const SizedBox(height: 4),
                             Text(
                               lockEnabled
-                                  ? (l10n.isEnglish
-                                      ? 'PIN enabled${biometricEnabled ? ' · biometrics on' : ''}'
-                                      : 'Code PIN actif${biometricEnabled ? ' · biométrie on' : ''}')
+                                  ? '${tr('Code PIN actif')}${biometricEnabled ? ' · ${tr('Biométrie activée')}' : ''}'
                                   : tr('Aucun verrouillage pour l’instant'),
-                              style: const TextStyle(color: muted, fontSize: 13),
+                              style: const TextStyle(
+                                color: muted,
+                                fontSize: 13,
+                              ),
                             ),
                           ],
                         ),
@@ -3003,7 +3728,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                     ),
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.password_outlined, color: emerald),
+                      leading: const Icon(
+                        Icons.password_outlined,
+                        color: emerald,
+                      ),
                       title: Text(tr('Changer le code PIN')),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: saving
@@ -3041,7 +3769,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             child: Column(
               children: [
                 SwitchListTile(
-                  secondary: const Icon(Icons.notifications_outlined, color: emerald),
+                  secondary: const Icon(
+                    Icons.notifications_outlined,
+                    color: emerald,
+                  ),
                   title: Text(tr('Notifications')),
                   subtitle: Text(tr('Échéances et seuils')),
                   value: alertsEnabled,
@@ -3056,13 +3787,16 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(Icons.warning_amber_rounded, color: emerald),
+                  secondary: const Icon(
+                    Icons.warning_amber_rounded,
+                    color: emerald,
+                  ),
                   title: Text(tr('Seuil de solde')),
                   subtitle: Text(
                     thresholdEnabled
-                        ? (l10n.isEnglish
-                            ? 'Under ${money(thresholdAmount)}'
-                            : 'Sous ${money(thresholdAmount)}')
+                        ? l10n.format('Sous {amount}', {
+                            'amount': money(thresholdAmount),
+                          })
                         : tr('Désactivé'),
                   ),
                   value: thresholdEnabled,
@@ -3101,11 +3835,15 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 tr(
                   isIos
                       ? 'Indisponible sur iOS'
-                      : 'Orange Money et MTN MoMo',
+                      : smsSupported
+                      ? 'Orange Money et MTN MoMo'
+                      : 'La lecture des reçus est disponible pour le Cameroun en XAF.',
                 ),
               ),
               value: enabled,
-              onChanged: saving ? null : (_) => toggleSms(),
+              onChanged: saving || isIos || (!smsSupported && !enabled)
+                  ? null
+                  : (_) => toggleSms(),
             ),
           ),
           if (enabled)
@@ -3126,30 +3864,47 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             ),
           section('Budget'),
           tile(
-            'Devise',
-            'Franc CFA (Afrique centrale)',
+            'Pays de résidence',
+            world.country(countryCode).name(numberLocale),
+            leading: const IconPlate(Icons.public),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: saving ? null : changeCountry,
+          ),
+          tile(
+            'Devise principale',
+            currencyCode,
             leading: const IconPlate(Icons.payments_outlined),
-            trailing: const Chip(label: Text('XAF')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: saving ? null : changeCurrency,
+          ),
+          tile(
+            'Taux de change',
+            rates.dates.values.isEmpty
+                ? 'Ajouter un taux manuel'
+                : rates.dates.values.toList().reduce(
+                    (a, b) => a.compareTo(b) > 0 ? a : b,
+                  ),
+            leading: const IconPlate(Icons.currency_exchange),
+            onTap: showRates,
+            trailing: IconButton(
+              onPressed: loadingRates ? null : refreshRates,
+              tooltip: tr('Actualiser les taux'),
+              icon: const Icon(Icons.refresh),
+            ),
           ),
           tile(
             'Catégories',
-            l10n.isEnglish
-                ? '${expenseCategories.length} expenses · ${incomeCategories.length} income'
-                : '${expenseCategories.length} dépenses · ${incomeCategories.length} revenus',
+            l10n.format('{expenses} dépenses · {income} revenus', {
+              'expenses': expenseCategories.length,
+              'income': incomeCategories.length,
+            }),
             leading: const IconPlate(Icons.category_outlined),
             trailing: const Icon(Icons.chevron_right),
             onTap: () async {
-              final values = await form(
-                'Ajouter une catégorie',
-                [
-                  field(
-                    'Type',
-                    choices: ['Dépense', 'Revenu'],
-                  ),
-                  field('Nom'),
-                ],
-                subtitle: 'Ex. tontine, maquis, salaire…',
-              );
+              final values = await form('Ajouter une catégorie', [
+                field('Type', choices: ['Dépense', 'Revenu']),
+                field('Nom'),
+              ], subtitle: 'Ex. tontine, maquis, salaire…');
               if (values != null) {
                 final name = values[1].trim();
                 final asExpense = values[0] == 'Dépense';
@@ -3169,20 +3924,18 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                   }
                 });
                 message(
-                  l10n.isEnglish
-                      ? 'Category « $name » added.'
-                      : 'Catégorie « $name » ajoutée.',
+                  l10n.format('Catégorie « {name} » ajoutée.', {'name': name}),
                 );
               }
             },
           ),
           section('Données'),
           tile(
-            'Jeu de démo',
-            'Peuple l’app avec un exemple complet (FCFA).',
-            leading: const IconPlate(Icons.auto_awesome_outlined),
+            'Sauvegarde personnelle',
+            'Android ↔ iPhone · Google Drive et fichiers chiffrés',
+            leading: const IconPlate(Icons.cloud_outlined),
             trailing: const Icon(Icons.chevron_right),
-            onTap: saving ? null : () => loadDemoData(),
+            onTap: saving ? null : openPersonalBackup,
           ),
           Row(
             children: [
@@ -3225,6 +3978,14 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       return SplashView(
         failed: loadFailed,
         errorText: tr('Impossible de charger les données.'),
+      );
+    }
+    if (!regionConfigured) {
+      return RegionSetupScreen(
+        countryCode: countryCode,
+        currencyCode: currencyCode,
+        onDone: configureRegion,
+        onRestore: openPersonalBackup,
       );
     }
     if (!onboardingDone) {
@@ -3288,6 +4049,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             icon: const Icon(Icons.account_circle_outlined),
             onSelected: (value) async {
               switch (value) {
+                case 'language':
+                  await chooseAppLanguage();
                 case 'guide':
                   showPageGuide(context, tab);
                 case 'calendar':
@@ -3295,8 +4058,20 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                   await Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (_) =>
-                          ChargesCalendarPage(charges: charges, money: money),
+                      builder: (_) => ChargesCalendarPage(
+                        charges: charges
+                            .map(
+                              (charge) => {
+                                ...charge,
+                                'amount': baseValue(
+                                  asInt(charge['amount']),
+                                  rowCurrency(charge),
+                                ),
+                              },
+                            )
+                            .toList(),
+                        money: money,
+                      ),
                     ),
                   );
                 case 'stats':
@@ -3305,16 +4080,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                     context,
                     MaterialPageRoute<void>(
                       builder: (_) => StatsPage(
-                        operations: operations,
+                        operations: reportingOperations(),
+                        conversionAvailable: missingCurrencies.isEmpty,
                         money: money,
                         categories: categories,
                       ),
                     ),
                   );
-                case 'lang_fr':
-                  await setAppLocale('fr');
-                case 'lang_en':
-                  await setAppLocale('en');
                 case 'about':
                   if (!mounted) return;
                   await Navigator.push(
@@ -3334,84 +4106,50 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                   setState(() => tab = 4);
               }
             },
+            constraints: const BoxConstraints(minWidth: 240, maxWidth: 300),
             itemBuilder: (context) {
               final currentLocale =
                   localeCode ?? Localizations.localeOf(context).languageCode;
-              final isEnglish = currentLocale.startsWith('en');
+              PopupMenuItem<String> entry(
+                String value,
+                String label,
+                IconData icon,
+              ) => PopupMenuItem<String>(
+                value: value,
+                height: 44,
+                child: Row(
+                  children: [
+                    Icon(icon, size: 20),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              );
               return [
-                PopupMenuItem(
-                  value: 'calendar',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.calendar_month_outlined),
-                    title: Text(tr('Calendrier')),
-                  ),
+                entry(
+                  'calendar',
+                  tr('Calendrier'),
+                  Icons.calendar_month_outlined,
                 ),
-                PopupMenuItem(
-                  value: 'stats',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.insights_outlined),
-                    title: Text(tr('Stats')),
-                  ),
-                ),
-                const PopupMenuDivider(),
-                PopupMenuItem(
-                  value: 'lang_fr',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Text('🇫🇷', style: TextStyle(fontSize: 20)),
-                    title: Text(tr('Français')),
-                    trailing: isEnglish
-                        ? null
-                        : const Icon(Icons.check_rounded, color: emerald),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: 'lang_en',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Text('🇬🇧', style: TextStyle(fontSize: 20)),
-                    title: const Text('English'),
-                    trailing: isEnglish
-                        ? const Icon(Icons.check_rounded, color: emerald)
-                        : null,
-                  ),
-                ),
-                const PopupMenuDivider(),
-                PopupMenuItem(
-                  value: 'guide',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.help_outline_rounded),
-                    title: Text(tr('Guide rapide')),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: 'about',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.info_outline_rounded),
-                    title: Text(tr('À propos')),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: 'terms',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.description_outlined),
-                    title: Text(tr('CGU')),
-                  ),
+                entry('stats', tr('Stats'), Icons.insights_outlined),
+                const PopupMenuDivider(height: 8),
+                entry(
+                  'language',
+                  '${tr('Langue')} · ${l10n.languageLabel(currentLocale)}',
+                  Icons.language,
                 ),
                 if (tab != 4)
-                  PopupMenuItem(
-                    value: 'settings',
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.settings_outlined),
-                      title: Text(tr('Réglages')),
-                    ),
-                  ),
+                  entry('settings', tr('Réglages'), Icons.settings_outlined),
+                const PopupMenuDivider(height: 8),
+                entry('guide', tr('Guide rapide'), Icons.help_outline_rounded),
+                entry('about', tr('À propos'), Icons.info_outline_rounded),
+                entry('terms', tr('CGU'), Icons.description_outlined),
               ];
             },
           ),
@@ -3524,7 +4262,10 @@ class _SettingsPairCard extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                ),
               ),
               const SizedBox(height: 2),
               Text(

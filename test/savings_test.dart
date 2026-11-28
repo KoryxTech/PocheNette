@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pochenette/main.dart';
+import 'package:pochenette/features/region/world_catalog.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() async => WorldCatalog.instance.load());
   testWidgets('Un objectif garde ses sources et se ferme dès la cible', (
     tester,
   ) async {

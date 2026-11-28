@@ -1,19 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'design.dart';
-
-const bankNames = [
-  'Afriland First Bank',
-  'BICEC',
-  'Ecobank',
-  'General Bank of Cameroon',
-  'UBA',
-  'SCB Cameroun',
-  'CCA Bank',
-  'Commercial Bank of Cameroon',
-  'BGFIBank Cameroun',
-  'AFG Bank Cameroun',
-];
+import 'features/region/world_catalog.dart';
 
 const providerLogos = {
   'Orange Money': 'orange',
@@ -29,11 +17,17 @@ const providerLogos = {
   'Commercial Bank of Cameroon': 'cbc',
   'BGFIBank Cameroun': 'bgfi',
   'AFG Bank Cameroun': 'afg',
-  'Banque Atlantique': 'afg',
+  'Commercial Bank Cameroun': 'cbc',
 };
 
-Widget providerMark(String name, {bool bank = false}) {
-  final logo = providerLogos[name];
+Widget providerMark(String name, {bool bank = false, String? countryCode}) {
+  if (name.startsWith(FinancialProvider.cryptoName) ||
+      WorldCatalog.instance.providerNamed(name)?.kind == 'crypto') {
+    return const IconPlate(Icons.currency_bitcoin);
+  }
+  final logo =
+      providerLogos[name] ??
+      WorldCatalog.instance.providerNamed(name, countryCode: countryCode)?.logo;
   if (logo != null) {
     return Container(
       width: 48,
@@ -50,6 +44,10 @@ Widget providerMark(String name, {bool bank = false}) {
         fit: BoxFit.contain,
         filterQuality: FilterQuality.medium,
         gaplessPlayback: true,
+        errorBuilder: (context, error, stackTrace) => Icon(
+          bank ? Icons.account_balance_outlined : Icons.payments_outlined,
+          color: emerald,
+        ),
       ),
     );
   }

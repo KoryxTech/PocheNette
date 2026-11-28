@@ -1,3 +1,4 @@
+import '../../../l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -7,10 +8,7 @@ import '../data/transfer_client.dart';
 import '../domain/transfer_bundle.dart';
 
 class TransferImportPage extends StatefulWidget {
-  const TransferImportPage({
-    super.key,
-    required this.onReceived,
-  });
+  const TransferImportPage({super.key, required this.onReceived});
 
   final Future<void> Function(TransferBundle bundle) onReceived;
 
@@ -61,19 +59,21 @@ class _TransferImportPageState extends State<TransferImportPage> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remplacer les données ?'),
-        content: const Text(
-          'Le transfert écrasera les données actuelles de ce téléphone '
-          '(poches, historique, charges, épargne, réglages et code PIN).',
+        title: Text(context.l10n.t('Remplacer les données ?')),
+        content: Text(
+          context.l10n.t(
+            'Le transfert écrasera les données actuelles de ce téléphone '
+            '(poches, historique, charges, épargne, réglages et code PIN).',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
+            child: Text(context.l10n.t('Annuler')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Importer'),
+            child: Text(context.l10n.t('Importer')),
           ),
         ],
       ),
@@ -121,7 +121,7 @@ class _TransferImportPageState extends State<TransferImportPage> {
     return Scaffold(
       backgroundColor: ink,
       appBar: AppBar(
-        title: const Text('Recevoir un transfert'),
+        title: Text(context.l10n.t('Recevoir un transfert')),
         backgroundColor: ink,
       ),
       body: Column(
@@ -130,10 +130,7 @@ class _TransferImportPageState extends State<TransferImportPage> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                MobileScanner(
-                  controller: _controller,
-                  onDetect: _onDetect,
-                ),
+                MobileScanner(controller: _controller, onDetect: _onDetect),
                 if (_busy)
                   ColoredBox(
                     color: Colors.black54,
@@ -144,7 +141,7 @@ class _TransferImportPageState extends State<TransferImportPage> {
                           const CircularProgressIndicator(color: Colors.white),
                           const SizedBox(height: 16),
                           Text(
-                            _status ?? 'Transfert…',
+                            context.l10n.t(_status ?? 'Transfert…'),
                             style: const TextStyle(color: Colors.white),
                           ),
                         ],
@@ -161,13 +158,17 @@ class _TransferImportPageState extends State<TransferImportPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Scanne le QR affiché sur l’ancien téléphone.',
+                Text(
+                  context.l10n.t(
+                    'Scanne le QR affiché sur l’ancien téléphone.',
+                  ),
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'Même Wi‑Fi / hotspot. Fonctionne Android ↔ iOS.',
+                Text(
+                  context.l10n.t(
+                    'Même Wi‑Fi / hotspot. Fonctionne Android ↔ iOS.',
+                  ),
                   style: TextStyle(color: muted, height: 1.35),
                 ),
                 if (_error != null) ...[

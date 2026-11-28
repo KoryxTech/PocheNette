@@ -16,13 +16,9 @@ class AppLock {
   final MethodChannel channel;
   final LocalAuthentication auth = LocalAuthentication();
 
-  Future<String?> read(String key) async {
-    try {
-      return await channel.invokeMethod<String>('secureGet', key);
-    } on PlatformException {
-      return null;
-    }
-  }
+  // Storage errors must not look like absent keys or a disabled lock.
+  Future<String?> read(String key) =>
+      channel.invokeMethod<String>('secureGet', key);
 
   Future<bool> write(String key, String? value) async {
     try {
@@ -74,8 +70,7 @@ class AppLock {
   Future<bool> unlockWithBiometrics({String? reason}) async {
     try {
       return await auth.authenticate(
-        localizedReason:
-            reason ?? 'Déverrouille PocheNette avec ta biométrie',
+        localizedReason: reason ?? 'Déverrouille PocheNette avec ta biométrie',
         biometricOnly: true,
         persistAcrossBackgrounding: true,
       );
@@ -267,9 +262,7 @@ class _PinGateState extends State<_PinGate> {
                 error ?? widget.subtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: error != null
-                      ? const Color(0xffffb4c0)
-                      : mint,
+                  color: error != null ? const Color(0xffffb4c0) : mint,
                   height: 1.4,
                 ),
               ),
@@ -421,11 +414,7 @@ class _KeyButton extends StatelessWidget {
 }
 
 class LockScreen extends StatefulWidget {
-  const LockScreen({
-    super.key,
-    required this.lock,
-    required this.onUnlocked,
-  });
+  const LockScreen({super.key, required this.lock, required this.onUnlocked});
 
   final AppLock lock;
   final VoidCallback onUnlocked;
@@ -534,84 +523,82 @@ class _LockScreenState extends State<LockScreen> {
                     filterQuality: FilterQuality.medium,
                   ),
                 ),
-              const SizedBox(height: 18),
-              const Text(
-                'PocheNette',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
+                const SizedBox(height: 18),
+                const Text(
+                  'PocheNette',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                error ?? context.l10n.t('Entre ton code pour continuer'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: error != null
-                      ? const Color(0xffffb4c0)
-                      : mint,
+                const SizedBox(height: 8),
+                Text(
+                  error ?? context.l10n.t('Entre ton code pour continuer'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: error != null ? const Color(0xffffb4c0) : mint,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 28),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(4, (index) {
-                  final filled = index < pin.length;
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 140),
-                    width: 14,
-                    height: 14,
-                    margin: const EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: filled
-                          ? Colors.white
-                          : Colors.white.withValues(alpha: .22),
-                    ),
-                  );
-                }),
-              ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.fromLTRB(10, 18, 10, 10),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(32),
-                ),
-                child: Column(
-                  children: [
-                    for (final row in [
-                      ['1', '2', '3'],
-                      ['4', '5', '6'],
-                      ['7', '8', '9'],
-                      ['bio', '0', 'del'],
-                    ])
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            for (final key in row)
-                              _KeyButton(
-                                label: key,
-                                enabled: !busy,
-                                showBio: biometric,
-                                onDigit: _tap,
-                                onDelete: () => setState(() {
-                                  if (pin.isNotEmpty) {
-                                    pin = pin.substring(0, pin.length - 1);
-                                  }
-                                }),
-                                onBio: _biometric,
-                              ),
-                          ],
-                        ),
+                const SizedBox(height: 28),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(4, (index) {
+                    final filled = index < pin.length;
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 140),
+                      width: 14,
+                      height: 14,
+                      margin: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: filled
+                            ? Colors.white
+                            : Colors.white.withValues(alpha: .22),
                       ),
-                  ],
+                    );
+                  }),
                 ),
-              ),
-            ],
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(10, 18, 10, 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(32),
+                  ),
+                  child: Column(
+                    children: [
+                      for (final row in [
+                        ['1', '2', '3'],
+                        ['4', '5', '6'],
+                        ['7', '8', '9'],
+                        ['bio', '0', 'del'],
+                      ])
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              for (final key in row)
+                                _KeyButton(
+                                  label: key,
+                                  enabled: !busy,
+                                  showBio: biometric,
+                                  onDigit: _tap,
+                                  onDelete: () => setState(() {
+                                    if (pin.isNotEmpty) {
+                                      pin = pin.substring(0, pin.length - 1);
+                                    }
+                                  }),
+                                  onBio: _biometric,
+                                ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),

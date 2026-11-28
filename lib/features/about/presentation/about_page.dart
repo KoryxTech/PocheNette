@@ -158,6 +158,14 @@ class AboutPage extends StatelessWidget {
               onTap: () => _open(context, BrandConstants.termsUrl),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: const IconPlate(Icons.privacy_tip_outlined),
+              title: Text(context.l10n.t('Politique de confidentialité')),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () => _open(context, BrandConstants.privacyUrl),
+            ),
+          ),
           const SizedBox(height: 18),
           Text(
             '© ${DateTime.now().year} ${BrandConstants.publisherName}. ${context.l10n.t('Tous droits réservés.')}',

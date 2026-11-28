@@ -1,13 +1,61 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:crypto/crypto.dart';
 import 'package:cryptography/cryptography.dart';
 
 class BackupCodec {
   static const maxBytes = 16 * 1024 * 1024;
   static final _cipher = AesGcm.with256bits();
+  static const _native = MethodChannel('pochenette/backup');
+
+  // iOS uses CryptoKit exclusively; the envelope remains compatible with Android.
+  static Future<SecretBox> _seal(List<int> clear, SecretKey key) async {
+    if (!Platform.isIOS) {
+      return _cipher.encrypt(
+        clear,
+        secretKey: key,
+        aad: utf8.encode('pochenette-backup-v1'),
+      );
+    }
+    final box = await _native.invokeMapMethod<String, dynamic>('cryptoSeal', {
+      'key': Uint8List.fromList(await key.extractBytes()),
+      'clear': Uint8List.fromList(clear),
+    });
+    if (box == null) throw const FormatException('Chiffrement indisponible');
+    return SecretBox(
+      box['data'] as Uint8List,
+      nonce: box['nonce'] as Uint8List,
+      mac: Mac(box['mac'] as Uint8List),
+    );
+  }
+
+  static Future<List<int>> _open(SecretBox box, SecretKey key) async {
+    if (!Platform.isIOS) {
+      return _cipher.decrypt(
+        box,
+        secretKey: key,
+        aad: utf8.encode('pochenette-backup-v1'),
+      );
+    }
+    try {
+      final clear = await _native.invokeMethod<Uint8List>('cryptoOpen', {
+        'key': Uint8List.fromList(await key.extractBytes()),
+        'nonce': Uint8List.fromList(box.nonce),
+        'mac': Uint8List.fromList(box.mac.bytes),
+        'data': Uint8List.fromList(box.cipherText),
+      });
+      if (clear == null) {
+        throw const FormatException('Déchiffrement indisponible');
+      }
+      return clear;
+    } on PlatformException catch (error) {
+      if (error.code == 'CRYPTO_AUTH') throw SecretBoxAuthenticationError();
+      rethrow;
+    }
+  }
 
   static String newRecoveryKey() {
     final random = Random.secure();
@@ -40,11 +88,7 @@ class BackupCodec {
     if (payload.length > maxBytes) {
       throw const FormatException('Sauvegarde trop volumineuse');
     }
-    final box = await _cipher.encrypt(
-      payload,
-      secretKey: _key(recovery),
-      aad: utf8.encode('pochenette-backup-v1'),
-    );
+    final box = await _seal(payload, _key(recovery));
     return Uint8List.fromList(
       utf8.encode(
         jsonEncode({
@@ -80,14 +124,13 @@ class BackupCodec {
       if (nonce.length != 12 || mac.length != 16) {
         throw const FormatException('Sauvegarde endommagée');
       }
-      final clear = await _cipher.decrypt(
+      final clear = await _open(
         SecretBox(
           base64Decode(value['data'] as String),
           nonce: nonce,
           mac: Mac(mac),
         ),
-        secretKey: _key(recovery),
-        aad: utf8.encode('pochenette-backup-v1'),
+        _key(recovery),
       );
       if (clear.length > maxBytes) {
         throw const FormatException('Sauvegarde trop volumineuse');

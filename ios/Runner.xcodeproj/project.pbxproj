@@ -20,6 +20,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		AB9100000000000000000001 /* PersonalBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9100000000000000000002 /* PersonalBackup.swift */; };
 		AB9200000000000000000001 /* DriveCloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9200000000000000000002 /* DriveCloud.swift */; };
+		C45F671874A54BC2A918D721 /* BackupCipher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45F671874A54BC2A918D722 /* BackupCipher.swift */; };
 		AB9300000000000000000001 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = AB9300000000000000000002 /* GoogleSignIn */; };
 /* End PBXBuildFile section */
 
@@ -69,6 +70,7 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AB9100000000000000000002 /* PersonalBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalBackup.swift; sourceTree = "<group>"; };
 		AB9200000000000000000002 /* DriveCloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveCloud.swift; sourceTree = "<group>"; };
+		C45F671874A54BC2A918D722 /* BackupCipher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupCipher.swift; sourceTree = "<group>"; };
 		C6BCE3F732AB470352C17E55 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		CACDBAD6958ED60383E152CE /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		D40C77229B32BC4E2B03C817 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -160,6 +162,7 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				AB9100000000000000000002 /* PersonalBackup.swift */,
 				AB9200000000000000000002 /* DriveCloud.swift */,
+				C45F671874A54BC2A918D722 /* BackupCipher.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
@@ -403,6 +406,7 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				AB9100000000000000000001 /* PersonalBackup.swift in Sources */,
 				AB9200000000000000000001 /* DriveCloud.swift in Sources */,
+				C45F671874A54BC2A918D721 /* BackupCipher.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 			);

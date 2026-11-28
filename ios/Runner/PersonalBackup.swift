@@ -188,6 +188,30 @@ final class BackupBridge: NSObject, UIDocumentPickerDelegate {
 
     func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
         switch call.method {
+        case "cryptoSeal", "cryptoOpen":
+            guard let args = call.arguments as? [String: Any],
+                  let key = args["key"] as? FlutterStandardTypedData,
+                  key.data.count == 32 else {
+                result(FlutterError(code: "CRYPTO_INPUT", message: "Invalid key", details: nil)); return
+            }
+            files.queue.async {
+                do {
+                    let value: Any
+                    if call.method == "cryptoSeal" {
+                        guard let clear = args["clear"] as? FlutterStandardTypedData, clear.data.count <= 16 * 1024 * 1024 else { throw CocoaError(.fileReadCorruptFile) }
+                        let box = try BackupCipher.seal(clear.data, key: key.data)
+                        value = ["nonce": FlutterStandardTypedData(bytes: box.nonce), "mac": FlutterStandardTypedData(bytes: box.mac), "data": FlutterStandardTypedData(bytes: box.data)]
+                    } else {
+                        guard let nonce = args["nonce"] as? FlutterStandardTypedData, nonce.data.count == 12,
+                              let mac = args["mac"] as? FlutterStandardTypedData, mac.data.count == 16,
+                              let data = args["data"] as? FlutterStandardTypedData, data.data.count <= 16 * 1024 * 1024 else { throw CocoaError(.fileReadCorruptFile) }
+                        value = FlutterStandardTypedData(bytes: try BackupCipher.open(data.data, nonce: nonce.data, mac: mac.data, key: key.data))
+                    }
+                    DispatchQueue.main.async { result(value) }
+                } catch {
+                    DispatchQueue.main.async { result(FlutterError(code: "CRYPTO_AUTH", message: "Invalid key or encrypted backup", details: nil)) }
+                }
+            }
         case "status": result(files.status())
         case "stage":
             guard let args = call.arguments as? [String: Any], let bytes = args["bytes"] as? FlutterStandardTypedData, let fingerprint = args["fingerprint"] as? String else { result(FlutterError(code: "BACKUP", message: "Invalid encrypted payload", details: nil)); return }
